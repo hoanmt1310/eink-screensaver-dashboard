@@ -106,7 +106,7 @@ The app is Windows-focused and supports English and Vietnamese UI (English by de
 
 ## License
 
-MIT. Copyright wording in LICENSE is a draft awaiting owner approval before publication. Repository metadata will be added after the repository name is approved; no repository URL exists yet.
+MIT — see [LICENSE](LICENSE).
 
 
 ## Optional AI agents quota panel
