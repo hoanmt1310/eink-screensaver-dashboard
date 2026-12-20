@@ -1,5 +1,7 @@
 # Dashboard screensaver e-ink cho Windows
 
+**[Xem demo trực tiếp](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** — dữ liệu mẫu, không cần backend.
+
 Đồng hồ, lịch dương với lịch âm Việt Nam bật/tắt tùy chọn (mặc định bật), ghi chú, công việc, thời tiết hiện tại/theo giờ, AQI/UV và Uptime Kuma tùy chọn. Ba theme, canvas 16:9, dịch điểm ảnh và dịu sáng ban đêm. Hỗ trợ đầy đủ hai ngôn ngữ tiếng Anh và tiếng Việt (bản công khai mặc định tiếng Anh `language: "en"`, chuyển trực tiếp qua mục `Ngôn ngữ / Language` trong Admin; cấu hình cũ thiếu trường này tự nạp là `"vi"`).
 
 ## Chạy nhanh

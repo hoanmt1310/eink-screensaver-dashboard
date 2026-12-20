@@ -1,0 +1,1158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Still · PC Screensaver</title><style>:root{color-scheme:dark;--accent:#8fffc1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f2f4f3;background:#000}*{box-sizing:border-box}body{margin:0} .display,.display *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none;touch-action:none} .display{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}#canvas{height:100%;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-content:center;font-size:calc(16px * var(--scale,1))}section{min-width:0}.eyebrow{font-size:.65em;letter-spacing:.19em;color:var(--accent);font-weight:650;margin-bottom:12px}#time{font-size:4.8em;line-height:1;letter-spacing:-.065em;font-weight:250;font-variant-numeric:tabular-nums;white-space:nowrap}#date{font-size:.85em;color:#a5aaa8;margin-top:12px}#temperature{font-size:2.6em;font-weight:300}#conditions,#weatherAge{color:#a5aaa8;font-size:.8em}#weatherAge{font-size:.65em}#noticeWidget{grid-column:1/-1;border-top:1px solid #252a27;padding-top:20px}h1{font-size:1.6em;letter-spacing:-.035em;font-weight:450;margin:0 0 8px}p{font-size:.95em;color:#b5bcb8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.5}#tasksWidget,#metricWidget{border-top:1px solid #252a27;padding-top:18px}#taskList div{font-size:.85em;padding:5px 0;overflow-wrap:anywhere}.done{color:#707a73;text-decoration:line-through}#taskCount{color:#7d8781;letter-spacing:0;margin-left:8px}#metricValue{font-size:1.4em;overflow-wrap:anywhere}#health{position:fixed;right:8px;bottom:8px;width:2px;height:2px;border-radius:50%;background:#ffb366}#health.online{background:var(--accent)}#dimmer{position:fixed;inset:0;background:#000;pointer-events:none}.tickerWindow{overflow:hidden}.ticker{white-space:nowrap;display:inline-block;animation:ticker 25s linear infinite}@keyframes ticker{from{transform:translateX(25vw)}to{transform:translateX(-100%)}}.portrait #canvas{grid-template-columns:1fr;gap:22px}.portrait #noticeWidget{grid-column:auto}.portrait #time{font-size:4.5em}.portrait #weatherWidget{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.portrait #weatherWidget .eyebrow{width:100%;margin-bottom:0}
+.admin{background:#101411;color:#eaf0ec;min-height:100vh}.shell{max-width:1160px;margin:auto;padding:40px 30px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}header h1{font-size:32px}header p{font-size:16px}.tag{color:var(--accent);font-size:13px;letter-spacing:.12em;margin-bottom:12px}.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}fieldset,.panel{border:1px solid #303a32;background:#171d19;border-radius:14px;padding:24px;margin:0}legend{padding:0 8px;color:var(--accent);font-size:18px}label{display:block;font-size:14px;color:#bbc7bf;margin:14px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#0c110e;color:#eef4ef;border:1px solid #39483d;border-radius:7px;padding:10px;margin-top:7px;font:inherit}input[type=checkbox]{accent-color:var(--accent);margin-right:8px}textarea{min-height:95px;resize:vertical}button{font:inherit;color:#101811;background:var(--accent);border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button.secondary{background:#2a372e;color:#e2ece5}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.taskRow{display:flex;gap:6px;align-items:center;margin:10px 0}.taskRow input[type=text]{flex:1;min-width:0;margin:0}.taskRow button{padding:8px}.wide{grid-column:1/-1}#message{position:sticky;bottom:16px;background:#25382b;border-radius:8px;padding:14px;margin-top:20px;min-height:48px}a{color:var(--accent)}small{color:#9faea3} @media(max-width:720px){.adminGrid{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}.shell{padding:24px 16px}}
+[hidden]{display:none!important}
+
+/* Compact landscape layout: all widgets stay visible. */
+body:not(.portrait) #canvas{padding:16px 24px;gap:12px 24px;align-content:center}body:not(.portrait) #time{font-size:3.9em}body:not(.portrait) .eyebrow{margin-bottom:6px}body:not(.portrait) #noticeWidget{padding-top:10px}body:not(.portrait) #tasksWidget,body:not(.portrait) #metricWidget{padding-top:10px}body:not(.portrait) h1{font-size:1.35em}body:not(.portrait) #date{margin-top:7px}
+#timeSource{display:block;color:#68786e;font-size:.55em;margin-top:5px}
+.batteryStatus{display:flex;align-items:center;gap:7px;color:#edf4ef;font-size:.8em;margin-bottom:12px;font-variant-numeric:tabular-nums}.batteryIcon{width:28px;height:15px;display:block}.batteryStatus.lowPower{color:#ffd45b}.batteryStatus.batteryLow{color:#ff7373}.batteryStale{opacity:.55}#batteryCharging{font-size:1.2em;line-height:1}
+#kumaWidget{grid-column:1/-1;border-top:1px solid #283129;padding-top:10px}#kumaHost{color:#8d9b91;letter-spacing:0;font-weight:400;margin-left:6px}#kumaSummary{font-size:1em;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:8px}#kumaSummary.hasDown{color:#ff8e8e}#kumaList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 18px}.kumaMonitor{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.kumaName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76em}.kumaName small{display:block;font-size:.76em;color:#89998e;overflow:hidden;text-overflow:ellipsis}.kumaResult{text-align:right;white-space:nowrap;font-size:.68em}.kumaResult small{display:block;font-size:.9em;color:#a9b7ae}.kumaBadge.up{color:#8fffc1}.kumaBadge.down{color:#ff7373}.kumaBadge.pending,.kumaBadge.unknown{color:#ffd45b}.kumaBadge.maintenance{color:#91b9ff}#kumaState{display:block;color:#84988b;font-size:.6em;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}.kumaStale #kumaList{opacity:.6}.kumaStale #kumaState{color:#ffd45b}body.hasKuma #canvas{gap:10px 20px}body.hasKuma #time{font-size:3.7em}body.hasKuma #noticeWidget{padding-top:8px}#tasksWidget{grid-column:1/-1}#taskList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 16px}.portrait #taskList{grid-template-columns:1fr}body:not(.portrait) .batteryStatus{margin-bottom:7px}
+#kumaSettings{margin-bottom:24px}.kumaAdminGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}#kumaSettingsStatus,#kumaMetricsStatus{font-size:14px;margin-top:14px;line-height:1.5}#kumaMetricsStatus{color:var(--accent)}@media(max-width:720px){.kumaAdminGrid{grid-template-columns:1fr;gap:10px}}
+
+/* Monitoring first: one quiet, legible row per service. */
+#kumaWidget{background:#0b0f12;border:0;border-radius:12px;padding:12px 14px;overflow:hidden}
+#kumaWidget>.eyebrow{display:inline-block;margin:0 12px 0 0;letter-spacing:.12em;color:#a8b3ba}
+#kumaSummary{display:inline-block;font-size:.65em;margin:0;color:#54dc90}
+#kumaList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+.kumaMonitor{display:grid;grid-template-columns:62px minmax(70px,.9fr) minmax(112px,1.25fr);gap:12px;min-height:34px;align-items:center}
+.kumaPill{display:block;text-align:center;background:#54dc90;color:#07130d;border-radius:99px;font-size:11px;font-weight:750;line-height:20px;font-variant-numeric:tabular-nums}
+.kumaPill.down{background:#f36e78;color:#24090c}.kumaPill.pending,.kumaPill.unknown,.kumaPill.maintenance{background:#e4bf68;color:#211800}
+.kumaName{color:#aeb7bf;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kumaBars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:center;height:18px;overflow:hidden}
+.kumaTick{height:15px;border-radius:2px;background:#273239;min-width:0}.kumaTick.up{background:#54dc90}.kumaTick.down{background:#f36e78}.kumaTick.empty{opacity:.5}
+.kumaTick.arriving{animation:heartbeatIn .45s ease-out}@keyframes heartbeatIn{from{transform:translateX(7px);opacity:.25}to{transform:translateX(0);opacity:1}}
+#kumaState{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+body.kumaFocus #canvas{padding:10px 14px;gap:7px 20px;grid-template-columns:1fr 1fr;align-content:start}
+body.kumaFocus #time{font-size:2em;letter-spacing:-.04em}body.kumaFocus #date{font-size:10px;margin-top:4px}
+body.kumaFocus .batteryStatus{position:absolute;right:0;top:2px;font-size:11px;margin:0}body.kumaFocus #clockWidget{position:relative;padding-right:50px}
+body.kumaFocus #weatherWidget{text-align:right;display:block}body.kumaFocus #weatherWidget .eyebrow{font-size:9px;margin:0 0 2px}body.kumaFocus #temperature{font-size:1.35em;display:inline-block;margin-right:7px}body.kumaFocus #conditions{display:inline;font-size:10px}body.kumaFocus #weatherAge{display:none}
+body.kumaFocus #noticeWidget,body.kumaFocus #tasksWidget{display:none}body.kumaFocus #kumaWidget{grid-column:1/-1}
+body.kumaFocus.portrait .kumaMonitor{min-height:49px;grid-template-columns:52px minmax(65px,.85fr) minmax(112px,1fr);gap:9px}body.kumaFocus.portrait .kumaName{font-size:11px}body.kumaFocus.portrait .kumaPill{font-size:10px}body.kumaFocus.portrait .kumaBars{gap:2px}
+.monitorChoice{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #303a32}.monitorChoice span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.monitorChoice button{padding:4px 9px}.monitorChoice small{min-width:24px}
+@media(prefers-reduced-motion:reduce){.kumaTick.arriving{animation:none}}
+
+.weatherSymbols{position:absolute;width:0;height:0;overflow:hidden}.weatherReading{display:flex;align-items:center;gap:10px}#weatherIcon{width:36px;height:36px;flex:none}#weatherAge{display:none!important}body.kumaFocus .weatherReading{justify-content:flex-end;gap:8px}body.kumaFocus #weatherIcon{width:27px;height:27px}body.kumaFocus #temperature{margin:0}
+
+.kumaBars{grid-template-columns:repeat(24,minmax(2px,3px));justify-content:space-between}.kumaTick{border-radius:2px}
+
+/* Two areas: overview and monitoring, sharing the OLED black canvas. */
+#overviewWidget{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px;min-width:0}
+#kumaWidget{background:transparent;border:0;border-radius:0;padding:10px 0 0}
+#kumaWidget>.eyebrow{color:#bec7cc}.kumaName{color:#c4cbd0}#kumaState{color:#8c9991}
+body.kumaFocus #canvas{padding:12px 24px;gap:12px 20px}
+body.kumaFocus #kumaWidget{padding-top:8px}
+.portrait #overviewWidget{grid-template-columns:1fr 1fr;gap:12px}
+
+body.twoWidgets #canvas{grid-template-columns:1fr;align-content:center;gap:14px;padding:14px 24px}
+body.twoWidgets #overviewWidget{grid-template-columns:1fr}body.twoWidgets #time{font-size:2.8em}body.twoWidgets #date{font-size:11px;margin-top:5px}body.twoWidgets .batteryStatus{position:absolute;right:0;top:0;font-size:12px}body.twoWidgets #clockWidget{position:relative}
+body.twoWidgets #weatherWidget{display:flex;align-items:center;gap:14px}body.twoWidgets #weatherWidget .eyebrow{margin:0}body.twoWidgets #temperature{font-size:2em}
+body.twoWidgets #kumaWidget{grid-column:1/-1;order:0}body.twoWidgets #overviewWidget,body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{order:1}
+body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{padding-top:12px}body.twoWidgets #noticeWidget h1{font-size:1.1em}body.twoWidgets #noticeBody{font-size:.8em;max-height:4.5em;overflow:hidden}
+body.twoWidgets #kumaList .kumaMonitor{min-height:30px}body.twoWidgets #taskList{max-height:74px;overflow:hidden}
+
+/* Permanent header is outside the two content-widget limit. */
+body.twoWidgets #overviewWidget{order:-1;grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+body.twoWidgets #canvas{align-content:start;padding:10px 20px;gap:9px}
+body.twoWidgets #time{font-size:2em}body.twoWidgets #date{font-size:10px;margin-top:4px}
+body.twoWidgets #clockWidget{padding-right:45px}body.twoWidgets .batteryStatus{font-size:10px}
+body.twoWidgets #weatherWidget{display:block;text-align:right}body.twoWidgets #weatherWidget .eyebrow{font-size:9px;margin:0 0 2px}body.twoWidgets .weatherReading{justify-content:flex-end;gap:7px}body.twoWidgets #weatherIcon{width:26px;height:26px}body.twoWidgets #temperature{font-size:1.4em}body.twoWidgets #conditions{font-size:10px}
+body.twoWidgets #kumaWidget{padding-top:0}body.twoWidgets #kumaList{margin-top:5px}body.twoWidgets #kumaList .kumaMonitor{min-height:26px}
+body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{padding-top:7px}body.twoWidgets #noticeWidget .eyebrow{margin-bottom:4px}body.twoWidgets #noticeWidget h1{font-size:.9em;margin-bottom:3px}body.twoWidgets #noticeBody{font-size:.68em;max-height:3em}
+
+/* Equal content halves below the permanent full-width header. */
+body.twoWidgets #canvas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:22px;row-gap:14px;overflow:hidden}
+body.twoWidgets #overviewWidget{grid-column:1/-1;grid-row:1;order:0}
+body.twoWidgets #kumaWidget{grid-column:1/-1;grid-row:2;order:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+body.twoWidgets.hasSecondary #kumaWidget{grid-column:1}
+body.twoWidgets #noticeWidget h1{font-size:1.25em;line-height:1.25;margin:8px 0}body.twoWidgets #noticeBody{font-size:.85em;max-height:none;line-height:1.55}body.twoWidgets #noticeWidget .eyebrow{font-size:10px}
+body.twoWidgets #taskList{display:block;max-height:none;overflow:hidden}body.twoWidgets #taskList div{font-size:.8em;padding:5px 0}
+body.twoWidgets.hasSecondary .kumaMonitor{grid-template-columns:43px minmax(0,1fr) minmax(75px,1fr);gap:7px;min-height:27px}
+body.twoWidgets.hasSecondary .kumaName{font-size:10px}body.twoWidgets.hasSecondary .kumaPill{font-size:9px;line-height:17px}
+body.twoWidgets.hasSecondary .kumaBars{grid-template-columns:repeat(24,minmax(1px,2px));gap:1px;justify-content:space-between}
+body.twoWidgets.hasSecondary .kumaTick{height:13px}body.twoWidgets.hasSecondary #kumaWidget>.eyebrow{font-size:10px;margin-bottom:4px}body.twoWidgets.hasSecondary #kumaSummary{font-size:10px}body.twoWidgets #kumaState{font-size:8px;margin-top:7px}
+
+/* Large hours/minutes, quiet seconds and a graphic half-day indicator. */
+body.twoWidgets #clockWidget{padding-right:0}
+body.twoWidgets #time{display:flex;align-items:baseline;gap:0;font-size:3.15em;line-height:1;letter-spacing:-.055em;font-weight:250}
+#timeMain{font-variant-numeric:tabular-nums}#timeSeconds{font-size:.43em;letter-spacing:-.025em;color:#aeb9b2;margin-left:3px;font-weight:350}
+#dayPeriodIcon{width:24px;height:24px;margin-left:12px;align-self:center;flex:none}
+#dateRow{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:nowrap}
+body.twoWidgets #date{font-size:13px;line-height:1.2;margin:0;color:#b9c2bc}
+body.twoWidgets #dateRow .batteryStatus{position:static;margin:0;font-size:11px;gap:5px;flex:none}#dateRow .batteryIcon{width:24px;height:13px}
+/* Calendar sizes follow its rotated stage and actual widget dimensions (iOS 15). */
+body.twoWidgets #noticeWidget{background:#0b0e11;border-radius:14px;padding:10px;justify-content:stretch;font-size:var(--cal-unit,12px)}
+#noticeCalendar{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;gap:.7em;color:#f5f5f5;overflow:hidden}
+.monthPane{flex:1.15;min-height:0;display:flex;flex-direction:column}.agendaPane{flex:1;min-height:0;border-top:1px solid #393b3e;padding-top:.6em;overflow:hidden}
+#calendarMonth{font-size:1.3em;color:#ef5545;margin:0 0 .45em;font-weight:700}#calendarWeek,#calendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:.12em}#calendarWeek{color:#a8aaad;font-weight:650;font-size:.85em;margin-bottom:.25em}#calendarDays{flex:1;min-height:0;grid-template-rows:repeat(var(--weeks,6),minmax(0,1fr))}.calendarDay{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.55em;min-height:0;line-height:1.05}.calendarDay strong{font-size:1.15em;font-weight:600}.calendarDay small{font-size:.72em;color:#a8aaad;margin-top:.12em}.weekend,.calendarDay.weekend small{color:#ef5545}.calendarDay.today{background:#df4439;color:white}.calendarDay.today small{color:white}.eventDots{display:flex;align-items:center;justify-content:center;gap:2px;height:.4em;margin-top:.12em}.eventDots i{width:.28em;height:.28em;border-radius:50%;display:block}.calendarDay.today .eventDots i{box-shadow:0 0 0 1px #fff}.eventDots small{font-size:.45em;margin:0}
+#calendarToday{display:grid;grid-template-columns:1fr 1fr;gap:.65em;padding-bottom:.5em;border-bottom:1px solid #393b3e}#calendarToday>div+div{border-left:1px solid #393b3e;padding-left:.65em}#calendarToday b{display:block;font-size:.9em;color:#ef5545}#calendarToday strong{display:block;font-size:1.8em;line-height:1.2;font-weight:400;white-space:nowrap}#calendarToday small{font-size:.65em;color:#a8aaad}#calendarAgenda{padding-top:.5em;overflow:hidden}.calendarEvent{border-left:.25em solid;margin-bottom:.5em;padding-left:.55em}.calendarEvent strong{display:block;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calendarEvent small{display:block;font-size:.8em;color:#a8aaad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noEvents,.moreEvents{font-size:.8em;color:#a8aaad}
+.calendarWide #noticeCalendar{flex-direction:row;gap:1em}.calendarWide .monthPane{flex:1}.calendarWide .agendaPane{flex:1;border-top:0;border-left:1px solid #393b3e;padding:0 0 0 1em}.noteEditor{border:1px solid #343b38;border-radius:10px;padding:12px;margin:12px 0}
+
+/* Readable calendar text on the iPhone CSS viewport (375 x 667). */
+.calendarDay strong{font-size:1.5em;font-weight:650}
+.calendarDay small{font-size:.88em;color:#c3c5c8}
+#calendarWeek{font-size:.95em}
+#calendarToday b{font-size:1em}
+#calendarToday small{font-size:.8em;color:#c3c5c8}
+.calendarEvent strong{font-size:1.15em}
+.calendarEvent small{font-size:.95em;color:#c3c5c8}
+#noticeCalendar{gap:.45em}
+.calendarWide #noticeCalendar{gap:.55em}
+.calendarWide .agendaPane{padding-left:.55em}
+.calendarEvent{margin-bottom:.4em}
+
+/* Reserve visible space between neighboring dates, even in a narrow half-card. */
+.calendarWide .monthPane{flex:1.35;min-width:0}
+.calendarWide .agendaPane{flex:1;min-width:0}
+#calendarWeek,#calendarDays{column-gap:4px}
+.calendarDay{min-width:0;font-variant-numeric:tabular-nums}
+.calendarDay strong{font-size:var(--cal-day-size,1.3em);letter-spacing:normal;line-height:1.15}
+.calendarDay small{font-size:var(--cal-lunar-size,.75em);white-space:nowrap;line-height:1.15}
+
+/* Month above notes; no duplicated date summary or event dots. */
+#noticeCalendar{flex-direction:column;gap:.5em}
+#noticeCalendar .monthPane{flex:1;min-width:0}
+#noticeCalendar .agendaPane{flex:0 0 auto;border-left:0;border-top:1px solid #393b3e;padding:.35em 0 0;max-height:50%}
+#calendarAgenda{padding-top:0}
+
+/* Optional tasks live between clock and weather, outside the content limit. */
+body.twoWidgets.hasTopTasks #overviewWidget{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+body.twoWidgets #overviewWidget #tasksWidget{grid-column:2;grid-row:1;order:0;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;min-height:0;border:0;border-left:1px solid #222927;padding:0 0 0 14px;overflow:hidden;max-height:90px}
+body.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:9px;margin:0 0 4px;letter-spacing:.08em}
+body.twoWidgets #overviewWidget #taskList{display:block;overflow:auto;min-height:0}
+body.twoWidgets #overviewWidget #taskList div{font-size:12px;line-height:1.3;padding:2px 0}
+body.twoWidgets.hasTopTasks #time{font-size:2.6em}
+body.twoWidgets.hasTopTasks #dateRow{gap:6px}
+body.twoWidgets.hasTopTasks #date{font-size:10px}
+body.twoWidgets.hasTopTasks #dayPeriodIcon{width:20px;height:20px;margin-left:6px}
+body.twoWidgets.hasTopTasks.portrait #overviewWidget{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+body.twoWidgets.hasTopTasks.portrait #clockWidget{grid-column:1;grid-row:1}
+body.twoWidgets.hasTopTasks.portrait #overviewWidget #tasksWidget{grid-column:1;grid-row:2;border-left:0;padding-left:0;max-height:80px}
+body.twoWidgets.hasTopTasks.portrait #weatherWidget{grid-column:2;grid-row:1/3}
+</style><style>@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+/* Midnight HUD: a 667 × 375 design canvas, fitted by display.js after rotation. */
+body.display{background:#0b0e14;color:#edf4ff;font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.display #stage{overflow:hidden}
+body.display.twoWidgets #canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--hud-fit,1)) var(--pixel-shift,translate(0,0));transform-origin:center;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr) 63px;padding:12px;gap:10px;align-content:stretch;overflow:hidden;font-size:calc(12px * var(--scale,1))}
+body.display.twoWidgets #kumaWidget{grid-area:1/1;display:flex;flex-direction:column;justify-content:stretch;padding:10px 14px}
+body.display.twoWidgets:not(.hasSecondary) #kumaWidget{grid-column:1/-1}
+.kumaHeader{display:flex;align-items:center}
+body.display #kumaWidget>.kumaHeader{flex:none;gap:8px;min-height:27px;padding-bottom:6px;border-bottom:1px solid #2a354b99}
+body.display #kumaWidget .eyebrow{font-size:calc(11px * var(--scale,1));letter-spacing:.035em;color:#edf4ff;white-space:nowrap;margin:0;font-weight:700}
+body.display #kumaSummary{font:600 8px "JetBrains Mono",monospace;color:#34d399;background:#34d39916;border:1px solid #34d39950;border-radius:20px;padding:3px 7px;margin:0;white-space:nowrap}
+body.display #kumaSummary::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:5px}
+body.display #kumaSummary.hasDown{color:#fb7185;background:#fb718512;border-color:#fb718550}
+body.display #kumaUpdated{margin-left:auto;font-size:8px;color:#8c9eb9;white-space:nowrap}
+body.display #kumaList{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);flex:1;min-height:0;gap:0;margin:2px 0}
+body.display.twoWidgets #kumaList .kumaMonitor{display:grid;grid-template-columns:36px minmax(0,1fr) 106px;gap:7px;min-height:0}
+body.display.twoWidgets .kumaName{font-size:calc(10px * var(--scale,1));font-weight:600;color:#edf4ff;line-height:1.25;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+body.display.twoWidgets .kumaPill{font:600 9px/17px "JetBrains Mono",monospace;background:#34d39916;color:#34d399;border:1px solid #34d39950;border-radius:6px}
+body.display .kumaPill.down{color:#fb7185;background:#fb71851a;border-color:#fb718550}
+body.display .kumaPill.pending,body.display .kumaPill.unknown,body.display .kumaPill.maintenance{color:#fbbf24;background:#fbbf2416;border-color:#fbbf2450}
+body.display.twoWidgets .kumaBars{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;width:106px}
+body.display.twoWidgets .kumaTick{height:10px;border-radius:1px;background:#344155}
+body.display .kumaTick.up{background:#34d399}body.display .kumaTick.down{background:#fb7185}
+.kumaFooter{display:flex;align-items:center;gap:5px;border-top:1px solid #2a354b99;padding-top:7px;min-height:22px}
+body.display.twoWidgets #kumaState{font-size:8px;color:#8c9eb9;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+body.display #kumaState::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#34d399}
+body.display .kumaStale #kumaState{color:#fbbf24}body.display .kumaStale #kumaState::before{background:#fbbf24}
+#kumaUptime{font:600 8px "JetBrains Mono",monospace;color:#34d399;white-space:nowrap}
+body.display.twoWidgets #noticeWidget{grid-area:1/2;padding:10px 14px;display:flex;justify-content:stretch;font-size:10px}
+body.display #noticeCalendar{display:flex;flex-direction:column;gap:5px;height:100%}
+body.display .monthPane{flex:1;min-height:0;display:flex;flex-direction:column}
+.calendarHeading{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+body.display #calendarMonth{font-size:14px;font-weight:700;color:#fb7185;margin:0;white-space:nowrap}
+.lunarLabel{font-size:8px;border:1px solid #2a354b;background:#202a3a;border-radius:12px;padding:3px 7px;white-space:nowrap}
+body.display #calendarWeek{font-size:8px;margin:0 0 6px;gap:4px;color:#8c9eb9}
+body.display #calendarDays{gap:4px;flex:1;min-height:0}
+body.display .calendarDay{border-radius:8px;line-height:1.1;align-self:center;justify-self:center;min-width:27px;min-height:24px;padding:2px}
+body.display .calendarDay strong{font:600 10px "JetBrains Mono",monospace}
+body.display .calendarDay small{font:500 7px "JetBrains Mono",monospace;color:#8c9eb9;margin:0}
+body.display .weekend,body.display .calendarDay.weekend small{color:#fb7185}
+body.display .calendarDay.today{background:#f43f65;color:white}body.display .calendarDay.today small{color:white}
+body.display .agendaPane{flex:0 0 auto;max-height:48px;min-height:0;padding:0;border:0;overflow:hidden}
+body.display #calendarAgenda{padding:0;display:flex;flex-direction:column;gap:3px}
+body.display .calendarEvent{display:flex;align-items:center;gap:5px;min-height:24px;padding:3px 7px;border:1px solid #fb718540!important;border-radius:14px;background:#fb71850b;margin:0}
+body.display .calendarEvent::before{content:"";width:4px;height:14px;flex:none;border-radius:3px;background:#fb7185}
+body.display .calendarEvent strong{font-size:8px;white-space:normal;line-height:1.2;overflow-wrap:anywhere;flex:1}
+body.display .calendarEvent small{font:500 7px "JetBrains Mono",monospace;color:#fb7185;max-width:82px;white-space:normal}
+body.display .noEvents,body.display .moreEvents{font-size:8px;color:#8c9eb9;margin:0}
+body.display.twoWidgets #overviewWidget{grid-area:2/1/3/3;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:10px;align-items:stretch;order:0}
+body.display.twoWidgets #clockWidget{grid-area:1/1;position:relative;padding:12px 14px;display:flex;align-items:center}
+body.display.twoWidgets #time{display:flex;align-items:baseline;font:700 calc(29px * var(--scale,1))/1 "JetBrains Mono",monospace;letter-spacing:-1.3px;white-space:nowrap}
+body.display #timeSeconds{font-size:.45em;letter-spacing:0;margin-left:2px;color:#8c9eb9}
+body.display.twoWidgets #dayPeriodIcon{position:absolute;right:51px;top:12px;width:15px;height:15px;margin:0}
+body.display #dateRow{display:contents;margin:0}
+body.display.twoWidgets #dateRow .batteryStatus{position:absolute;right:13px;top:14px;display:flex;gap:3px;font:600 9px "JetBrains Mono",monospace;color:#fbbf24;margin:0}
+body.display #dateRow .batteryIcon{width:9px;height:12px}
+body.display.twoWidgets #date{position:absolute;right:14px;bottom:13px;font-size:9px;color:#c0cee3;margin:0;line-height:1;white-space:nowrap}
+body.display.twoWidgets #overviewWidget #tasksWidget{grid-area:1/2;border:1px solid rgba(42,53,75,.8);padding:8px 10px;display:flex;justify-content:flex-start;max-height:none}
+body.display.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:8px;letter-spacing:.04em;color:#38bdf8;margin:0 0 5px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+body.display #taskCount{font:600 9px "JetBrains Mono",monospace;border:1px solid #2a354b;background:#202a3a;color:#c0cee3;border-radius:12px;padding:2px 5px;margin:0}
+body.display.twoWidgets #overviewWidget #taskList{display:flex;flex-direction:column;gap:3px;overflow:hidden;min-height:0}
+body.display .taskToggle{pointer-events:auto!important;touch-action:manipulation;border:1px solid #2a354b;background:#1a2333;border-radius:15px;padding:4px 7px;color:#edf4ff;font-size:10px;line-height:1.2;font-weight:600;text-align:left;display:flex;align-items:center;gap:7px;flex-shrink:0;overflow-wrap:anywhere}
+.taskToggle::before{content:"";width:12px;height:12px;border:1px solid #8c9eb9;border-radius:50%;flex:none}
+.taskToggle.done{color:#8c9eb9;text-decoration:line-through}.taskToggle.done::before{content:"✓";background:#34d399;color:#0b0e14;border-color:#34d399;text-align:center;font-size:10px}
+.taskToggle:focus-visible{outline:2px solid #38bdf8;outline-offset:-2px}
+body.display.twoWidgets #weatherWidget{grid-area:1/3;display:block;position:relative;padding:9px 11px;text-align:left}
+body.display.twoWidgets #weatherWidget .eyebrow{font-size:8px;letter-spacing:.03em;color:#38bdf8;margin:0;max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.display.twoWidgets #weatherWidget .eyebrow::after{content:"●";position:absolute;right:12px;top:9px;color:#38bdf8}
+body.display.twoWidgets .weatherReading{display:contents}
+body.display.twoWidgets #weatherIcon{position:absolute;width:24px;height:24px;left:9px;bottom:10px}
+body.display.twoWidgets #temperature{position:absolute;right:10px;bottom:8px;font:600 24px/1 "JetBrains Mono",monospace;margin:0}
+body.display.twoWidgets #conditions{position:absolute;bottom:9px;left:38px;width:52px;font-size:8px;line-height:1.4;color:#8c9eb9}
+body.display #health{right:3px;bottom:3px}
+@media(prefers-reduced-motion:reduce){body.display *{animation:none!important}}
+
+body.display #kumaUpdated{margin-left:auto;font-size:8px;white-space:nowrap;color:#8c9eb9}
+body.display.twoWidgets #overviewWidget #tasksWidget{grid-area:1/2;padding:9px 10px;justify-content:center;max-height:none;border:1px solid rgba(42,53,75,.8)}
+body.display.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:9px;color:#38bdf8;letter-spacing:.025em;margin:0 0 4px;white-space:nowrap;display:flex;justify-content:space-between;align-items:center}
+body.display #taskCount{font:600 9px "JetBrains Mono",monospace;background:#202a3a;border:1px solid #2a354b;border-radius:12px;margin:0;padding:2px 6px;color:#cbd5e1}
+body.display.twoWidgets #overviewWidget #taskList{display:flex;flex-direction:column;gap:3px;overflow:hidden;max-height:28px}
+body.display .taskToggle{pointer-events:auto!important;touch-action:manipulation;display:flex;align-items:center;gap:7px;flex:none;max-width:100%;min-height:25px;padding:3px 7px;text-align:left;background:#1b2331;border:1px solid #2a354b;border-radius:14px;color:#edf4ff;font:600 10px "Be Vietnam Pro",sans-serif;white-space:normal;line-height:1.3}
+body.display .taskToggle::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;border:1px solid #8c9eb9}
+body.display .taskToggle.done{color:#8c9eb9;text-decoration:line-through}body.display .taskToggle.done::before{content:"✓";font-size:10px;text-align:center;color:#34d399;border-color:#34d399}
+body.display.twoWidgets #dateRow{position:absolute;right:13px;bottom:12px;display:block;margin:0}
+body.display.twoWidgets #date{font-size:9px;margin:0;color:#cbd5e1;text-transform:capitalize}
+body.display.twoWidgets #dateRow .batteryStatus{position:absolute;right:0;bottom:19px;display:flex;gap:3px;margin:0;font:600 9px "JetBrains Mono",monospace;color:#fbbf24}
+body.display #dateRow .batteryIcon{width:12px;height:9px}
+
+body.display.twoWidgets #dateRow{top:auto;left:auto;width:auto;height:auto;min-height:0;transform:none}
+body.display.twoWidgets #date{position:static;top:auto;bottom:auto;right:auto;left:auto;height:auto;line-height:1.3}
+body.display.twoWidgets #dateRow .batteryStatus{top:auto;left:auto;height:auto;min-height:10px;transform:none}
+body.display #kumaUpdated{font-size:8px;color:#8c9eb9;white-space:nowrap;margin-left:auto}
+body.display #kumaWidget>.kumaHeader{display:flex}
+
+body.display #kumaSummary.hasDown{color:#fb7185;border-color:#fb718550;background:#fb718516}
+body.display .kumaStale #kumaUptime{color:#fbbf24}
+body.display.twoWidgets #dateRow .batteryStatus.batteryLow{color:#fb7185}
+
+/* Keep AM/PM and battery in flow so 100% + charging cannot overlap. */
+body.display.twoWidgets .clockIndicators{position:absolute;right:0;bottom:19px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+body.display.twoWidgets #dateRow #dayPeriodIcon{position:static;width:15px;height:15px;margin:0;flex:none}
+body.display.twoWidgets #dateRow .batteryStatus{position:static;display:flex;align-items:center;flex:none;margin:0}
+body.display.eink.einkDark{--paper:#111;--ink:#fff;--muted:#ccc;--line:#999}
+body.display.eink #canvas,body.display.eink #canvas *{color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;text-shadow:none!important}
+body.display.eink #kumaUpdated,body.display.eink #kumaState,body.display.eink #timeSeconds,
+body.display.eink .calendarDay small,body.display.eink #conditions,body.display.eink .noEvents,
+body.display.eink .moreEvents,body.display.eink .taskToggle.done{color:var(--muted)!important}
+body.display.eink #canvas .calendarDay.today,body.display.eink #canvas .calendarDay.today *,
+body.display.eink #canvas .kumaPill.down,body.display.eink #kumaSummary.hasDown{background:var(--ink)!important;color:var(--paper)!important}
+body.display.eink .weekend strong{text-decoration:underline}
+body.display.eink .kumaTick{background:transparent!important;border:1px dotted var(--line)}
+body.display.eink .kumaTick.up{background:var(--ink)!important;border:1px solid var(--ink)}
+body.display.eink .kumaTick.down{background:repeating-linear-gradient(135deg,var(--ink),var(--ink) 1px,var(--paper) 1px,var(--paper) 3px)!important;border:1px solid var(--ink)}
+body.display.eink #kumaSummary::before,body.display.eink #kumaState::before,
+body.display.eink .calendarEvent::before{background:currentColor!important}
+body.display.eink .taskToggle.done::before{background:var(--ink)!important;color:var(--paper)!important}
+body.display.eink .taskToggle:focus-visible{outline-color:var(--ink)}
+body.display.eink .kumaStale #kumaState,body.display.eink .batteryLow,body.display.eink .lowPower{font-weight:700;text-decoration:underline}
+body.display.eink #weatherIcon,body.display.eink #dayPeriodIcon{filter:grayscale(1) brightness(.25)}
+body.display.eink.einkDark #weatherIcon,body.display.eink.einkDark #dayPeriodIcon{filter:grayscale(1) brightness(2)}
+
+body.display.eink #canvas *::before,body.display.eink #canvas *::after{color:var(--ink)!important;border-color:var(--line)!important}
+body.display.eink #canvas .taskToggle.done::before{color:var(--paper)!important}
+body.display.twoWidgets #date{font-size:12px;font-weight:600;text-transform:none}
+body.display.twoWidgets .clockIndicators{bottom:21px}
+body.display .calendarEvent{padding:3px 4px;gap:5px;min-width:0}
+body.display .calendarEvent strong{font-size:11px;line-height:1.25;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body.display .calendarEvent small{font-size:9px;line-height:1.3;flex:0 1 72px;min-width:0;overflow-wrap:anywhere}
+body.display .noEvents,body.display .moreEvents{font-size:10px}
+
+/* Status dot occupies the name column, leaving uptime and history aligned. */
+body.display.twoWidgets .kumaName{position:relative;padding-left:11px}
+body.display .kumaName::before{content:"";position:absolute;left:0;top:50%;margin-top:-3px;width:6px;height:6px;border-radius:50%;background:#8c9eb9;animation:kuma-status-blink 1.4s steps(1,end) infinite}
+body.display .kumaName[data-status="up"]::before{background:#34d399}
+body.display .kumaName[data-status="down"]::before{background:#fb7185}
+body.display .kumaName[data-status="pending"]::before,
+body.display .kumaName[data-status="maintenance"]::before{background:#fbbf24}
+body.display.eink #canvas .kumaName::before{background:var(--ink);border:1px solid var(--ink)!important;animation:kuma-eink-blink 1.4s steps(1,end) infinite}
+@keyframes kuma-eink-blink{0%,49%{background:var(--ink);opacity:1}50%,100%{background:var(--paper);opacity:1}}
+@keyframes kuma-status-blink{0%,49%{opacity:1}50%,100%{opacity:.1}}
+@media(prefers-reduced-motion:reduce){body.display .kumaName::before{animation:none}}
+/* Display-only: all changes are made in Admin. */
+.new50{display:none}body.display #canvas,body.display #canvas *{pointer-events:none!important;user-select:none;-webkit-user-select:none}body.display .taskToggle::before{display:none}
+@media(prefers-reduced-motion:reduce){body.display .kumaName::before{animation:kuma-status-blink 1.4s steps(1,end) infinite!important}body.display.eink .kumaName::before{animation:kuma-eink-blink 1.4s steps(1,end) infinite!important}}
+body.display50{--paper:#000;--ink:#fff;--muted:#d4d4ce;--good:#fff;--blue:#fff;--yellow:#fff;--pink:#fff;background:var(--paper);color:var(--ink)}
+body.display50[data-theme=eink-mono-light]{--paper:#f5f5f0;--ink:#111110;--muted:#3d3d38}
+body.display50[data-theme=eink-color]{--good:#4ade80;--blue:#38bdf8;--yellow:#fbbf24;--pink:#fb7185}
+body.display50 .new50{display:block}body.display50 #canvas *{box-shadow:none!important;border:0!important;color:inherit}
+body.display50.twoWidgets #canvas{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:42px 94px minmax(0,1fr);gap:10px 20px;padding:10px 14px;background:var(--paper)}
+body.display50.twoWidgets #overviewWidget{display:contents}
+body.display50.twoWidgets #clockWidget{grid-area:1/1/2/6;display:block;position:relative}
+body.display50.twoWidgets #time{font:700 52px/.95 'JetBrains Mono',monospace;letter-spacing:-3px;display:block}
+body.display50 #timeMain{display:inline-block}body.display50 #dayPeriod{position:absolute;left:166px;top:0;font:700 12px 'JetBrains Mono';letter-spacing:0;color:var(--blue)}
+body.display50 #timeSeconds{position:absolute;left:166px;top:23px;font:600 16px 'JetBrains Mono';color:var(--muted);margin:0;letter-spacing:0}
+body.display50.twoWidgets #dateRow{position:absolute;right:0;top:3px;bottom:auto}body.display50 #date,body.display50 #dayPeriodIcon{display:none!important}
+body.display50.twoWidgets .clockIndicators{position:static}body.display50.twoWidgets #dateRow .batteryStatus{font-size:14px;color:var(--good)}body.display50 #dateRow .batteryIcon{width:18px;height:12px}
+body.display50.twoWidgets #noticeWidget{grid-area:2/1/4/6;display:block!important;padding:0}
+body.display50 #noticeCalendar{gap:6px}body.display50 .calendarHeading{margin:0 0 6px}body.display50 #calendarMonth{font-size:14px;color:var(--ink);letter-spacing:-.4px;white-space:nowrap}
+body.display50 .lunarLabel{display:none}body.display50 #calendarWeek{font-size:11px;color:var(--muted);margin-bottom:4px}body.display50 .weekend{font-weight:700;color:var(--ink)}
+body.display50 #calendarDays{gap:4px}body.display50 .calendarDay{width:29px;min-height:28px;border-radius:7px;padding:2px}body.display50 .calendarDay strong{font:600 12px 'JetBrains Mono'}body.display50 .calendarDay small{font:500 8px 'JetBrains Mono';color:var(--muted)}
+body.display #noticeWidget.noLunar .lunarLabel{display:none}body.display #noticeWidget.noLunar .calendarDay strong{font-size:12px;line-height:1}body.display50 #noticeWidget.noLunar .calendarDay strong{font-size:14px;line-height:1}
+body.display50 .calendarDay.today{background:var(--blue);color:var(--paper)}body.display50 .calendarDay.today small{color:var(--paper)}
+body.display50 .agendaPane{height:22px;max-height:22px;flex:none}body.display50 #calendarAgenda{display:block;padding:0}body.display50 #calendarAgenda:before{content:'▣ NOTE';float:left;font:700 10px/22px 'JetBrains Mono';color:var(--yellow);margin-right:5px}body.display50 .calendarEvent{padding:0;min-height:22px;background:transparent;gap:4px}body.display50 .calendarEvent:before{display:none}body.display50 .calendarEvent strong{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.display50 .calendarEvent small{font-size:10px;max-width:52px;white-space:nowrap}body.display50 .noEvents{font-size:10px;line-height:22px}
+body.display50.twoWidgets #overviewWidget #tasksWidget{grid-area:1/6/2/13;display:flex;flex-direction:row;align-items:flex-start;gap:8px;padding:0;position:relative;max-height:none}
+body.display50 #tasksWidget>.eyebrow{font-size:0!important;margin:0!important;position:absolute;right:0;top:0}body.display50 #taskCount{font-size:12px;background:transparent;padding:0;color:var(--yellow)}
+body.display50 #tasksWidget:before{content:'notifications_active';font:20px 'Material Symbols Outlined';color:var(--yellow)}body.display50.twoWidgets #overviewWidget #taskList{max-height:38px;overflow:hidden;padding-right:35px;flex:1}body.display50 .taskToggle{padding:0;background:transparent;font-size:14px;min-height:0;line-height:1.3;border-radius:0}
+body.display50.twoWidgets #kumaWidget{grid-area:2/6/3/13;display:flex;padding:0}body.display50 #kumaWidget>.kumaHeader{min-height:21px;padding:0;gap:8px}body.display50 #kumaWidget .eyebrow{font-size:13px;color:var(--ink)}body.display50 #kumaSummary{background:transparent;font-size:10px;padding:0;color:var(--good)}body.display50 #kumaSummary:before{display:none}body.display50 #kumaUpdated{font-size:9px;max-width:85px;overflow:hidden;color:var(--muted)}
+body.display50 #kumaList{margin:0;gap:0}body.display50.twoWidgets #kumaList .kumaMonitor{grid-template-columns:8px 38px minmax(0,1fr) 58px;gap:6px;min-height:23px}body.display50 .serviceDot{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:kuma-status-blink 1.4s steps(1,end) infinite!important}body.display50 .serviceDot[data-status=up]{background:var(--good)}body.display50 .serviceDot[data-status=down]{background:var(--pink)}body.display50 .kumaName:before{display:none}body.display50.twoWidgets .kumaName{font-size:13px;font-weight:700;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.display50.twoWidgets .kumaPill{font-size:10px;background:transparent;color:var(--good)}body.display50.twoWidgets .kumaBars{width:58px;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}body.display50 .kumaTick{background:var(--muted);opacity:.3}body.display50 .kumaTick.up{background:var(--good);opacity:1}body.display50 .kumaTick.down{background:var(--pink);opacity:1}body.display50 .kumaFooter{display:none}body.display50 .kumaStale .kumaHeader{opacity:.55}
+body.display50.twoWidgets #weatherWidget{grid-area:3/6/4/10;position:relative;display:block;text-align:left;padding-right:16px}body.display50.twoWidgets #weatherWidget .eyebrow{font-size:12px;max-width:none;color:var(--blue)}body.display50 #weatherWidget .eyebrow:after{display:none!important}body.display50.twoWidgets .weatherReading{display:flex;align-items:center;gap:10px;margin-top:20px}body.display50.twoWidgets #weatherIcon{position:static;width:34px;height:34px}body.display50.twoWidgets #temperature{position:static;font:700 40px 'JetBrains Mono';margin:0}body.display50 #conditions{display:none}body.display50 .weatherDetails{font-size:13.5px;font-weight:700;margin-top:0}body.display50 .weatherDetails>div{display:flex;align-items:center;gap:6px;white-space:nowrap}body.display50 .material-symbols-outlined{font-size:17px;color:var(--blue)}body.display50 .weatherDetails .air{margin-top:18px;color:var(--good)}body.display50 .weatherDetails footer{display:flex;justify-content:space-between;position:absolute;bottom:0;left:0;right:16px;font-size:12px;font-weight:500;white-space:nowrap}body.display50 #uv{color:var(--yellow)}body.display50 .airPoor{color:var(--yellow)}body.display50:not([data-theme=eink-color]) #weatherIcon{filter:grayscale(1)}
+body.display50 #tasksWidget:before{content:'♧';font:700 18px sans-serif;flex:none}
+body.display50 #time{overflow:visible}body.display50.twoWidgets #clockWidget{overflow:visible}
+body.display50.twoWidgets #canvas{grid-template-rows:46px 94px minmax(0,1fr)}
+body.display50[data-theme=eink-mono-light]{--good:#111110;--blue:#111110;--yellow:#111110;--pink:#111110}
+body.display50 .calendarEvent{margin:0}body.display50 .calendarEvent strong{-webkit-line-clamp:1}
+body.display50 #kumaUpdated{font-size:8px}
+body.display50.twoWidgets #weatherWidget{width:174px;padding-right:0}
+body.display50 .weatherDetails footer{right:0}body.display50 #canvas .calendarDay.today,body.display50 #canvas .calendarDay.today *{color:var(--paper)!important}
+body.display50 #canvas .material-symbols-outlined{color:var(--blue)}body.display50 .weatherDetails .air .material-symbols-outlined{color:var(--good)}
+body.display50 #kumaSummary.hasDown,body.display50 .serviceDot[data-status=down],body.display50 .kumaPill.down{color:var(--pink)}
+body.display50 .kumaName:after{content:' ◇';color:var(--muted);font-size:10px}
+body.display50.twoWidgets .weatherReading{justify-content:flex-start}
+body.display50 #canvas .calendarHeading:before{content:'▦';color:var(--blue);font-size:16px}
+body.display50 .calendarHeading{justify-content:flex-start;gap:6px}
+body.display50 #canvas .batteryStatus.lowPower{color:var(--yellow)}body.display50 #canvas .batteryStatus.batteryLow{color:var(--pink)}
+body.display50 #tasksWidget:before{content:'notifications_active';font:17px 'Material Symbols Outlined'}
+body.display50 .kumaName:after{display:none}body.display50 #canvas .kumaName:before{content:attr(data-service);position:static;display:inline-block;width:13px;height:14px;margin:0 5px 0 0;vertical-align:middle;border-radius:0;background:none;font:13px 'Material Symbols Outlined';animation:none!important}
+body.display50 #kumaWidget .eyebrow:before{content:'monitoring';font:15px 'Material Symbols Outlined';margin-right:5px;color:var(--good)}
+body.display50 #kumaUpdated:before{content:'wifi';font:13px 'Material Symbols Outlined';margin-right:4px;color:var(--blue)}
+body.display50 .calendarHeading:before{content:'calendar_month'!important;font:15px 'Material Symbols Outlined'}
+body.display50 #rain:before{content:'water_drop';font:14px 'Material Symbols Outlined';vertical-align:middle;color:var(--blue)}
+body.display50 #uv:before{content:'light_mode';font:14px 'Material Symbols Outlined';vertical-align:middle;margin-right:3px}
+/* Visibility follows Admin flags; layout selectors must never defeat hidden. */
+body.display #canvas [hidden]{display:none!important}
+body.display:not(.display50).bothSecondary #noticeWidget{height:calc(50% - 5px);align-self:start}
+
+/* iPhone 6s portrait canvas: 375 × 667; orientation is resolved by display.js. */
+body.display.twoWidgets.portrait #canvas{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:62px 48px 232px 135px minmax(0,1fr);padding:10px;gap:10px;align-content:stretch}
+body.display.twoWidgets.portrait #overviewWidget{display:contents}
+body.display.twoWidgets.portrait #overviewWidget #clockWidget{grid-area:1/1/2/3;padding:10px 14px}
+body.display.twoWidgets.portrait #overviewWidget #tasksWidget{grid-area:2/1/3/3;max-height:none;padding:4px 10px}
+body.display.twoWidgets.portrait #overviewWidget #tasksWidget .eyebrow{margin:0 0 2px}
+body.display.twoWidgets.portrait #noticeWidget{grid-area:3/1/4/3;height:auto;align-self:stretch;padding:8px 12px}
+body.display.twoWidgets.portrait #kumaWidget{grid-area:4/1/5/3;padding:6px 10px}
+body.display.twoWidgets.portrait #overviewWidget #weatherWidget{grid-area:5/1/6/2;width:auto;padding:8px;display:block}
+body.display.twoWidgets.portrait #kumaList .kumaMonitor{grid-template-columns:36px minmax(0,1fr) 106px}
+body.display.twoWidgets.portrait #noticeCalendar{width:100%}
+body.display.twoWidgets.portrait #noticeWidget .agendaPane{max-height:36px}
+body.display50.twoWidgets.portrait #overviewWidget #clockWidget{padding:0}
+body.display50.twoWidgets.portrait #time{font-size:52px}
+body.display50.twoWidgets.portrait #dateRow{right:0;bottom:0}
+body.display50.twoWidgets.portrait #overviewWidget #tasksWidget{padding:0;display:flex;flex-direction:row;align-items:center}
+body.display50.twoWidgets.portrait #noticeWidget{padding:0}
+body.display50.twoWidgets.portrait #noticeCalendar{display:flex;flex-direction:column;height:100%}
+body.display50.twoWidgets.portrait .monthPane{flex:1;min-height:0;width:100%}
+body.display50.twoWidgets.portrait .agendaPane{flex:none;width:100%;padding:0}
+body.display50.twoWidgets.portrait #kumaWidget{padding:0}
+body.display50.twoWidgets.portrait #kumaList .kumaMonitor{grid-template-columns:8px 38px minmax(0,1fr) 58px}
+body.display50.twoWidgets.portrait .weatherReading{margin-top:8px}
+body.display50.twoWidgets.portrait .weatherDetails{font-size:11px}
+body.display50.twoWidgets.portrait .weatherDetails .air{margin-top:4px}
+body.display50.twoWidgets.portrait .weatherDetails footer{font-size:10px}
+body.display50.twoWidgets.portrait #temperature{font-size:28px}
+body.display50.twoWidgets.portrait #weatherIcon{width:26px;height:26px}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"><style>/* PC-only overrides. Logical 667 × 375 grid scales as a centered 16:9 canvas. */
+html,body.display{width:100vw;height:100vh;overflow:hidden;cursor:none;user-select:none;background:var(--paper,#000)}
+body.display #stage{position:fixed;inset:0;width:100vw;height:100vh;transform:none;display:flex;align-items:center;justify-content:center}
+body.display.twoWidgets #canvas{position:relative;flex:none;width:667px;height:375px;transform:var(--pixel-shift,translate(0,0)) scale(var(--hud-fit,1));transform-origin:center}
+body.display50 .kumaFooter{display:flex;font-size:8px}
+body.display50 .kumaFooter #kumaUptime{display:none}
+body.display #weatherAge{display:block;font-size:8px;max-width:100%;overflow:hidden}
+body.display #health{display:none}
+body.display.twoWidgets #canvas{left:auto;top:auto}
+body.display50 #kumaState{color:var(--muted)}
+body.display50 #kumaState:before{background:var(--good)}
+
+body.display50.twoWidgets #weatherWidget{grid-area:3/6/4/9;width:auto}
+
+body.display #dateRow{display:none!important}
+body.display50.twoWidgets #hourlyWeatherWidget{grid-area:3/9/4/13;min-width:0;min-height:0;border-left:1px solid var(--muted);padding-left:10px;color:var(--ink);overflow:hidden}
+body.display #canvas #hourlyWeatherWidget[hidden]{display:none!important}
+#hourlyWeatherWidget .eyebrow{color:var(--muted);font-size:10px;margin-bottom:10px}
+#hourlyForecast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;font-size:10px;color:var(--muted)}
+#hourlyForecast>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+#hourlyForecast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+#hourlyForecast strong{font-size:19px;font-weight:500;color:var(--ink)}
+#hourlyForecast small{font-size:8px;color:var(--blue)}
+body.display50.twoWidgets #canvas section{background:transparent;border-radius:0;min-width:0;min-height:0}
+
+#hourlyView{height:100%;overflow:hidden}
+
+body.display50.twoWidgets:not(.hasKuma) #weatherWidget{grid-area:2/6/4/9;width:auto}
+body.display50.twoWidgets:not(.hasKuma) #weatherWidget .eyebrow{font-size:15px}
+body.display50.twoWidgets:not(.hasKuma) .weatherReading{margin-top:28px;gap:8px}
+body.display50.twoWidgets:not(.hasKuma) #weatherIcon{width:42px;height:42px}
+body.display50.twoWidgets:not(.hasKuma) #temperature{font-size:46px;line-height:1}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails{font-size:13.5px;margin-top:26px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails .air{margin-top:22px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails .material-symbols-outlined{font-size:17px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails footer{font-size:12.5px}
+body.display50.twoWidgets:not(.hasKuma) #rain:before,body.display50.twoWidgets:not(.hasKuma) #uv:before{font-size:16px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyWeatherWidget{grid-area:2/9/4/13}
+body.display50.twoWidgets:not(.hasKuma) #hourlyWeatherWidget .eyebrow{font-size:10.5px;margin-bottom:20px;white-space:nowrap}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast{gap:24px 8px;font-size:12px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast>div{gap:5px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast span{font-size:10px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast strong{font-size:24px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast small{font-size:10px}
+
+#hourlyWeatherWidget{position:relative}
+
+#aiQuotaView{position:absolute;inset:0 0 0 10px;overflow:hidden;transition:opacity .45s ease}
+#aiQuotaView[hidden]{display:block!important;opacity:0;pointer-events:none}
+.showAiQuota #hourlyForecast,.showAiQuota #hourlyView,.showAiQuota>.eyebrow,.showAiQuota #agentView{opacity:0;pointer-events:none}
+.aiQuotaRow{font-size:10px;margin:7px 0;color:var(--ink)}
+#aiQuotaView small{font-size:8px;color:var(--muted)}
+
+#hourlyWeatherWidget>#hourlyForecast,#hourlyWeatherWidget>.eyebrow{transition:opacity .45s ease}
+</style></head><body class="display"><svg class="weatherSymbols" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="weather-sun" viewBox="0 0 48 48"><g fill="none" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round"><circle cx="24" cy="24" r="9"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9 9l4 4m22 22 4 4M9 39l4-4m22-22 4-4"/></g></symbol><symbol id="period-moon" viewBox="0 0 48 48"><path d="M36 32A17 17 0 0 1 17 8a18 18 0 1 0 23 23Z" fill="none" stroke="#b7c8ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 7v8m-4-4h8" stroke="#b7c8ff" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="weather-cloud" viewBox="0 0 48 48"><path d="M13 36h23a9 9 0 0 0 1-18 13 13 0 0 0-25-2 10 10 0 0 0 1 20Z" fill="#a6bbc8"/></symbol><symbol id="weather-rain" viewBox="0 0 48 48"><path d="M12 29h24a8 8 0 0 0 0-16 12 12 0 0 0-23-1 9 9 0 0 0-1 17Z" fill="#91acbd"/><path d="m14 35-3 7m14-7-3 7m14-7-3 7" stroke="#66beff" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="weather-storm" viewBox="0 0 48 48"><path d="M12 29h24a8 8 0 0 0 0-16 12 12 0 0 0-23-1 9 9 0 0 0-1 17Z" fill="#91acbd"/><path d="m25 25-8 12h7l-3 10 13-16h-9l4-6Z" fill="#ffd36b"/></symbol><symbol id="weather-snow" viewBox="0 0 48 48"><g stroke="#a2deff" stroke-width="2.5" stroke-linecap="round"><path d="M24 5v38M8 14l32 20M8 34l32-20M19 9l5 5 5-5m-10 30 5-5 5 5M10 20l8-1-2-8m22 17-8 1 2 8M10 28l8 1-2 8m22-17-8-1 2-8"/></g></symbol><symbol id="weather-fog" viewBox="0 0 48 48"><path d="M8 13h32M4 23h34M11 33h33" stroke="#a6bbc8" stroke-width="4" stroke-linecap="round"/></symbol></defs></svg><main id="stage"><div id="canvas"><div id="overviewWidget"><section id="clockWidget"><div id="time"><span id="timeMain">—:—</span><span id="dayPeriod" class="new50"></span><span id="timeSeconds"></span></div><div id="dateRow"><div class="clockIndicators"><svg id="dayPeriodIcon" viewBox="0 0 48 48" data-i18n-aria="common.beforeNoon" aria-label="Morning"><use id="dayPeriodUse" href="#weather-sun"></use></svg><div hidden id="batteryStatus" class="batteryStatus" data-i18n-aria="common.batteryAria" aria-label="Battery status"><svg class="batteryIcon" viewBox="0 0 32 16" aria-hidden="true"><rect x="1" y="1" width="26" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="29" y="5" width="2" height="6" rx="1" fill="currentColor"/><rect id="batteryFill" x="3" y="3" width="0" height="10" rx="1" fill="currentColor"/></svg><span id="batteryPercent">—%</span><span id="batteryCharging" hidden>ϟ</span></div></div><div id="date"></div></div></section><section id="tasksWidget"><div class="eyebrow"><span data-i18n="tasks.eyebrow">TODAY'S TASKS</span> <span id="taskCount"></span></div><div id="taskList"></div></section><section id="weatherWidget"><div class="eyebrow" id="city"></div><div class="weatherReading"><svg id="weatherIcon" viewBox="0 0 48 48" data-i18n-aria="common.weatherAria" aria-label="Weather"><use id="weatherIconUse" href="#weather-cloud"></use></svg><div id="temperature">—°</div></div><div class="new50 weatherDetails"><div> <span class="material-symbols-outlined">humidity_percentage</span><span id="humidity" data-i18n="weather.humidityEmpty">Humidity —</span></div><div class="air"><span class="material-symbols-outlined">air</span><span id="airQuality" data-i18n="weather.aqiEmpty">AQI —</span></div><footer><span id="rain" data-i18n="weather.rainEmpty">Rain —</span><span id="uv" data-i18n="weather.uvEmpty">UV —</span></footer></div><div id="conditions" data-i18n="weather.loading">Loading weather</div><small id="weatherAge" hidden aria-live="polite"></small></section></div><section id="noticeWidget"><div id="noticeCalendar"><div class="monthPane"><div class="calendarHeading"><h2 id="calendarMonth"></h2><span class="lunarLabel" data-i18n="calendar.lunarLabel">Lunar</span></div><div id="calendarWeek"></div><div id="calendarDays"></div></div><div class="agendaPane"><div id="calendarAgenda"></div></div></div></section><section id="kumaWidget" hidden><div class="kumaHeader"><div class="eyebrow"><span data-i18n="kuma.eyebrow">MONITORING</span> <span id="kumaHost" hidden>kuma.example.com</span></div><div id="kumaSummary" data-i18n="kuma.summaryEmpty">— UP · — DOWN</div><span id="kumaUpdated" data-i18n="kuma.notUpdated">Not updated</span></div><div id="kumaList"></div><div class="kumaFooter"><small id="kumaState" data-i18n="kuma.status.connecting">Connecting…</small><span id="kumaUptime" data-i18n="kuma.uptimeEmpty">— UPTIME</span></div></section><section id="hourlyWeatherWidget"><div id="hourlyView"><div class="eyebrow" data-i18n="hourly.eyebrow">HOURLY WEATHER</div><div id="hourlyForecast">—</div></div></section></div></main><div id="health" data-i18n-aria="common.healthAria" aria-label="Connection status"></div><div id="dimmer"></div><script>
+// All data is synthetic. No request is sent to a service or API.
+const sampleConfig={"language": "en", "theme": "eink-mono-dark", "rotation": 0, "orientation": "landscape", "fontScale": 1, "dimmer": 0, "pixelShift": false, "accent": "#8fffc1", "timezone": "Asia/Ho_Chi_Minh", "clock": {"enabled": true, "hour12": false, "seconds": false}, "weather": {"enabled": true, "city": "Hanoi", "latitude": 21.0285, "longitude": 105.8542}, "notice": {"enabled": true, "lunarCalendar": true, "title": "Focus on what matters.", "body": "One thing at a time. Small progress every day.", "ticker": false, "events": []}, "tasks": {"enabled": true, "items": [{"text": "Plan a focused day", "done": false}, {"text": "Take a screen break", "done": true}]}, "metric": {"enabled": true, "label": "FOCUS", "value": "Deep work", "mode": "manual", "target": "", "url": ""}, "uptimeKuma": {"enabled": true, "baseUrl": "https://kuma.example.com", "apiKey": "", "pollIntervalSec": 30, "maxMonitors": 8, "importantNames": [], "selectedMonitorIds": [], "focusMode": false}, "screensaver": {"nightDim": false}, "hourlyWeather": {"enabled": true, "hours": 6}, "aiAgents": {"enabled": true, "rotateSeconds": 5, "agents": [{"id": "codex", "label": "Codex SAMPLE"}, {"id": "claude", "label": "Claude SAMPLE"}, {"id": "antigravity", "label": "Antigravity SAMPLE"}]}};
+const demoQuery=new URLSearchParams(location.search);
+sampleConfig.notice.lunarCalendar=demoQuery.get('lunar')!=='0';
+const sampleKuma={connection:'ok',summary:{up:3,down:0},lastUpdatedAt:Date.now(),monitors:['Web SAMPLE','Mail SAMPLE','Data SAMPLE'].map((name,i)=>({id:i,name,status:'up',uptimePercent:99.98,history:Array.from({length:10},(_,j)=>({status:1,at:j}))}))};
+window.fetch=async function(url){let data;switch(String(url)){
+case '/api/time':data={epochMs:Date.now(),source:'host'};break;
+case '/api/config':data={config:sampleConfig,revision:1};break;
+case '/api/kuma':data=sampleKuma;break;
+case '/api/ai-agents':data={updated_at:new Date().toISOString(),stale:false,agents:sampleConfig.aiAgents.agents.map((a,i)=>({id:a.id,label:a.label,busy:i===0,quota:{h5:{remaining:85-i*15},week:{remaining:72-i*12}}}))};break;
+case '/api/weather':data={temperature_2m:24,weather_code:2,relative_humidity_2m:68,us_aqi:42,uv_index:3,precipitation_probability:10,hourly:Array.from({length:6},(_,i)=>({time:Date.now()+(i+1)*3600000,temperature:24-i,code:i<3?2:61,rain:i*10}))};break;
+default:throw Error('Demo has no network API');}return {ok:true,json:async()=>structuredClone(data)};};
+window.EventSource=class {addEventListener(type,fn){if(type==='config'||type==='kuma')setTimeout(()=>fn({data:JSON.stringify(type==='config'?{config:sampleConfig,revision:1}:sampleKuma)}),0);}};
+</script><script>(function(root){'use strict';
+var DICT={
+ vi:{
+"ai.title":"Tác nhân AI",
+"ai.endpoint":"URL nguồn quota",
+"ai.seconds":"Thời gian hiển thị (giây)",
+"ai.test":"Kiểm tra nguồn",
+"ai.ok":"Kết nối thành công · {count} tác nhân",
+"ai.error":"Không đọc được nguồn quota",
+"ai.stale":"Dữ liệu cũ",
+"ai.row":"{label} · 5h {h5} · Tuần {week}",
+
+  'page.screensaverTitle':'Still · PC Screensaver',
+  'page.adminTitle':'Screensaver · Quản trị',
+  'common.healthAria':'Trạng thái kết nối',
+  'common.batteryAria':'Trạng thái pin',
+  'common.weatherAria':'Thời tiết',
+  'common.beforeNoon':'Trước buổi trưa',
+  'common.afterNoon':'Sau buổi trưa',
+
+  'tasks.eyebrow':'VIỆC HÔM NAY',
+  'tasks.doneSuffix':' · Hoàn thành',
+  'tasks.pendingSuffix':' · Chưa hoàn thành',
+
+  'weather.loading':'Đang tải thời tiết',
+  'weather.humidity':'Độ ẩm {value}%',
+  'weather.humidityEmpty':'Độ ẩm —',
+  'weather.rain':'Mưa {value}%',
+  'weather.rainEmpty':'Mưa —',
+  'weather.uv':'UV {value}',
+  'weather.uvEmpty':'UV —',
+  'weather.aqi':'AQI {value} · {level}',
+  'weather.aqiEmpty':'AQI —',
+  'weather.aqiGood':'TỐT',
+  'weather.aqiModerate':'VỪA',
+  'weather.aqiPoor':'KÉM',
+  'weather.aqiBad':'XẤU',
+  'weather.conditionsHumidity':'{cond} · {humidity}% độ ẩm',
+  'weather.stale':'Dữ liệu thời tiết cũ · đang thử lại',
+  'weather.error':'Chưa lấy được thời tiết · đang thử lại',
+  'weather.cond.clear':'Trời quang',
+  'weather.cond.cloudy':'Có mây',
+  'weather.cond.fog':'Sương mù',
+  'weather.cond.drizzle':'Mưa phùn',
+  'weather.cond.rain':'Mưa',
+  'weather.cond.snow':'Tuyết',
+  'weather.cond.showers':'Mưa rào',
+  'weather.cond.snowShowers':'Tuyết rào',
+  'weather.cond.storm':'Dông',
+
+  'hourly.eyebrow':'THỜI TIẾT THEO GIỜ',
+  'hourly.rain':'{value}% mưa',
+
+  'calendar.lunarLabel':'Âm lịch',
+  'calendar.noEvents':'Hôm nay chưa có ghi chú',
+  'calendar.allDay':'Cả ngày',
+  'calendar.moreEvents':'+{count} ghi chú khác · xem /admin',
+
+  'kuma.eyebrow':'GIÁM SÁT',
+  'kuma.summaryEmpty':'— UP · — DOWN',
+  'kuma.pending':'CHỜ',
+  'kuma.maintenance':'BẢO TRÌ',
+  'kuma.unknown':'CHƯA RÕ',
+  'kuma.barsAria':'{count} mẫu gần nhất',
+  'kuma.status.ok':'Đã kết nối',
+  'kuma.status.loading':'Đang lấy metrics…',
+  'kuma.status.disabled':'Đã tắt',
+  'kuma.status.needs_key':'Nhập API Key trong admin',
+  'kuma.status.error':'Mất kết nối',
+  'kuma.status.connecting':'Đang kết nối…',
+  'kuma.status.connectedLocal':'Đã kết nối · Máy chủ nội bộ',
+  'kuma.noMatchFilter':' · Không có monitor khớp bộ lọc',
+  'kuma.hiddenCount':' · còn {count} monitor',
+  'kuma.stalePrefix':'Dữ liệu cũ · ',
+  'kuma.updatedPrefix':'Cập nhật {time} · ',
+  'kuma.updatedShortStale':'Cũ {time}',
+  'kuma.notUpdated':'Chưa cập nhật',
+  'kuma.uptimeEmpty':'— UPTIME',
+  'kuma.uptimeValue':'{value}% UPTIME',
+  'kuma.uptimeTitle':'Trung bình uptime của monitor hiển thị trong cửa sổ lịch sử cục bộ; không phải SLA 24 giờ',
+  'kuma.unreachable':'Không liên lạc được máy chủ dashboard',
+  'kuma.offline':'Mất kết nối với PC · đang nối lại',
+
+  'time.ntpOk':'Giờ chuẩn NTP',
+  'time.ntpRetry':'NTP · đang thử kết nối lại',
+  'time.hostFallback':'Giờ máy chủ · chờ NTP',
+
+  'admin.tag':'SCREENSAVER PC / LOCALHOST:3001',
+  'admin.title':'Windows Screensaver Dashboard',
+  'admin.subtitlePublic':'Cấu hình riêng cổng 3001.',
+  'admin.connecting':'Đang kết nối…',
+  'admin.connectedLive':'● Đang kết nối trực tiếp',
+  'admin.reconnecting':'Đang kết nối lại…',
+  'admin.autoSaveHint':'Thay đổi được lưu tự động',
+  'admin.navAria':'Nhóm thiết lập',
+  'admin.nav.display':'Màn hình',
+  'admin.nav.palette':'Màu sắc',
+  'admin.nav.calendar':'Lịch & việc',
+  'admin.nav.kuma':'Uptime Kuma',
+  'admin.nav.weather':'Thời tiết / SNTP',
+  'admin.nav.open':'↗ Mở Screensaver',
+
+  'admin.palette.legend':'Màu sắc · Trang quản trị /admin',
+  'admin.palette.desc':'Đổi màu ngay cho trang quản trị này. Tự lưu trong trình duyệt theo địa chỉ truy cập, không đổi màu màn hình Screensaver.',
+  'admin.palette.reset':'Khôi phục màu Admin mặc định',
+  'admin.palette.saved':'Đã lưu màu Admin trong trình duyệt này.',
+  'admin.palette.tempOnly':'Đã đổi màu tạm thời; trình duyệt không cho lưu. Màu sẽ mất khi tải lại.',
+  'admin.palette.hexInvalid':'Nhập mã #RRGGBB',
+  'admin.palette.hexAria':'{label} mã hex',
+  'admin.palette.field.background':'Nền trang',
+  'admin.palette.field.panel':'Nền thẻ / panel',
+  'admin.palette.field.border':'Viền',
+  'admin.palette.field.text':'Chữ chính',
+  'admin.palette.field.muted':'Chữ phụ',
+  'admin.palette.field.accent':'Màu nhấn',
+  'admin.palette.preset.0':'Đêm / Cyan',
+  'admin.palette.preset.1':'Đêm / Hổ phách',
+  'admin.palette.preset.2':'Sáng / Cobalt',
+  'admin.palette.preset.3':'Tương phản cao',
+
+  'admin.display.legend':'Hiển thị & màn hình',
+  'admin.display.language':'Ngôn ngữ / Language',
+  'admin.display.languageHint':'Áp dụng ngay cho cả màn hình Screensaver và trang quản trị.',
+  'admin.display.theme':'Giao diện dashboard',
+  'admin.display.themeMonoDark':'E-ink đơn sắc tối · 50cm',
+  'admin.display.themeMonoLight':'E-ink đơn sắc sáng · 50cm',
+  'admin.display.themeColor':'E-ink màu · 50cm',
+  'admin.display.themeHint':'Theme này chỉ áp dụng cho màn hình Screensaver.',
+  'admin.display.layoutHint':'Bố cục 16:9 tự co giãn theo màn hình PC.',
+  'admin.display.fontScale':'Cỡ chữ (0.6–2)',
+  'admin.display.dimmer':'Giảm sáng ban đêm',
+  'admin.display.pixelShift':'Dịch điểm ảnh ±6px mỗi phút',
+  'admin.display.nightDim':'Dịu sáng 22:00–06:00',
+  'admin.display.timezone':'Múi giờ',
+
+  'admin.weather.legend':'Đồng hồ · Thời tiết / AQI / UV · SNTP',
+  'admin.weather.ntpChecking':'Đang kiểm tra NTP…',
+  'admin.weather.ntpSynced':'Giờ chuẩn NTP · {server} · {time}',
+  'admin.weather.ntpFallback':'Chưa kết nối NTP · tạm dùng giờ máy chủ',
+  'admin.weather.syncNow':'Đồng bộ giờ NTP ngay',
+  'admin.weather.showClock':'Hiện đồng hồ và ngày tháng',
+  'admin.weather.hour12':'Định dạng 12 giờ',
+  'admin.weather.seconds':'Hiện giây',
+  'admin.weather.showWeather':'Hiện thời tiết',
+  'admin.weather.showHourly':'Hiện Thời tiết theo giờ (độc lập)',
+  'admin.weather.hoursCount':'Số mốc giờ',
+  'admin.weather.hours4':'4 giờ',
+  'admin.weather.hours5':'5 giờ',
+  'admin.weather.hours6':'6 giờ',
+  'admin.weather.city':'Thành phố',
+  'admin.weather.latitude':'Vĩ độ',
+  'admin.weather.longitude':'Kinh độ',
+
+  'admin.calendar.legend':'Lịch & ghi chú',
+  'admin.calendar.showNotice':'Hiện lịch và ghi chú',
+  'admin.calendar.lunarCalendar':'Lịch âm / Lunar calendar',
+  'admin.calendar.hint':'Lịch Việt Nam UTC+7. Để ngày trống: ghi chú ghim mỗi ngày. Lặp tính từ ngày đã chọn; ngày không tồn tại trong tháng được bỏ qua. Tối đa 100 mục.',
+  'admin.calendar.addNote':'Thêm ghi chú / sự kiện',
+  'admin.calendar.legacySummary':'Ghi chú cũ · luôn hiện mỗi ngày',
+  'admin.calendar.title':'Tiêu đề',
+  'admin.calendar.subtitle':'Dòng phụ',
+  'admin.calendar.noteSubtitle':'Dòng phụ · Cả ngày / giờ / nội dung ngắn',
+  'admin.calendar.startDate':'Ngày dương lịch bắt đầu',
+  'admin.calendar.color':'Màu vạch / chấm',
+  'admin.calendar.repeat':'Lặp',
+  'admin.calendar.repeat.none':'Không lặp',
+  'admin.calendar.repeat.daily':'Hằng ngày',
+  'admin.calendar.repeat.weekly':'Hằng tuần',
+  'admin.calendar.repeat.monthly':'Hằng tháng',
+  'admin.calendar.repeat.yearly':'Hằng năm',
+  'admin.calendar.deleteNote':'Xoá ghi chú',
+  'admin.calendar.newNoteTitle':'Ghi chú mới',
+
+  'admin.tasks.legend':'Việc hôm nay',
+  'admin.tasks.showTasks':'Hiện Việc hôm nay trên cùng',
+  'admin.tasks.hint':'Hiển thị ở hàng trên; có thể ẩn/hiện độc lập với các khối khác. Đánh dấu, sửa và sắp xếp tại đây. Tối đa 50 việc.',
+  'admin.tasks.addTask':'Thêm công việc',
+  'admin.tasks.doneAria':'Đã hoàn thành',
+  'admin.tasks.textAria':'Nội dung công việc',
+  'admin.tasks.moveUp':'Chuyển lên',
+  'admin.tasks.moveDown':'Chuyển xuống',
+  'admin.tasks.deleteTask':'Xoá công việc',
+  'admin.tasks.newTaskText':'Công việc mới',
+
+  'admin.screen.title':'Màn hình Screensaver',
+  'admin.screen.open':'Mở màn hình',
+  'admin.screen.reloadScreen':'Tải lại Screensaver',
+  'admin.screen.reloadSettings':'Tải lại cài đặt',
+
+  'admin.kuma.title':'Uptime Kuma (tùy chọn / optional)',
+  'admin.kuma.desc':'Tùy chọn giám sát dịch vụ qua Uptime Kuma (3 monitor đầu theo thứ tự chọn, 10 heartbeat thật). Khi tắt, bố cục tự mở rộng phần thời tiết và không lấy dữ liệu Kuma. API Key không được gửi tới màn hình Screensaver.',
+  'admin.kuma.enable':'Bật Uptime Kuma (tùy chọn / optional) · bấm Lưu cấu hình Kuma để áp dụng',
+  'admin.kuma.url':'URL máy chủ',
+  'admin.kuma.apiKey':'API Key Prometheus',
+  'admin.kuma.showKey':'Hiện khoá mới',
+  'admin.kuma.hideKey':'Ẩn khoá mới',
+  'admin.kuma.checkingKey':'Đang kiểm tra khoá đã lưu…',
+  'admin.kuma.keySaved':'Đã lưu khoá trên PC. Để trống để giữ nguyên; khoá cũ không được gửi lại trình duyệt.',
+  'admin.kuma.keyMissing':'Chưa có API Key. Dán khoá Prometheus của Uptime Kuma vào ô bên trên.',
+  'admin.kuma.keySavedPlaceholder':'Đã lưu · nhập để thay khoá',
+  'admin.kuma.keyPlaceholder':'API Key Prometheus',
+  'admin.kuma.clearKey':'Xoá khoá đã lưu khi bấm Lưu',
+  'admin.kuma.interval':'Chu kỳ lấy metrics (giây)',
+  'admin.kuma.maxMonitors':'Số monitor hiển thị tối đa',
+  'admin.kuma.blocksHint':'Bốn khối Lịch & ghi chú, GIÁM SÁT, Thời tiết và Thời tiết theo giờ bật/tắt độc lập, có thể hiện cùng lúc. Việc hôm nay cũng có lựa chọn riêng; đồng hồ luôn hiện.',
+  'admin.kuma.monitorsLabel':'Monitor hiển thị · chọn tối đa 8',
+  'admin.kuma.monitorsHint':'Để trống: tự ưu tiên monitor DOWN. Khi chọn: dùng đúng thứ tự bên dưới. Bấm ↑ / ↓ để sắp xếp, rồi Lưu cấu hình Kuma. Tỷ lệ % tính theo 24 mẫu đã thu thập.',
+  'admin.kuma.testBtn':'Kiểm tra kết nối / Test Metrics',
+  'admin.kuma.saveBtn':'Lưu cấu hình Kuma',
+  'admin.kuma.reloadBtn':'Tải lại cài đặt Kuma',
+  'admin.kuma.loading':'Đang tải cài đặt…',
+  'admin.kuma.disabledHint':'Uptime Kuma đang tắt (tùy chọn).',
+  'admin.kuma.disabledLoadHint':'Uptime Kuma đang tắt (tùy chọn). Bật công tắc để cấu hình.',
+  'admin.kuma.readyHint':'Cài đặt Kuma đã sẵn sàng. Kiểm tra kết nối trước khi lưu.',
+  'admin.kuma.openedHint':'Đã mở cấu hình Uptime Kuma. Bấm Lưu cấu hình Kuma để áp dụng.',
+  'admin.kuma.willDisableHint':'Sẽ tắt Uptime Kuma sau khi bấm Lưu cấu hình Kuma.',
+  'admin.kuma.draftInvalid':'Kiểm tra URL, chu kỳ và số monitor.',
+  'admin.kuma.max8':'Chỉ được chọn tối đa 8 monitor.',
+  'admin.kuma.noCatalog':'Chưa có danh sách. Lưu API Key và bật widget để tải monitor.',
+  'admin.kuma.testing':'Đang kiểm tra HTTPS /metrics…',
+  'admin.kuma.testNotSaved':'{message} · Chưa áp dụng/lưu thay đổi.',
+  'admin.kuma.testFailed':'Kiểm tra thất bại: {error}',
+  'admin.kuma.saved':'Đã lưu cấu hình Kuma trên PC.',
+  'admin.kuma.saveFailed':'Không lưu được: {error}',
+  'admin.kuma.reqFailed':'Yêu cầu Kuma thất bại',
+  'admin.kuma.waitingMetrics':'Đang chờ dữ liệu metrics…',
+  'admin.kuma.metricsSummary':'{stale}{total} monitor · {up} UP / {down} DOWN{error}',
+  'admin.kuma.dashboardUnreachable':'Không kết nối được máy chủ dashboard',
+
+  'admin.saveBar.revision':'Revision {rev}',
+  'admin.saveBar.saveNow':'Lưu ngay · Ctrl+S',
+  'admin.saveBar.loading':'Đang tải cài đặt…',
+  'admin.msg.loaded':'Đã tải cài đặt',
+  'admin.msg.pendingSave':'Đang chờ lưu…',
+  'admin.msg.savingLatest':'Đang lưu thay đổi mới nhất…',
+  'admin.msg.saved':'Đã lưu · màn hình đã cập nhật',
+  'admin.msg.invalidFields':'Chưa lưu: vui lòng kiểm tra ô đang được đánh dấu.',
+  'admin.msg.conflictPending':'Chưa lưu: cấu hình đã đổi ở nơi khác. Sao chép nội dung cần giữ rồi bấm Tải lại cài đặt.',
+  'admin.msg.conflictMerge':'Cùng một cài đặt đã đổi ở nơi khác. Sao chép nội dung cần giữ rồi bấm Tải lại cài đặt.',
+  'admin.msg.saveError':'Chưa lưu: {error} · Sao chép nội dung cần giữ rồi bấm Tải lại cài đặt.',
+  'admin.msg.timeout':'Máy chủ phản hồi quá lâu. Kiểm tra kết nối rồi thử lại.',
+  'admin.msg.reloadSent':'Đã gửi lệnh tải lại tới các màn hình',
+
+  'error.invalidConfig':'Cấu hình không hợp lệ',
+  'error.crossOrigin':'Đã từ chối yêu cầu từ trang khác',
+  'error.configConflict':'Cài đặt đã đổi ở nơi khác. Hãy tải lại trước khi lưu.',
+  'error.localKumaOnly':'Mở http://localhost:3001/admin trên PC máy chủ để nhập/lưu API Key.',
+  'error.kumaConflict':'Cài đặt Kuma đã đổi ở nơi khác. Tải lại cài đặt Kuma trước khi lưu.',
+  'error.kumaSaveFailed':'Không lưu được cấu hình Kuma trên PC.',
+  'error.weatherFailed':'Không lấy được thời tiết',
+  'error.invalidJson':'Dữ liệu JSON không hợp lệ.',
+  'error.payloadTooLarge':'Dữ liệu yêu cầu quá lớn.',
+  'error.requestFailed':'Yêu cầu thất bại',
+  'metric.online':'Hoạt động',
+  'metric.unreachable':'Không kết nối được',
+  'calendar.error.maxNotes':'Tối đa 100 ghi chú',
+  'calendar.error.invalidNote':'Ghi chú không hợp lệ',
+  'calendar.error.invalidDate':'Ngày ghi chú không hợp lệ (1900–2100)',
+  'calendar.error.repeatNeedsDate':'Cần chọn ngày bắt đầu lặp',
+  'kuma.testSuccess':'Đã lấy metrics: {total} monitor, {up} UP / {down} DOWN.',
+  'kuma.error.config':'Cấu hình Uptime Kuma không hợp lệ (chu kỳ 10–3600 giây, 1–8 monitor).',
+  'kuma.error.invalidUrl':'URL Uptime Kuma không hợp lệ.',
+  'kuma.error.httpsOnly':'URL Kuma phải dùng HTTPS, không kèm tài khoản, query hoặc fragment.',
+  'kuma.error.maxSelected':'Chọn tối đa 8 monitor.',
+  'kuma.error.missingSettings':'Thiếu cài đặt Kuma.',
+  'kuma.error.invalidClearKey':'Thao tác xoá khoá không hợp lệ.',
+  'kuma.error.invalidApiKey':'API Key không hợp lệ.',
+  'kuma.error.keyConflict':'Chọn nhập khoá mới hoặc xoá khoá, không đồng thời.',
+  'kuma.error.reenterKey':'Khi đổi URL, hãy nhập lại API Key cho địa chỉ mới.',
+  'kuma.error.tooLargeOrBad':'Metrics quá lớn hoặc sai định dạng.',
+  'kuma.error.tooManyMonitors':'Metrics có quá nhiều monitor.',
+  'kuma.error.notFoundMetrics':'Không tìm thấy metrics Uptime Kuma; có thể nhận trang đăng nhập thay vì /metrics.',
+  'kuma.error.history':'Không đọc/lưu được kuma-history.json trên PC.',
+  'kuma.error.timeout':'Hết thời gian chờ metrics (8 giây).',
+  'kuma.error.tls':'Chứng chỉ TLS không hợp lệ. Kiểm tra chứng chỉ/chuỗi CA của máy chủ Kuma.',
+  'kuma.error.network':'Không kết nối được Kuma. Kiểm tra DNS, Internet và proxy của máy chủ PC.',
+  'kuma.error.needsKey':'Chưa nhập API Key Prometheus của Uptime Kuma.',
+  'kuma.error.needsKeyAdmin':'Nhập API Key trong admin để lấy metrics.',
+  'kuma.error.auth':'Không được phép (HTTP {status}). Kiểm tra khoá hết hạn/bị tắt và proxy bảo vệ /metrics.',
+  'kuma.error.redirect':'Metrics trả redirect. Hãy nhập URL HTTPS trực tiếp; khoá không được chuyển tiếp.',
+  'kuma.error.notFound':'Không tìm thấy /metrics (HTTP 404). Kiểm tra base URL.',
+  'kuma.error.http':'Máy chủ metrics trả HTTP {status}.',
+  'kuma.error.empty':'Metrics rỗng.',
+  'kuma.error.limit4mb':'Metrics vượt quá giới hạn 4 MB.'
+ },
+ en:{
+"ai.title":"AI agents",
+"ai.endpoint":"Quota endpoint URL",
+"ai.seconds":"Display duration (seconds)",
+"ai.test":"Test endpoint",
+"ai.ok":"Connected · {count} agents",
+"ai.error":"Quota endpoint unavailable",
+"ai.stale":"Stale data",
+"ai.row":"{label} · 5h {h5} · Week {week}",
+
+  'page.screensaverTitle':'Still · PC Screensaver',
+  'page.adminTitle':'Screensaver · Admin',
+  'common.healthAria':'Connection status',
+  'common.batteryAria':'Battery status',
+  'common.weatherAria':'Weather',
+  'common.beforeNoon':'Morning',
+  'common.afterNoon':'Afternoon & evening',
+
+  'tasks.eyebrow':"TODAY'S TASKS",
+  'tasks.doneSuffix':' · Completed',
+  'tasks.pendingSuffix':' · Incomplete',
+
+  'weather.loading':'Loading weather',
+  'weather.humidity':'Humidity {value}%',
+  'weather.humidityEmpty':'Humidity —',
+  'weather.rain':'Rain {value}%',
+  'weather.rainEmpty':'Rain —',
+  'weather.uv':'UV {value}',
+  'weather.uvEmpty':'UV —',
+  'weather.aqi':'AQI {value} · {level}',
+  'weather.aqiEmpty':'AQI —',
+  'weather.aqiGood':'GOOD',
+  'weather.aqiModerate':'FAIR',
+  'weather.aqiPoor':'POOR',
+  'weather.aqiBad':'BAD',
+  'weather.conditionsHumidity':'{cond} · {humidity}% humidity',
+  'weather.stale':'Stale weather data · retrying',
+  'weather.error':'Weather unavailable · retrying',
+  'weather.cond.clear':'Clear',
+  'weather.cond.cloudy':'Cloudy',
+  'weather.cond.fog':'Fog',
+  'weather.cond.drizzle':'Drizzle',
+  'weather.cond.rain':'Rain',
+  'weather.cond.snow':'Snow',
+  'weather.cond.showers':'Showers',
+  'weather.cond.snowShowers':'Snow showers',
+  'weather.cond.storm':'Storm',
+
+  'hourly.eyebrow':'HOURLY WEATHER',
+  'hourly.rain':'{value}% rain',
+
+  'calendar.lunarLabel':'Lunar',
+  'calendar.noEvents':'No notes for today',
+  'calendar.allDay':'All day',
+  'calendar.moreEvents':'+{count} more notes · see /admin',
+
+  'kuma.eyebrow':'MONITORING',
+  'kuma.summaryEmpty':'— UP · — DOWN',
+  'kuma.pending':'PENDING',
+  'kuma.maintenance':'MAINT',
+  'kuma.unknown':'UNKNOWN',
+  'kuma.barsAria':'Last {count} heartbeats',
+  'kuma.status.ok':'Connected',
+  'kuma.status.loading':'Fetching metrics…',
+  'kuma.status.disabled':'Disabled',
+  'kuma.status.needs_key':'Enter API Key in Admin',
+  'kuma.status.error':'Disconnected',
+  'kuma.status.connecting':'Connecting…',
+  'kuma.status.connectedLocal':'Connected · Local host',
+  'kuma.noMatchFilter':' · No monitors match filter',
+  'kuma.hiddenCount':' · {count} more monitors',
+  'kuma.stalePrefix':'Stale · ',
+  'kuma.updatedPrefix':'Updated {time} · ',
+  'kuma.updatedShortStale':'Stale {time}',
+  'kuma.notUpdated':'Not updated',
+  'kuma.uptimeEmpty':'— UPTIME',
+  'kuma.uptimeValue':'{value}% UPTIME',
+  'kuma.uptimeTitle':'Average uptime of visible monitors in local history window; not a 24h SLA',
+  'kuma.unreachable':'Cannot reach dashboard server',
+  'kuma.offline':'Disconnected from PC · reconnecting',
+
+  'time.ntpOk':'NTP synced time',
+  'time.ntpRetry':'NTP · retrying connection',
+  'time.hostFallback':'Host clock · waiting for NTP',
+
+  'admin.tag':'SCREENSAVER PC / LOCALHOST:3001',
+  'admin.title':'Windows Screensaver Dashboard',
+  'admin.subtitlePublic':'Standalone port 3001 configuration.',
+  'admin.connecting':'Connecting…',
+  'admin.connectedLive':'● Connected live',
+  'admin.reconnecting':'Reconnecting…',
+  'admin.autoSaveHint':'Changes are saved automatically',
+  'admin.navAria':'Settings sections',
+  'admin.nav.display':'Display',
+  'admin.nav.palette':'Colors',
+  'admin.nav.calendar':'Calendar & tasks',
+  'admin.nav.kuma':'Uptime Kuma',
+  'admin.nav.weather':'Weather / SNTP',
+  'admin.nav.open':'↗ Open Screensaver',
+
+  'admin.palette.legend':'Colors · Admin page /admin',
+  'admin.palette.desc':'Applies immediately to this Admin page only. Saved locally in your browser per origin; does not change the Screensaver display.',
+  'admin.palette.reset':'Reset default Admin colors',
+  'admin.palette.saved':'Admin colors saved in this browser.',
+  'admin.palette.tempOnly':'Colors applied temporarily; browser blocked storage. Colors will reset on reload.',
+  'admin.palette.hexInvalid':'Enter a #RRGGBB color code',
+  'admin.palette.hexAria':'{label} hex code',
+  'admin.palette.field.background':'Page background',
+  'admin.palette.field.panel':'Card / panel background',
+  'admin.palette.field.border':'Border',
+  'admin.palette.field.text':'Primary text',
+  'admin.palette.field.muted':'Secondary text',
+  'admin.palette.field.accent':'Accent color',
+  'admin.palette.preset.0':'Night / Cyan',
+  'admin.palette.preset.1':'Night / Amber',
+  'admin.palette.preset.2':'Light / Cobalt',
+  'admin.palette.preset.3':'High contrast',
+
+  'admin.display.legend':'Display & screen',
+  'admin.display.language':'Ngôn ngữ / Language',
+  'admin.display.languageHint':'Applies immediately to both the Screensaver and Admin pages.',
+  'admin.display.theme':'Dashboard theme',
+  'admin.display.themeMonoDark':'E-ink mono dark · 50cm',
+  'admin.display.themeMonoLight':'E-ink mono light · 50cm',
+  'admin.display.themeColor':'E-ink color · 50cm',
+  'admin.display.themeHint':'This theme applies only to the Screensaver display.',
+  'admin.display.layoutHint':'16:9 canvas scales automatically to your PC screen.',
+  'admin.display.fontScale':'Font scale (0.6–2)',
+  'admin.display.dimmer':'Night dimmer',
+  'admin.display.pixelShift':'Pixel shift ±6px every minute',
+  'admin.display.nightDim':'Auto dim 22:00–06:00',
+  'admin.display.timezone':'Timezone',
+
+  'admin.weather.legend':'Clock · Weather / AQI / UV · SNTP',
+  'admin.weather.ntpChecking':'Checking NTP…',
+  'admin.weather.ntpSynced':'NTP synced · {server} · {time}',
+  'admin.weather.ntpFallback':'NTP unavailable · using host clock',
+  'admin.weather.syncNow':'Sync NTP time now',
+  'admin.weather.showClock':'Show clock and date',
+  'admin.weather.hour12':'12-hour format',
+  'admin.weather.seconds':'Show seconds',
+  'admin.weather.showWeather':'Show current weather',
+  'admin.weather.showHourly':'Show hourly weather (independent)',
+  'admin.weather.hoursCount':'Forecast hours',
+  'admin.weather.hours4':'4 hours',
+  'admin.weather.hours5':'5 hours',
+  'admin.weather.hours6':'6 hours',
+  'admin.weather.city':'City',
+  'admin.weather.latitude':'Latitude',
+  'admin.weather.longitude':'Longitude',
+
+  'admin.calendar.legend':'Calendar & notes',
+  'admin.calendar.showNotice':'Show calendar and notes',
+  'admin.calendar.lunarCalendar':'Lunar calendar',
+  'admin.calendar.hint':'Vietnam UTC+7 calendar. Leave date blank to pin a daily note. Repeats start from the chosen date; non-existent dates in a month are skipped. Up to 100 entries.',
+  'admin.calendar.addNote':'Add note / event',
+  'admin.calendar.legacySummary':'Legacy note · always shown daily',
+  'admin.calendar.title':'Title',
+  'admin.calendar.subtitle':'Subtitle',
+  'admin.calendar.noteSubtitle':'Subtitle · All day / time / short note',
+  'admin.calendar.startDate':'Start solar date',
+  'admin.calendar.color':'Accent bar / dot color',
+  'admin.calendar.repeat':'Repeat',
+  'admin.calendar.repeat.none':'No repeat',
+  'admin.calendar.repeat.daily':'Daily',
+  'admin.calendar.repeat.weekly':'Weekly',
+  'admin.calendar.repeat.monthly':'Monthly',
+  'admin.calendar.repeat.yearly':'Yearly',
+  'admin.calendar.deleteNote':'Delete note',
+  'admin.calendar.newNoteTitle':'New note',
+
+  'admin.tasks.legend':"Today's tasks",
+  'admin.tasks.showTasks':"Show Today's tasks at top",
+  'admin.tasks.hint':'Shown in the top bar; toggles independently from other widgets. Check off, edit, and reorder here. Up to 50 tasks.',
+  'admin.tasks.addTask':'Add task',
+  'admin.tasks.doneAria':'Completed',
+  'admin.tasks.textAria':'Task text',
+  'admin.tasks.moveUp':'Move up',
+  'admin.tasks.moveDown':'Move down',
+  'admin.tasks.deleteTask':'Delete task',
+  'admin.tasks.newTaskText':'New task',
+
+  'admin.screen.title':'Screensaver display',
+  'admin.screen.open':'Open display',
+  'admin.screen.reloadScreen':'Reload Screensaver',
+  'admin.screen.reloadSettings':'Reload settings',
+
+  'admin.kuma.title':'Uptime Kuma (optional)',
+  'admin.kuma.desc':'Optional service monitoring via Uptime Kuma (first 3 selected monitors, 10 live heartbeats). When disabled, weather panels expand automatically and no Kuma requests are made. The API Key is never sent to the Screensaver view.',
+  'admin.kuma.enable':'Enable Uptime Kuma (optional) · click Save Kuma settings to apply',
+  'admin.kuma.url':'Server URL',
+  'admin.kuma.apiKey':'Prometheus API Key',
+  'admin.kuma.showKey':'Show new key',
+  'admin.kuma.hideKey':'Hide new key',
+  'admin.kuma.checkingKey':'Checking saved key…',
+  'admin.kuma.keySaved':'Key saved on PC. Leave blank to keep existing key; saved keys are never sent back to the browser.',
+  'admin.kuma.keyMissing':'No API Key yet. Paste your Uptime Kuma Prometheus key above.',
+  'admin.kuma.keySavedPlaceholder':'Saved · enter to replace key',
+  'admin.kuma.keyPlaceholder':'Prometheus API Key',
+  'admin.kuma.clearKey':'Clear saved key when saving',
+  'admin.kuma.interval':'Metrics poll interval (seconds)',
+  'admin.kuma.maxMonitors':'Max visible monitors',
+  'admin.kuma.blocksHint':"Calendar & notes, MONITORING, Weather, and Hourly weather toggle independently and can appear together. Today's tasks also toggles separately; clock is always shown.",
+  'admin.kuma.monitorsLabel':'Visible monitors · select up to 8',
+  'admin.kuma.monitorsHint':'Leave empty to prioritize DOWN monitors automatically. When selected, monitors appear in the order below. Use ↑ / ↓ to reorder, then save Kuma settings. Percentage uses up to 24 collected samples.',
+  'admin.kuma.testBtn':'Test Connection / Test Metrics',
+  'admin.kuma.saveBtn':'Save Kuma settings',
+  'admin.kuma.reloadBtn':'Reload Kuma settings',
+  'admin.kuma.loading':'Loading settings…',
+  'admin.kuma.disabledHint':'Uptime Kuma is disabled (optional).',
+  'admin.kuma.disabledLoadHint':'Uptime Kuma is disabled (optional). Toggle on to configure.',
+  'admin.kuma.readyHint':'Kuma settings ready. Test connection before saving.',
+  'admin.kuma.openedHint':'Uptime Kuma settings opened. Click Save Kuma settings to apply.',
+  'admin.kuma.willDisableHint':'Uptime Kuma will be disabled after clicking Save Kuma settings.',
+  'admin.kuma.draftInvalid':'Check URL, poll interval, and max monitors.',
+  'admin.kuma.max8':'Select at most 8 monitors.',
+  'admin.kuma.noCatalog':'No monitors loaded yet. Save an API Key and enable the widget to fetch monitors.',
+  'admin.kuma.testing':'Testing HTTPS /metrics…',
+  'admin.kuma.testNotSaved':'{message} · Changes not saved yet.',
+  'admin.kuma.testFailed':'Test failed: {error}',
+  'admin.kuma.saved':'Kuma settings saved on PC.',
+  'admin.kuma.saveFailed':'Save failed: {error}',
+  'admin.kuma.reqFailed':'Kuma request failed',
+  'admin.kuma.waitingMetrics':'Waiting for metrics…',
+  'admin.kuma.metricsSummary':'{stale}{total} monitors · {up} UP / {down} DOWN{error}',
+  'admin.kuma.dashboardUnreachable':'Cannot connect to dashboard server',
+
+  'admin.saveBar.revision':'Revision {rev}',
+  'admin.saveBar.saveNow':'Save now · Ctrl+S',
+  'admin.saveBar.loading':'Loading settings…',
+  'admin.msg.loaded':'Settings loaded',
+  'admin.msg.pendingSave':'Pending save…',
+  'admin.msg.savingLatest':'Saving latest changes…',
+  'admin.msg.saved':'Saved · display updated',
+  'admin.msg.invalidFields':'Not saved: please check the highlighted field.',
+  'admin.msg.conflictPending':'Not saved: settings changed elsewhere. Copy any text to keep, then click Reload settings.',
+  'admin.msg.conflictMerge':'The same setting changed elsewhere. Copy any text to keep, then click Reload settings.',
+  'admin.msg.saveError':'Not saved: {error} · Copy any text to keep, then click Reload settings.',
+  'admin.msg.timeout':'Server took too long to respond. Check your connection and try again.',
+  'admin.msg.reloadSent':'Reload command sent to displays',
+
+  'error.invalidConfig':'Invalid configuration',
+  'error.crossOrigin':'Cross-origin request rejected',
+  'error.configConflict':'Settings changed elsewhere. Reload before saving.',
+  'error.localKumaOnly':'Open http://localhost:3001/admin on the host PC to enter or save the API Key.',
+  'error.kumaConflict':'Kuma settings changed elsewhere. Reload Kuma settings before saving.',
+  'error.kumaSaveFailed':'Could not save Kuma configuration on PC.',
+  'error.weatherFailed':'Could not fetch weather',
+  'error.invalidJson':'Invalid JSON payload.',
+  'error.payloadTooLarge':'Request payload too large.',
+  'error.requestFailed':'Request failed',
+  'metric.online':'Online',
+  'metric.unreachable':'Unreachable',
+  'calendar.error.maxNotes':'Maximum 100 notes',
+  'calendar.error.invalidNote':'Invalid note',
+  'calendar.error.invalidDate':'Invalid note date (1900–2100)',
+  'calendar.error.repeatNeedsDate':'Start date is required for repeating notes',
+  'kuma.testSuccess':'Metrics fetched: {total} monitors, {up} UP / {down} DOWN.',
+  'kuma.error.config':'Invalid Uptime Kuma settings (poll interval 10–3600s, 1–8 monitors).',
+  'kuma.error.invalidUrl':'Invalid Uptime Kuma URL.',
+  'kuma.error.httpsOnly':'Kuma URL must use HTTPS without credentials, query, or fragment.',
+  'kuma.error.maxSelected':'Select at most 8 monitors.',
+  'kuma.error.missingSettings':'Missing Kuma settings.',
+  'kuma.error.invalidClearKey':'Invalid clear-key flag.',
+  'kuma.error.invalidApiKey':'Invalid API Key.',
+  'kuma.error.keyConflict':'Either enter a new key or clear the saved key, not both.',
+  'kuma.error.reenterKey':'When changing the URL, re-enter the API Key for the new server.',
+  'kuma.error.tooLargeOrBad':'Metrics payload too large or invalid.',
+  'kuma.error.tooManyMonitors':'Metrics contain too many monitors.',
+  'kuma.error.notFoundMetrics':'No Uptime Kuma metrics found; server may have returned a login page instead of /metrics.',
+  'kuma.error.history':'Could not read or save kuma-history.json on PC.',
+  'kuma.error.timeout':'Metrics request timed out (8s).',
+  'kuma.error.tls':'Invalid TLS certificate. Check the Kuma server certificate or CA chain.',
+  'kuma.error.network':'Cannot connect to Kuma. Check DNS, Internet, and proxy on the host PC.',
+  'kuma.error.needsKey':'Uptime Kuma Prometheus API Key is not set.',
+  'kuma.error.needsKeyAdmin':'Enter API Key in Admin to fetch metrics.',
+  'kuma.error.auth':'Unauthorized (HTTP {status}). Check if the key is expired/disabled or blocked by a proxy.',
+  'kuma.error.redirect':'Metrics returned a redirect. Use the direct HTTPS URL; credentials are not forwarded.',
+  'kuma.error.notFound':'/metrics not found (HTTP 404). Check the base URL.',
+  'kuma.error.http':'Metrics server returned HTTP {status}.',
+  'kuma.error.empty':'Empty metrics response.',
+  'kuma.error.limit4mb':'Metrics exceeded the 4 MB limit.'
+ }
+};
+
+var currentLang='en',listeners=[];
+function normalizeLang(lang){return lang==='vi'?'vi':'en';}
+function getLang(){return currentLang;}
+function setLang(lang){
+ var next=normalizeLang(lang);
+ var changed=next!==currentLang;
+ currentLang=next;
+ if(typeof document==='object'&&document.documentElement)document.documentElement.lang=next;
+ if(changed)listeners.slice().forEach(function(fn){try{fn(next);}catch(e){}});
+ return next;
+}
+function onChange(fn){if(typeof fn==='function')listeners.push(fn);}
+function t(key,params,lang){
+ var l=lang?(lang==='en'?'en':'vi'):currentLang;
+ var table=DICT[l]||DICT.vi;
+ var text=Object.prototype.hasOwnProperty.call(table,key)?table[key]:(Object.prototype.hasOwnProperty.call(DICT.vi,key)?DICT.vi[key]:key);
+ if(params&&typeof text==='string'){
+  text=text.replace(/\{(\w+)\}/g,function(_,k){return params[k]===undefined?'':String(params[k]);});
+ }
+ return text;
+}
+function locale(lang){return (lang?(lang==='en'?'en':'vi'):currentLang)==='en'?'en-US':'vi-VN';}
+function weekdays(lang){return (lang?(lang==='en'?'en':'vi'):currentLang)==='en'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['T2','T3','T4','T5','T6','T7','CN'];}
+function conditionKey(n){return n===0?'weather.cond.clear':n<=3?'weather.cond.cloudy':n<=48?'weather.cond.fog':n<=57?'weather.cond.drizzle':n<=67?'weather.cond.rain':n<=77?'weather.cond.snow':n<=82?'weather.cond.showers':n<=86?'weather.cond.snowShowers':'weather.cond.storm';}
+function formatCondition(n,lang){return t(conditionKey(n),null,lang);}
+function formatAqiLevel(aq,lang){return t(aq<=50?'weather.aqiGood':aq<=100?'weather.aqiModerate':aq<=150?'weather.aqiPoor':'weather.aqiBad',null,lang);}
+function formatDateShort(date,tz,lang){
+ var l=lang?(lang==='en'?'en':'vi'):currentLang;
+ if(l==='en'){
+  return new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(date);
+ }
+ var parts=new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit'}).formatToParts(date),v={};
+ parts.forEach(function(p){v[p.type]=p.value;});
+ var wd={Mon:'T2',Tue:'T3',Wed:'T4',Thu:'T5',Fri:'T6',Sat:'T7',Sun:'CN'}[v.weekday];
+ return wd+' | '+v.day+'/'+v.month+'/'+v.year;
+}
+function formatCalendarHeading(y,m,d,display50,lang){
+ var l=lang?(lang==='en'?'en':'vi'):currentLang;
+ var utc=new Date(Date.UTC(y,m-1,d));
+ if(l==='en'){
+  if(display50)return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(utc);
+  return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',year:'numeric'}).format(utc);
+ }
+ if(display50)return ['CN','T2','T3','T4','T5','T6','T7'][utc.getUTCDay()]+', '+String(d).padStart(2,'0')+' tháng '+String(m).padStart(2,'0')+', '+y;
+ return 'Tháng '+String(m)+', '+y;
+}
+function formatAgendaDate(m,d,lang){
+ var l=lang?(lang==='en'?'en':'vi'):currentLang;
+ if(l==='en'){
+  return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(new Date(Date.UTC(2026,m-1,d)));
+ }
+ return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0');
+}
+function applyDom(rootEl,lang){
+ var l=lang?(lang==='en'?'en':'vi'):currentLang,scope=rootEl||document;
+ if(typeof document==='object'&&document.documentElement)document.documentElement.lang=l;
+ scope.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n,null,l);});
+ scope.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',t(el.dataset.i18nAria,null,l));});
+ scope.querySelectorAll('[data-i18n-title]').forEach(function(el){el.setAttribute('title',t(el.dataset.i18nTitle,null,l));});
+ scope.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){el.setAttribute('placeholder',t(el.dataset.i18nPlaceholder,null,l));});
+}
+var api={DICT:DICT,normalizeLang:normalizeLang,getLang:getLang,setLang:setLang,onChange:onChange,t:t,locale:locale,weekdays:weekdays,formatCondition:formatCondition,formatAqiLevel:formatAqiLevel,formatDateShort:formatDateShort,formatCalendarHeading:formatCalendarHeading,formatAgendaDate:formatAgendaDate,applyDom:applyDom};
+if(typeof module==='object'&&module.exports)module.exports=api;
+else root.DashboardI18n=api;
+})(typeof window==='object'?window:globalThis);
+</script><script>(function(){'use strict';var anchor=null,lastTime=null;window.DashboardTime={now:function(){return anchor?anchor.epoch+performance.now()-anchor.mark:Date.now();},sync:sync};function tr(k){return window.DashboardI18n?window.DashboardI18n.t(k):k;}function renderLabel(){var label=document.getElementById('timeSource');if(!label||!lastTime)return;label.textContent=lastTime.source==='ntp'?(lastTime.ageMs>3600000?tr('time.ntpRetry'):tr('time.ntpOk')):tr('time.hostFallback');}function sync(){var before=performance.now();return fetch('/api/time').then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(t){anchor={epoch:t.epochMs+(performance.now()-before)/2,mark:performance.now()};lastTime=t;renderLabel();}).catch(function(){});}if(window.DashboardI18n)window.DashboardI18n.onChange(renderLabel);sync();setInterval(sync,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});})();
+</script><script>(function(){'use strict';var settings={enabled:false},timezone='Asia/Ho_Chi_Minh',latest=null,lastTicks={};var i18n=window.DashboardI18n,$=function(id){return document.getElementById(id);};
+function t(k,p){return i18n?i18n.t(k,p):k;}
+function loc(){return i18n?i18n.locale():'en-US';}
+function refit(){if(window.DashboardFit)requestAnimationFrame(window.DashboardFit);}
+function errorText(err){if(!err)return '';return err.key?t(err.key,err.params):err.message;}
+function render(){
+ var widget=$('kumaWidget');widget.hidden=!settings.enabled;document.body.classList.toggle('hasKuma',settings.enabled);document.body.classList.toggle('kumaFocus',settings.enabled&&settings.focusMode!==false);if(!settings.enabled){widget.classList.remove('kumaStale');refit();return;}
+ var data=latest||{connection:'loading',monitors:[]};var host='kuma.example.com';try{host=new URL(settings.baseUrl).hostname;}catch(e){}$('kumaHost').textContent=host;
+ widget.classList.toggle('kumaStale',!!data.stale);$('kumaSummary').textContent=data.summary?data.summary.up+' UP · '+data.summary.down+' DOWN'+(data.summary.pending?' · '+data.summary.pending+' '+t('kuma.pending'):'')+(data.summary.maintenance?' · '+data.summary.maintenance+' '+t('kuma.maintenance'):'')+(data.summary.unknown?' · '+data.summary.unknown+' '+t('kuma.unknown'):''):t('kuma.summaryEmpty');
+ $('kumaSummary').classList.toggle('hasDown',!!(data.summary&&data.summary.down));$('kumaList').textContent='';
+ (data.monitors||[]).slice(0,document.body.classList.contains('display50')?3:8).forEach(function(m){var row=document.createElement('div');row.className='kumaMonitor';var badge=document.createElement('span');badge.className='kumaPill '+m.status;badge.textContent=m.uptimePercent==null?'—':Number(m.uptimePercent.toFixed(2))+'%';var name=document.createElement('div');name.className='kumaName';name.setAttribute('data-status',m.status);name.textContent=m.name;name.title=m.name;name.setAttribute('data-service',/mail/i.test(m.name)?'mail':/data/i.test(m.name)?'database':'router');var bars=document.createElement('div');bars.className='kumaBars';var count=document.body.classList.contains('display50')?10:18;bars.setAttribute('aria-label',t('kuma.barsAria',{count:count}));var samples=(m.history||[]).slice(-count);for(var i=0;i<count;i++){var tick=document.createElement('span'),sample=samples[i-(count-samples.length)];tick.className='kumaTick '+(!sample||sample.status===null?'empty':sample.status===1?'up':'down');if(i===count-1&&sample&&lastTicks[m.id]&&lastTicks[m.id]!==sample.at)tick.className+=' arriving';bars.appendChild(tick);}if(samples.length)lastTicks[m.id]=samples[samples.length-1].at;var dot=document.createElement('i');dot.className='serviceDot new50';dot.setAttribute('data-status',m.status);row.appendChild(dot);row.appendChild(badge);row.appendChild(name);row.appendChild(bars);$('kumaList').appendChild(row);});
+ var labels={ok:t('kuma.status.ok'),loading:t('kuma.status.loading'),disabled:t('kuma.status.disabled'),needs_key:t('kuma.status.needs_key'),error:t('kuma.status.error')};var status=data.error?errorText(data.error):labels[data.connection]||t('kuma.status.connecting');
+ if(data.summary&&!data.monitors.length)status+=t('kuma.noMatchFilter');if(data.hiddenCount)status+=t('kuma.hiddenCount',{count:data.hiddenCount});
+ if(data.lastUpdatedAt){var fullTime=new Date(data.lastUpdatedAt).toLocaleTimeString(loc(),{timeZone:timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});status=(data.stale?t('kuma.stalePrefix'):'')+t('kuma.updatedPrefix',{time:fullTime})+status;}
+ var shortTime=data.lastUpdatedAt?new Date(data.lastUpdatedAt).toLocaleTimeString(loc(),{timeZone:timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}):'';
+ $('kumaUpdated').textContent=data.lastUpdatedAt?(data.stale?t('kuma.updatedShortStale',{time:shortTime}):shortTime):t('kuma.notUpdated');
+ $('kumaState').textContent=data.connection==='ok'&&!data.stale?t('kuma.status.connectedLocal'):status;
+ var known=(data.monitors||[]).filter(function(m){return Number.isFinite(m.uptimePercent);});
+ $('kumaUptime').textContent=known.length?t('kuma.uptimeValue',{value:Number((known.reduce(function(sum,m){return sum+m.uptimePercent;},0)/known.length).toFixed(2))}):t('kuma.uptimeEmpty');
+ $('kumaUptime').setAttribute('title',t('kuma.uptimeTitle'));refit();
+}
+if(i18n)i18n.onChange(render);
+window.DashboardKuma={configure:function(value,zone){var wasEnabled=settings.enabled,source=settings.baseUrl;settings=value||{enabled:false};timezone=zone||timezone;if(source!==settings.baseUrl)latest=null;render();if(settings.enabled&&(!wasEnabled||source!==settings.baseUrl))fetch('/api/kuma').then(function(r){return r.json();}).then(function(data){latest=data;render();}).catch(function(){latest={connection:'error',error:{key:'kuma.unreachable',message:t('kuma.unreachable')},monitors:[]};render();});},update:function(data){latest=data;if(settings.enabled)render();},offline:function(){if(!settings.enabled)return;latest=Object.assign({},latest||{monitors:[]},{connection:'error',stale:!!(latest&&latest.summary),error:{key:'kuma.offline',message:t('kuma.offline')}});render();}};
+})();
+</script><script>(function(root){'use strict';
+const floor=Math.floor, PI=Math.PI, sin=Math.sin, rad=PI/180;
+function jd(d,m,y){const a=floor((14-m)/12),b=y+4800-a,c=m+12*a-3;return d+floor((153*c+2)/5)+365*b+floor(b/4)-floor(b/100)+floor(b/400)-32045;}
+// Meeus new-moon approximation; local midnight is fixed to Vietnam UTC+7.
+function moon(k){const t=k/1236.85,t2=t*t,t3=t2*t;let j=2415020.75933+29.53058868*k+.0001178*t2-.000000155*t3+.00033*sin((166.56+132.87*t-.009173*t2)*rad);const m=(359.2242+29.10535608*k-.0000333*t2-.00000347*t3)*rad,p=(306.0253+385.81691806*k+.0107306*t2+.00001236*t3)*rad,f=(21.2964+390.67050646*k-.0016528*t2-.00000239*t3)*rad;const correction=(.1734-.000393*t)*sin(m)+.0021*sin(2*m)-.4068*sin(p)+.0161*sin(2*p)-.0004*sin(3*p)+.0104*sin(2*f)-.0051*sin(m+p)-.0074*sin(m-p)+.0004*sin(2*f+m)-.0004*sin(2*f-m)-.0006*sin(2*f+p)+.001*sin(2*f-p)+.0005*sin(2*p+m);const dt=t < -11?.001+.000839*t+.0002261*t2-.00000845*t3-.000000081*t*t3:-.000278+.000265*t+.000262*t2;return floor(j+correction-dt+.5+7/24);}
+function sun(day){const t=(day-.5-7/24-2451545)/36525,t2=t*t,m=(357.52910+35999.05030*t-.0001559*t2-.00000048*t*t2)*rad;let l=(280.46645+36000.76983*t+.0003032*t2+(1.914600-.004817*t-.000014*t2)*sin(m)+(.019993-.000101*t)*sin(2*m)+.000290*sin(3*m))*rad;l-=2*PI*floor(l/(2*PI));return floor(l/PI*6);}
+function month11(y){const k=floor((jd(31,12,y)-2415021)/29.530588853),n=moon(k);return sun(n)>=9?moon(k-1):n;}
+function leapOffset(a){const k=floor(.5+(a-2415021.076998695)/29.530588853);let i=1,arc=sun(moon(k+i)),last;do{last=arc;arc=sun(moon(k+(++i)));}while(arc!==last&&i<14);return i-1;}
+const stems=['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'],branches=['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+function solarToLunar(d,m,y){const n=jd(d,m,y),k=floor((n-2415021.076998695)/29.530588853);let start=moon(k+1);if(start>n)start=moon(k);let a=month11(y),b=a,year;if(a>=start){year=y;a=month11(y-1);}else{year=y+1;b=month11(y+1);}const day=n-start+1,diff=floor((start-a)/29);let month=diff+11,leap=false;if(b-a>365){const offset=leapOffset(a);if(diff>=offset){month=diff+10;leap=diff===offset;}}if(month>12)month-=12;if(month>=11&&diff<4)year--;return {day,month,year,leap,yearName:stems[(year+6)%10]+' '+branches[(year+8)%12],monthName:stems[(year*12+month+3)%10]+' '+branches[(month+1)%12]};}
+function dateKey(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
+function matches(e,y,m,d){const key=dateKey(y,m,d);if(!e.date)return true;if(key<e.date)return false;const a=e.date.split('-').map(Number);switch(e.repeat){case 'daily':return true;case 'weekly':return new Date(Date.UTC(y,m-1,d)).getUTCDay()===new Date(Date.UTC(a[0],a[1]-1,a[2])).getUTCDay();case 'monthly':return d===a[2];case 'yearly':return m===a[1]&&d===a[2];default:return key===e.date;}}
+function normalizeEvents(items,lang){const tr=typeof require==='function'?require('./i18n').t:(root.DashboardI18n?root.DashboardI18n.t:k=>k);if(items===undefined)return [];if(!Array.isArray(items)||items.length>100)throw Error(tr('calendar.error.maxNotes',null,lang));return items.map(e=>{if(!e||typeof e.title!=='string'||!e.title.trim()||e.title.length>300||typeof e.subtitle!=='string'||e.subtitle.length>500||!/^#[0-9a-f]{6}$/i.test(e.color)||!['none','daily','weekly','monthly','yearly'].includes(e.repeat)||typeof e.date!=='string')throw Error(tr('calendar.error.invalidNote',null,lang));if(e.date){const a=e.date.split('-').map(Number),v=new Date(e.date+'T00:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||a[0]<1900||a[0]>2100||!Number.isFinite(v.getTime())||dateKey(v.getUTCFullYear(),v.getUTCMonth()+1,v.getUTCDate())!==e.date)throw Error(tr('calendar.error.invalidDate',null,lang));}else if(e.repeat!=='none')throw Error(tr('calendar.error.repeatNeedsDate',null,lang));return {title:e.title,subtitle:e.subtitle,color:e.color,date:e.date,repeat:e.repeat};});}
+const api={solarToLunar,dateKey,matches,normalizeEvents};if(typeof module==='object')module.exports=api;else root.VietnamCalendar=api;
+})(typeof window==='object'?window:globalThis);
+</script><script>(function(){'use strict';var config,key='',lastDate;var cal=VietnamCalendar,i18n=window.DashboardI18n,$=function(id){return document.getElementById(id);};
+function t(k,p){return i18n?i18n.t(k,p):k;}
+function lang(){return i18n?i18n.getLang():'vi';}
+function el(tag,cls,text){var e=document.createElement(tag);e.className=cls||'';if(text!==undefined)e.textContent=text;return e;}
+function lunarEnabled(){return !config||config.lunarCalendar!==false;}
+function syncLunarState(){var host=$('noticeWidget'),show=lunarEnabled();if(!host)return;host.classList.toggle('noLunar',!show);var label=host.querySelector('.lunarLabel');if(label){label.hidden=!show;label.textContent=t('calendar.lunarLabel');}}
+function events(y,m,d){var list=(config.events||[]).filter(function(e){return cal.matches(e,y,m,d);});if(config.title||config.body)list.unshift({title:config.title,subtitle:config.body,color:'#ef5545'});return list;}
+function resize(){var host=$('noticeWidget');if(!host)return;var w=host.clientWidth,h=host.clientHeight,rows=Number($('calendarDays').style.getPropertyValue('--weeks'))||6,notes=Math.min(4,$('calendarAgenda').children.length||1);var unit=Math.max(9,Math.min(28,w/16,(h-20)/(rows*2.4+notes*2.6+3.5)));host.style.setProperty('--cal-unit',unit+'px');var pane=host.querySelector('.monthPane');if(pane){var cell=(pane.clientWidth-24)/7,rowHeight=$('calendarDays').clientHeight/rows;host.style.setProperty('--cal-day-size',Math.min(unit*1.5,cell*.82,rowHeight*(lunarEnabled()?.56:.72))+'px');host.style.setProperty('--cal-lunar-size',Math.min(unit*.88,cell*.38,rowHeight*.32)+'px');}}
+function tick(now){if(!config)return;var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now),p={};parts.forEach(function(x){p[x.type]=x.value;});var y=+p.year,m=+p.month,d=+p.day,showLunar=lunarEnabled(),l=lang(),k=cal.dateKey(y,m,d)+(showLunar?':L':':S')+':'+l;lastDate=now;syncLunarState();if(key===k)return;key=k;$('calendarMonth').textContent=i18n?i18n.formatCalendarHeading(y,m,d,document.body.classList.contains('display50'),l):('Tháng '+String(m)+', '+y);$('calendarWeek').textContent='';(i18n?i18n.weekdays(l):['T2','T3','T4','T5','T6','T7','CN']).forEach(function(v,i){$('calendarWeek').appendChild(el('span',i>=5?'weekend':'',v));});var grid=$('calendarDays');grid.textContent='';var offset=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,count=new Date(Date.UTC(y,m,0)).getUTCDate();grid.style.setProperty('--weeks',Math.ceil((offset+count)/7));for(var i=0;i<offset;i++)grid.appendChild(el('div','empty'));for(var n=1;n<=count;n++){var cell=el('div','calendarDay'+((offset+n-1)%7>=5?' weekend':'')+(n===d?' today':''));cell.appendChild(el('strong','',String(n).padStart(2,'0')));if(showLunar){var ln=cal.solarToLunar(n,m,y);cell.appendChild(el('small','',ln.day+((ln.day===1||n===1)?'/'+ln.month+(ln.leap?'N':''):'')));}grid.appendChild(cell);}
+var agenda=$('calendarAgenda');agenda.textContent='';var list=events(y,m,d);var fmtDate=function(mm,dd){return i18n?i18n.formatAgendaDate(mm,dd,l):(String(dd).padStart(2,'0')+'/'+String(mm).padStart(2,'0'));};if(document.body.classList.contains('display50')){list=list.map(function(e){return Object.assign({},e,{subtitle:fmtDate(m,d)});});for(var ahead=1;!list.length&&ahead<=31;ahead++){var future=new Date(Date.UTC(y,m-1,d+ahead)),fy=future.getUTCFullYear(),fm=future.getUTCMonth()+1,fd=future.getUTCDate();list=(config.events||[]).filter(function(e){return cal.matches(e,fy,fm,fd);}).map(function(e){return Object.assign({},e,{subtitle:fmtDate(fm,fd)});});}}if(!list.length)agenda.appendChild(el('p','noEvents',t('calendar.noEvents')));list.slice(0,4).forEach(function(e){var row=el('div','calendarEvent');row.style.borderColor=e.color;row.appendChild(el('strong','',e.title));row.appendChild(el('small','',e.subtitle||t('calendar.allDay')));agenda.appendChild(row);});if(list.length>4)agenda.appendChild(el('small','moreEvents',t('calendar.moreEvents',{count:list.length-4})));resize();}
+if(i18n)i18n.onChange(function(){key='';if(lastDate)tick(lastDate);});
+window.DashboardNotice={configure:function(c){config=c;key='';syncLunarState();},tick:tick,resize:resize};if(window.ResizeObserver)new ResizeObserver(resize).observe($('noticeWidget'));window.addEventListener('resize',resize);
+})();
+</script><script>(function(){'use strict';
+var settings={enabled:false},hourly={},data=null,start=Date.now(),generation=0,timer;
+var box=document.getElementById('hourlyWeatherWidget'),view=document.createElement('div');view.id='aiQuotaView';view.hidden=true;box.append(view);
+function render(){view.textContent='';var title=document.createElement('div');title.className='eyebrow';title.textContent=DashboardI18n.t('ai.title')+' · ● ○';view.append(title);
+(data.agents||[]).slice(0,6).forEach(function(a){var row=document.createElement('div');row.className='aiQuotaRow';var label=(settings.agents||[]).find(function(x){return x.id===a.id;});row.textContent=DashboardI18n.t('ai.row',{label:(label?label.label:a.label)+' '+(a.busy?'●':'○'),h5:pct(a.quota.h5.remaining),week:pct(a.quota.week.remaining)});view.append(row);});
+var age=document.createElement('small');age.textContent=(data.stale?DashboardI18n.t('ai.stale')+' · ':'')+(data.updated_at?new Date(data.updated_at).toLocaleTimeString(DashboardI18n.locale()):'');view.append(age);}
+function pct(v){return Number.isFinite(v)?Math.round(v)+'%':'—';}
+function refresh(){var available=settings.enabled&&data&&data.agents.length,show=!!available&&(!hourly.enabled||(Date.now()-start)%((settings.rotateSeconds+10)*1000)<settings.rotateSeconds*1000);view.hidden=!show;box.classList.toggle('showAiQuota',show);if(settings.enabled)box.hidden=!available&&!hourly.enabled;}
+async function poll(){if(!settings.enabled)return;var gen=generation;try{var r=await fetch('/api/ai-agents');if(!r.ok)throw Error();var next=await r.json();if(gen!==generation)return;data=next;render();}catch{if(gen===generation&&data){data.stale=true;render();}}refresh();}
+window.AIQuota={configure:function(s,h){var changed=JSON.stringify(settings)!==JSON.stringify(s);settings=s||{enabled:false};hourly=h; if(changed){generation++;data=null;start=Date.now();clearInterval(timer);if(settings.enabled){poll();timer=setInterval(poll,30000);}}refresh();}};
+DashboardI18n.onChange(function(){if(data)render();});setInterval(refresh,250);
+})();
+</script><script>(function(){'use strict';
+var c,revision=0,taskSaving=false,taskPage=0,lastHeartbeat=0,lastWeather=0,lastWeatherData=null,weatherFailed=false,weatherKey='',hourlyRows=[];
+var i18n=window.DashboardI18n,$=function(id){return document.getElementById(id);};
+var query=new URLSearchParams(location.search),themes=['eink-mono-dark','eink-mono-light','eink-color'];
+function t(k,p){return i18n?i18n.t(k,p):k;}
+function lang(){return i18n?i18n.getLang():'en';}
+function loc(){return i18n?i18n.locale():'en-US';}
+function fit(){var scale=Math.min((innerWidth-24)/667,(innerHeight-84)/375);$('canvas').style.setProperty('--hud-fit',scale);}
+function size(){DashboardNotice.resize();fit();}
+function apply(data){c=JSON.parse(JSON.stringify(data.config));c.theme=themes.includes(query.get('theme'))?query.get('theme'):(themes.includes(c.theme)?c.theme:'eink-mono-dark');c.rotation=0;c.orientation='landscape';c.clock.enabled=true;if(i18n){i18n.setLang(c.language);i18n.applyDom(document,c.language);document.title=t('page.screensaverTitle');}AIQuota.configure(c.aiAgents,c.hourlyWeather);revision=data.revision;document.body.dataset.theme=c.theme;document.body.classList.toggle('display50',/^eink-(mono-dark|mono-light|color)$/.test(c.theme));document.body.classList.toggle('eink',c.theme==='eink-light'||c.theme==='eink-dark');document.body.classList.toggle('einkDark',c.theme==='eink-dark');document.body.classList.toggle('twoWidgets',true);document.body.classList.toggle('bothSecondary',c.notice.enabled&&(c.hourlyWeather.enabled||c.aiAgents.enabled));document.body.classList.toggle('hasSecondary',!!(c.notice.enabled||c.hourlyWeather.enabled||c.aiAgents.enabled));document.body.classList.toggle('hasTopTasks',c.tasks.enabled);$('overviewWidget').hidden=!c.clock.enabled&&!c.weather.enabled;DashboardKuma.configure(c.uptimeKuma,c.timezone);document.documentElement.style.setProperty('--accent',c.accent);var p=c.screensaver.palette,custom=p&&p.enabled&&!themes.includes(query.get('theme'));['paper','ink','muted','blue','good','yellow','pink','accent'].forEach(function(k){document.body.style.removeProperty('--'+k);if(custom)document.body.style.setProperty('--'+k,k==='paper'?p.background:k==='ink'?p.text:k==='muted'?p.muted:p.accent);});document.documentElement.style.setProperty('--scale',c.fontScale);$('dimmer').style.opacity=c.dimmer/100;['clock','weather','hourlyWeather','notice','tasks'].forEach(function(k){$(k+'Widget').hidden=!c[k].enabled;});$('city').textContent=c.weather.city;DashboardNotice.configure(c.notice);$('taskCount').textContent=c.tasks.items.filter(function(i){return i.done;}).length+' / '+c.tasks.items.length;$('taskList').textContent='';c.tasks.items.forEach(function(i){var d=document.createElement('div');d.textContent=i.text;d.className='taskToggle'+(i.done?' done':'');d.setAttribute('aria-label',i.text+t(i.done?'tasks.doneSuffix':'tasks.pendingSuffix'));$('taskList').appendChild(d);});showTask();if(!c.pixelShift)$('canvas').style.setProperty('--pixel-shift','translate(0,0)');if(lastWeatherData)renderWeather(lastWeatherData);else if(weatherFailed)$('weatherAge').textContent=t(lastWeather?'weather.stale':'weather.error');size();tick();requestAnimationFrame(fit);var key=c.weather.latitude+','+c.weather.longitude+','+c.timezone;if(key!==weatherKey){weatherKey=key;hourlyRows=[];lastWeatherData=null;renderHourly([]);}weather();}
+function showTask(){var buttons=document.querySelectorAll('.taskToggle');if(!buttons.length)return;taskPage=taskPage%buttons.length;buttons.forEach(function(button,index){button.hidden=index!==taskPage;});}
+function tick(){if(!c)return;renderHourly(hourlyRows);var now=new Date(DashboardTime.now());var nightHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:c.timezone,hour:'2-digit',hourCycle:'h23'}).format(now));$('dimmer').style.opacity=Math.max(c.dimmer/100,(query.has('nightDim')?query.get('nightDim')!=='0':c.screensaver.nightDim)&&(nightHour>=22||nightHour<6)?.28:0);DashboardNotice.tick(now);var parts=new Intl.DateTimeFormat('en-GB',{timeZone:c.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now),values={};parts.forEach(function(part){values[part.type]=part.value;});var hour=Number(values.hour)%24,displayHour=c.clock.hour12?(hour%12||12):hour;$('timeMain').textContent=String(displayHour).padStart(2,'0')+':'+values.minute;$('timeSeconds').textContent=c.clock.seconds?':'+values.second:'';$('timeSeconds').hidden=!c.clock.seconds;$('dayPeriod').textContent=hour<12?'AM':'PM';var symbol=hour<12?'#weather-sun':'#period-moon';$('dayPeriodUse').setAttribute('href',symbol);$('dayPeriodUse').setAttribute('xlink:href',symbol);$('dayPeriodIcon').setAttribute('aria-label',t(hour<12?'common.beforeNoon':'common.afterNoon'));$('date').textContent=i18n?i18n.formatDateShort(now,c.timezone,lang()):'';$('health').className=Date.now()-lastHeartbeat<40000?'online':'';}
+function condition(n){return i18n?i18n.formatCondition(n,lang()):'';}
+function renderHourly(rows){var box=$('hourlyForecast');box.textContent='';var next=(rows||[]).filter(function(r){return r.time>DashboardTime.now();}).slice(0,c.hourlyWeather.hours);if(!next.length){box.textContent='—';return;}next.forEach(function(r){var cell=document.createElement('div'),hour=document.createElement('span'),icon=document.createElement('span'),temp=document.createElement('strong'),rain=document.createElement('small');hour.textContent=new Intl.DateTimeFormat(loc(),{timeZone:c.timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(r.time));icon.textContent=Number.isFinite(r.code)?condition(r.code):'—';temp.textContent=Number.isFinite(r.temperature)?Math.round(r.temperature)+'°':'—';rain.textContent=Number.isFinite(r.rain)?t('hourly.rain',{value:r.rain}):'—';cell.append(hour,icon,temp,rain);box.appendChild(cell);});}
+function renderWeather(w){$('temperature').textContent=Number.isFinite(w.temperature_2m)?Math.round(w.temperature_2m)+'°':'—';var code=w.weather_code,icon=code===0?'sun':code<=3?'cloud':code<=48?'fog':code<=67?'rain':code<=77?'snow':code<=82?'rain':code<=86?'snow':'storm';$('weatherIconUse').setAttribute('href','#weather-'+icon);$('weatherIconUse').setAttribute('xlink:href','#weather-'+icon);$('weatherIcon').setAttribute('aria-label',condition(code));$('conditions').textContent=t('weather.conditionsHumidity',{cond:condition(w.weather_code),humidity:w.relative_humidity_2m});$('humidity').textContent=t('weather.humidity',{value:w.relative_humidity_2m});var aq=w.us_aqi;$('airQuality').textContent=Number.isFinite(aq)?t('weather.aqi',{value:Math.round(aq),level:i18n?i18n.formatAqiLevel(aq,lang()):''}):t('weather.aqiEmpty');$('airQuality').classList.toggle('airPoor',Number.isFinite(aq)&&aq>50);$('rain').textContent=Number.isFinite(w.precipitation_probability)?t('weather.rain',{value:w.precipitation_probability}):t('weather.rainEmpty');$('uv').textContent=Number.isFinite(w.uv_index)?t('weather.uv',{value:w.uv_index}):t('weather.uvEmpty');}
+function weather(){if(!c||(!c.weather.enabled&&!c.hourlyWeather.enabled))return;var key=weatherKey;fetch('/api/weather').then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(w){if(key!==weatherKey)return;lastWeatherData=w;weatherFailed=false;hourlyRows=w.hourly||[];renderHourly(hourlyRows);renderWeather(w);lastWeather=Date.now();requestAnimationFrame(fit);$('weatherAge').textContent='';}).catch(function(){weatherFailed=true;hourlyRows=[];renderHourly([]);$('weatherAge').textContent=t(lastWeather?'weather.stale':'weather.error');});}
+function connect(){var es=new EventSource('/api/events');es.addEventListener('config',function(e){lastHeartbeat=Date.now();apply(JSON.parse(e.data));});es.addEventListener('kuma',function(e){DashboardKuma.update(JSON.parse(e.data));});es.addEventListener('heartbeat',function(){lastHeartbeat=Date.now();});es.addEventListener('reload',function(){location.reload();});es.onerror=function(){lastHeartbeat=0;DashboardKuma.offline();};}
+window.DashboardFit=fit;
+if(query.get('exitOnInput')==='1'){
+ var origin=null,exiting=false;
+ function exit(){if(exiting)return;exiting=true;if(typeof window.screensaverExit==='function')window.screensaverExit();else window.close();}
+ document.addEventListener('mousemove',function(e){if(!origin){origin=[e.screenX,e.screenY];return;}if(Math.hypot(e.screenX-origin[0],e.screenY-origin[1])>10)exit();},true);
+ ['pointerdown','mousedown','keydown','wheel'].forEach(function(type){document.addEventListener(type,exit,true);});
+}
+
+
+
+
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fetch('/api/config').then(function(r){return r.json();}).then(apply).catch(function(){});}});window.addEventListener('resize',size);setInterval(tick,1000);setInterval(function(){if(!taskSaving){taskPage++;showTask();}},8000);setInterval(weather,600000);setInterval(function(){if(c&&c.pixelShift)$('canvas').style.setProperty('--pixel-shift','translate('+(Math.floor(Math.random()*13)-6)+'px,'+(Math.floor(Math.random()*13)-6)+'px)');},60000);connect();
+})();
+</script><style>
+html,body.display{cursor:auto} .demoToolbar{position:fixed;z-index:100;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:12px system-ui;color:var(--ink);background:var(--paper);padding:7px 12px;border:1px solid var(--muted);border-radius:7px;white-space:nowrap} .demoToolbar select{font:inherit;max-width:100px} .demoToolbar label{display:flex;align-items:center;gap:3px}
+@media(max-width:600px){html,body.display{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto}body.display #stage{position:relative;height:auto;width:100%;display:block;padding:70px 12px 24px;box-sizing:border-box}body.display.twoWidgets #canvas{width:100%;height:auto;left:auto;top:auto;transform:none!important;display:flex!important;flex-direction:column;gap:18px}body.display.twoWidgets #canvas>section,body.display.twoWidgets #overviewWidget{width:100%!important;position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;box-sizing:border-box}body.display.twoWidgets #overviewWidget{display:flex!important;flex-direction:column;gap:18px}body.display.twoWidgets #overviewWidget>section{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important}body.display50 #noticeCalendar{display:flex;flex-direction:column;gap:12px}body.display50 #noticeWidget{overflow:visible}body.display50 .calendarDay{min-height:38px}body.display50 #hourlyWeatherWidget{min-height:150px!important}body.display50 #timeMain{font-size:72px}body.display50 #taskList{height:auto}body.display50 #kumaWidget{min-height:145px!important}}
+</style><nav class="demoToolbar" aria-label="Demo controls"><span>SAMPLE DEMO</span><select id="demoTheme" aria-label="Theme"><option value="eink-mono-dark">Dark</option><option value="eink-mono-light">Light</option><option value="eink-color">Color</option></select><label><input id="demoLunar" type="checkbox">Lunar</label></nav><script>
+const themeSelect=document.getElementById('demoTheme'),lunarSelect=document.getElementById('demoLunar');themeSelect.value=demoQuery.get('theme')||'eink-mono-dark';lunarSelect.checked=sampleConfig.notice.lunarCalendar;
+function demoChange(){const q=new URLSearchParams();q.set('theme',themeSelect.value);q.set('lunar',lunarSelect.checked?'1':'0');location.search=q.toString();}themeSelect.onchange=demoChange;lunarSelect.onchange=demoChange;
+</script><style>.demoToolbar{top:auto;bottom:8px}.demoToolbar select{width:auto!important;min-width:70px!important}@media(max-width:600px){.demoToolbar{top:8px;bottom:auto}body.display50 .weatherReading{margin:8px 0}body.display50 .weatherDetails{position:static!important;display:flex!important;flex-direction:column!important;gap:10px}body.display50 .weatherDetails footer{position:static!important;display:flex!important;justify-content:space-between;margin-top:5px}body.display50 #conditions{margin-top:8px}body.display50 #noticeWidget{padding-bottom:24px}body.display50 #kumaWidget{margin-top:12px}}</style><style>@media(max-width:600px){html,body.display{height:auto!important;min-height:1250px!important}body.display #stage{min-height:1250px!important;overflow:visible!important}body.display50 #noticeCalendar{height:auto!important}body.display50 .monthPane{height:350px!important;flex:none!important}body.display50 #calendarDays{height:290px!important}body.display50 .agendaPane{height:auto!important;min-height:48px}body.display50 #noticeWidget{min-height:420px!important}}</style><style>@media(min-width:601px){body.display #stage{top:60px;height:calc(100vh - 60px)}.demoToolbar{top:8px;bottom:auto}}</style></body></html>

@@ -9,6 +9,10 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 
 **Download:** [latest Windows x64 release (.scr)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest) · [Tiếng Việt](README.vi.md)
 
+**[Live demo](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** · Interactive sample data, no backend required.
+
+![Animated sample dashboard demo](docs/images/demo.gif)
+
 ![Dark theme with sample data](docs/images/eink-mono-dark.png)
 ![Light theme with sample data](docs/images/eink-mono-light.png)
 ![Color theme with sample data](docs/images/eink-color.png)
