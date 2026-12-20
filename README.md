@@ -33,15 +33,15 @@ Windows x64, Node.js >=22 recommended (dashboard alone supports >=20), npm, Edge
 
 ## Quick start
 
-### Gói portable Windows
+### Portable Windows package
 
-Gói `eink-dashboard-1.2.0-win-x64.zip` gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi rồi mở `EinkTray.exe`. Xem [hướng dẫn portable và build](installer/PORTABLE.md). Gói chưa ký số nên Windows có thể cảnh báo.
+The `eink-dashboard-1.2.0-win-x64.zip` package includes the tray app and Node, so no separate Node install is needed. Extract it to a writable folder and open `EinkTray.exe`. See the [portable and build guide](installer/PORTABLE.md). The package is unsigned, so Windows may show a warning.
 
-**Admin chỉ dùng loopback, không có xác thực; không mở cổng 3001 ra LAN/Internet.** Menu tray có khởi động/dừng dashboard, mở Admin, cài đặt screensaver và thoát. Thoát dừng dashboard của tray. Để gỡ, thoát rồi xóa thư mục (sao lưu cấu hình nếu cần). Không tự cài .scr, đăng ký Windows hay thay đổi nguồn.
+**Admin is loopback-only with no authentication; never expose port 3001 to your LAN or the Internet.** The tray menu can start/stop the dashboard, open Admin, open Windows screensaver settings, and exit. Exiting stops the tray's dashboard. To uninstall, exit and delete the folder (back up your config first if needed). It does not install the .scr, write to the registry, or change power settings.
 
-**Tải gói:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
+**Download:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
 
-### Chạy từ mã nguồn
+### Run from source
 
 
 
