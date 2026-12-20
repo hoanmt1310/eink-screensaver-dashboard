@@ -1,3 +1,3 @@
-# Manifest nháp
+# Draft manifests
 
-Chỉ chuẩn bị, chưa gửi winget-pkgs/Scoop Extras. URL là URL dự kiến, hiện chưa công bố. SHA-256 khớp artifact 1.2.0 cục bộ. Cần kiểm tra schema bằng winget validate/Scoop và thử nâng cấp/gỡ trước khi owner duyệt phát hành. Không bật autoupdate. Gói có phụ thuộc runtime node_modules và giấy phép của từng module; không đưa node_modules vào Git. Winget portable ZIP nhiều tệp cần xác minh hành vi giữ cây runtime/dashboard; chưa chứng nhận cài đặt bằng trình quản lý gói.
+Prepared only, not submitted to winget-pkgs or Scoop Extras. URLs are the intended release URLs. The SHA-256 matches the local 1.2.0 artifact. Schema validation with winget validate / Scoop and an upgrade/uninstall test are still needed before the owner approves publishing. Autoupdate is off. The package carries runtime node_modules with per-module licenses; node_modules is not in Git. Winget portable ZIP behavior for keeping the runtime/dashboard tree still needs verification; package-manager installs are not certified yet.
