@@ -1,6 +1,6 @@
-# DRAFT ONLY: chưa có release công khai; phải audit và kiểm tra schema trước nộp.
+# DRAFT ONLY: audit and validate the schema before submission.
 PackageIdentifier: HoanMT.EinkDashboard
-PackageVersion: 1.2.0
+PackageVersion: 1.2.1
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -8,7 +8,7 @@ NestedInstallerFiles:
   PortableCommandAlias: eink-dashboard
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip
-  InstallerSha256: A3C530A9C6F1218035E0CC12875EE964CF2015CCBA43B0C9DF598A5E6822F85A
+  InstallerUrl: https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip
+  InstallerSha256: 919CC93CB532A8CD192FEEE05DC15BBE4E3ED3F8770A7FCF2FF5D912B3272699
 ManifestType: installer
 ManifestVersion: 1.6.0

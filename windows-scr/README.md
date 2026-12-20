@@ -1,3 +1,2 @@
-# Windows screensaver wrapper
 
-Requires Windows x64, .NET Framework >=4.6.2, and Microsoft Edge WebView2 Runtime. Run `./build.ps1` to compile `dist/DashboardScreensaver.scr` (unsigned) after downloading the pinned, SHA256-verified WebView2 package. Start the dashboard on `http://localhost:3001/` before running `./build.ps1 -Test` (the smoke tests verify `/p` preview, `/c` settings, and `/s` fullscreen against the running dashboard). If the primary WebView2 profile folder is busy (`ERROR_BUSY`), the wrapper falls back to an isolated per-process temporary profile folder and cleans it up on exit. Review unsigned binaries before manual installation. Supports `/s` full screen, `/c` settings, and `/p` preview. No power or Windows registration changes are made by building or testing. See the root README for setup and security.
+[Tiếng Việt](README.vi.md).

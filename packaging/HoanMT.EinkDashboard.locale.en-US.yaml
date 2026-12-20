@@ -1,0 +1,9 @@
+PackageIdentifier: HoanMT.EinkDashboard
+PackageVersion: 1.2.1
+PackageLocale: en-US
+Publisher: HoanMT
+PackageName: E-ink Dashboard
+License: MIT
+ShortDescription: Windows e-ink dashboard and system tray app.
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

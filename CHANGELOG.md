@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-20
+
+- Complete EN/VI tray and screensaver settings/errors following nearby dashboard language, with English fallback.
+- Add Vietnamese documentation and draft package metadata; build diagnostics use English.
+- Prepare unsigned portable and .scr packages locally, without publication.
+
 ## 1.2.0 — 2026-12-20
 
 - Added a Windows x64 tray app and portable package with bundled Node 24.24.0, keeping licenses and the unsigned warning.

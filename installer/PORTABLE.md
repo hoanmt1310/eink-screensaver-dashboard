@@ -1,4 +1,4 @@
-# E-ink Dashboard portable 1.2.0
+# E-ink Dashboard portable 1.2.1
 
 Windows x64, .NET Framework 4.6.2 or later. Extract to a writable folder and open EinkTray.exe. No separate Node install is needed: Node 24.24.0 is bundled with its license and third-party notices in runtime/Node-LICENSE.txt; the app itself is MIT. This is a portable package with no installer and no autostart.
 
@@ -13,3 +13,5 @@ Uninstall: choose Exit, then delete the extracted folder. Back up dashboard/conf
 Build: `./installer/build.ps1 -OutputDirectory <new-folder>`. The build downloads Node with a pinned checksum and runs npm ci from the lockfile. node_modules contains runtime dependencies only, is not in Git, and is required in the package for offline running. Internet is still needed for weather/font services.
 
 The CLI supports --stop <port> and --exit <port> to control the tray session on the same port.
+
+Tray language follows dashboard/config.json (en/vi), with English fallback. Reopen the tray to refresh menu labels. The .scr searches nearby dashboard settings and defaults to English. Build diagnostics are English. [Tiếng Việt](PORTABLE.vi.md).

@@ -1,50 +1,133 @@
 # Dashboard screensaver e-ink cho Windows
 
-**[Xem demo trực tiếp](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** — dữ liệu mẫu, không cần backend.
+[English](README.md) · [Demo dữ liệu mẫu](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)
 
-Đồng hồ, lịch dương với lịch âm Việt Nam bật/tắt tùy chọn (mặc định bật), ghi chú, công việc, thời tiết hiện tại/theo giờ, AQI/UV và Uptime Kuma tùy chọn. Ba theme, canvas 16:9, dịch điểm ảnh và dịu sáng ban đêm. Hỗ trợ đầy đủ hai ngôn ngữ tiếng Anh và tiếng Việt (bản công khai mặc định tiếng Anh `language: "en"`, chuyển trực tiếp qua mục `Ngôn ngữ / Language` trong Admin; cấu hình cũ thiếu trường này tự nạp là `"vi"`).
+Biến màn hình Windows nhàn rỗi thành bảng thông tin e-ink: đồng hồ, lịch âm Việt Nam, công việc, thời tiết hiện tại/theo giờ, AQI/UV, Uptime Kuma và quota Codex, Claude, Antigravity tùy chọn. Tự lưu trữ, không cần tài khoản. Có Admin cục bộ, launcher kiosk Edge/Chrome và wrapper WebView2 `.scr` một tệp. Giao diện tiếng Anh và tiếng Việt.
+
+![Demo hoạt ảnh dữ liệu mẫu](docs/images/demo.gif)
+![Giao diện tối](docs/images/eink-mono-dark.png)
+![Giao diện sáng](docs/images/eink-mono-light.png)
+![Giao diện màu](docs/images/eink-color.png)
+
+## Tính năng
+
+- Đồng hồ, lịch dương/âm (âm lịch mặc định bật), ghi chú lặp và công việc.
+- Thời tiết hiện tại/theo giờ, AQI/UV từ Open-Meteo.
+- Kuma mặc định tắt: không polling, thời tiết mở rộng cột phải; khóa giữ ở server.
+- Ba theme, canvas 16:9 co giãn, dịch điểm ảnh, dịu sáng ban đêm.
+- Công khai mặc định `language: "en"`; đổi trực tiếp sang `vi` trong mục Ngôn ngữ / Language của Admin.
+- Admin có revision, SSE, công tắc widget độc lập; launcher Windows và wrapper `.scr`.
+
+## Yêu cầu
+
+Windows x64, Node.js >=22 khuyến nghị (dashboard hỗ trợ >=20), npm, Edge hoặc Chrome. Wrapper cần .NET Framework >=4.6.2 và WebView2 Runtime. Kuma và khóa Prometheus tùy chọn. Cần mạng cho thời tiết, SNTP, font và cài dependency.
 
 ## Chạy nhanh
 
-Cần Windows x64, Node.js >=22 khuyến nghị, npm và Edge/Chrome. Trong dashboard chạy npm ci, sao chép config.default.json thành config.json rồi npm start. Mở http://localhost:3001/admin để đổi thành phố, tọa độ, múi giờ và widget. Từ pc-screensaver chạy ./start.ps1 /s để mở kiosk; nhập chuột/phím để thoát.
-
-Mặc định giao diện tiếng Anh (`language: "en"`), tọa độ thủ đô Hà Nội, múi giờ Asia/Ho_Chi_Minh; lịch âm tính UTC+7 và có thể bật/tắt bằng công tắc lịch âm (`notice.lunarCalendar`, mặc định bật) trong Admin. Uptime Kuma là tùy chọn và mặc định tắt trong Admin: khi tắt, không có polling Kuma, phần cài đặt được thu gọn và khối thời tiết hiện tại/theo giờ tự mở rộng lấp đầy cột phải; bật lên để cấu hình URL, API Key (chỉ lưu ở backend) và danh sách monitor.
-
-## Tích hợp và kiểm tra
-
-Trong windows-scr, chạy ./build.ps1 để biên dịch hoặc bật dashboard trên http://localhost:3001/ trước rồi chạy ./build.ps1 -Test; cần .NET Framework >=4.6.2 và WebView2 Runtime. Binary tự build chưa ký số; xem mã nguồn và chính sách bảo mật trước khi cài bằng Windows. Wrapper không tự khởi chạy dashboard. Không tự đổi nguồn điện hoặc đăng ký Windows.
-
-Trong dashboard chạy npm test và node --check public/admin.js, node --check public/screensaver.js. Admin không có đăng nhập: chỉ dùng loopback, tuyệt đối không mở cổng 3001 ra LAN/Internet. Không chia sẻ config.json, lịch sử hoặc log.
-
-Xem [README tiếng Anh](README.md) cho bảng cấu hình, cấu trúc, giới hạn và hướng phát triển; [SECURITY.md](SECURITY.md) cho bảo mật. Giấy phép MIT và tên chủ sở hữu đang chờ duyệt trước công bố.
-
-
-## Panel quota tác nhân AI tùy chọn
-- Hiển thị quota Codex, Claude và Antigravity, mặc định TẮT; luân phiên trong ô dự báo theo giờ.
-
-| Cấu hình | Mặc định | Ý nghĩa |
-| --- | --- | --- |
-| aiAgents | {"enabled":false,"endpointUrl":"","rotateSeconds":20,"agents":[]} | Nguồn riêng; hiển thị 5–300 giây rồi dự báo 10 giây. Danh sách agents tùy chọn đổi nhãn qua {id,label}. |
-
-Nhập nguồn http://127.0.0.1:PORT/agents tại Admin, kiểm tra rồi bật. [Server ví dụ](examples/README.md) chỉ trả dữ liệu SAMPLE.
-
-Schema nguồn:
-~~~json
-{"agents":[{"id":"codex","label":"Codex","busy":false,"quota":{"h5":{"remaining":72,"reset":"ISO hoặc văn bản"},"week":{"remaining":54,"reset":"..."}},"note":"tùy chọn"}]}
-~~~
-remaining là phần trăm 0–100; bỏ mục sai và giới hạn giá trị. Proxy chỉ giữ id/label/busy/quota/note, thêm thời điểm và nhãn stale, cache 30 giây, timeout 5 giây. Chưa có dữ liệu thì giữ dự báo. Không đưa khóa hoặc nội dung công việc vào label/note/reset.
-
-Bảo mật: dùng dịch vụ cục bộ do bạn kiểm soát; dashboard gọi nguồn ở server. Giữ Admin trên loopback, không công khai. Từ chối URL có thông tin đăng nhập và chuyển hướng.
-
-## Gói portable 1.2.0
-
 ### Gói portable Windows
 
-Gói `eink-dashboard-1.2.0-win-x64.zip` gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi rồi mở `EinkTray.exe`. Xem [hướng dẫn portable và build](installer/PORTABLE.md). Gói chưa ký số nên Windows có thể cảnh báo.
+[Tải eink-dashboard-1.2.1-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip). Phiên bản 1.2.1 đang chuẩn bị cục bộ; liên kết chỉ hoạt động sau khi chủ sở hữu phát hành.
 
-**Admin chỉ dùng loopback, không có xác thực; không mở cổng 3001 ra LAN/Internet.** Menu tray có khởi động/dừng dashboard, mở Admin, cài đặt screensaver và thoát. Thoát dừng dashboard của tray. Để gỡ, thoát rồi xóa thư mục (sao lưu cấu hình nếu cần). Không tự cài .scr, đăng ký Windows hay thay đổi nguồn.
+Gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi, mở `EinkTray.exe`. Xem [hướng dẫn portable](installer/PORTABLE.vi.md). **Chưa ký số:** Windows có thể cảnh báo; xem nguồn, hash và tuân thủ chính sách của tổ chức.
 
-**Tải gói:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
+**Admin không xác thực, chỉ dùng loopback; tuyệt đối không mở cổng 3001 ra LAN/Internet.** Tray có khởi động/dừng dashboard, mở Admin, cài đặt screensaver Windows và thoát. Thoát dừng dashboard do tray tạo. Gỡ bằng cách thoát rồi xóa thư mục, sao lưu cấu hình trước nếu cần. Không tự cài `.scr`, sửa registry hay nguồn điện.
 
 ### Chạy từ mã nguồn
 
+```powershell
+cd dashboard
+npm ci
+Copy-Item config.default.json config.json
+npm start
+```
+
+Mở http://localhost:3001/admin để cấu hình, http://localhost:3001/ để xem. Thiếu config.json thì server tạo từ mặc định. Trong PowerShell khác từ thư mục gốc:
+
+```powershell
+cd pc-screensaver
+./start.ps1 /s
+```
+
+Chuột/phím thoát kiosk; giữ server chạy. Helper dashboard/start-screensaver.ps1 và stop-screensaver.ps1 quản lý tiến trình nền có kiểm tra danh tính. Không tự đăng ký task hay đổi nguồn Windows.
+
+## Cấu hình
+
+| Trường | Mặc định / ý nghĩa |
+| --- | --- |
+| language | `en` công khai; `vi` được hỗ trợ; cấu hình cũ thiếu trường tự nạp `vi` |
+| weather.city, latitude, longitude | Hà Nội, 21.0285 / 105.8542; đổi theo vị trí trong Admin |
+| timezone | Asia/Ho_Chi_Minh; hỗ trợ múi giờ IANA; âm lịch theo UTC+7 Việt Nam |
+| theme | eink-mono-dark; hỗ trợ eink-mono-light và eink-color |
+| notice, tasks, weather, hourlyWeather | Công tắc widget độc lập |
+| notice.lunarCalendar | `true`; bật/tắt lịch âm và nhãn trong Admin |
+| pixelShift | Bật; dịch nhỏ định kỳ |
+| screensaver.nightDim | Bật; dịu sáng 22:00–06:00 |
+| uptimeKuma | Mặc định tắt, không polling và mở rộng thời tiết; bật để hiện URL, khóa API, monitor |
+
+Kuma dùng ba monitor đầu theo thứ tự đã chọn hoặc chọn tự động khi chưa chọn. Query `theme`, `nightDim` ghi đè hiển thị, không ghi config.json. Xem screensaver.js cho giá trị hợp lệ. PORT đổi cổng server foreground; helper nền và wrapper mặc định 3001.
+
+## Windows .scr
+
+Bật dashboard http://localhost:3001/ trước khi chạy kiểm thử:
+
+```powershell
+cd windows-scr
+./build.ps1 -Test
+```
+
+Bỏ `-Test` nếu chỉ build. Build tải WebView2 đã ghim phiên bản và SHA-256, tạo dist/DashboardScreensaver.scr. Xem binary trước khi cài thủ công bằng Windows screensaver settings hoặc menu Install. Hỗ trợ `/s`, `/c`, `/p`, lưu cấu hình tại %LOCALAPPDATA%/DashboardScreensaver. Không tự khởi động server.
+
+**Binary chưa ký số:** Windows có thể cảnh báo. Xem nguồn, tự build và tuân thủ chính sách tổ chức. Kho mã không chứa binary đã biên dịch.
+
+[Tải gói .scr 1.2.1](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip) sau khi được phát hành.
+
+## Bảo mật
+
+Admin không xác thực. Giữ loopback, không proxy công khai. Giữ riêng config.json, lịch sử và log. Xem [SECURITY.md](SECURITY.md).
+
+## Cấu trúc
+
+- dashboard/: server Express, UI, cấu hình mẫu và kiểm thử Node.
+- pc-screensaver/: launcher Edge/Chrome kiosk.
+- windows-scr/: wrapper C#, manifest, kiểm thử và build.
+- docs/images/: ảnh dữ liệu mẫu.
+
+## Phát triển
+
+```powershell
+cd dashboard
+npm ci
+npm test
+node --check public/admin.js
+node --check public/screensaver.js
+```
+
+Kiểm thử dùng cấu hình cô lập, mạng giả lập; server hỗ trợ PORT=0. Không dùng khóa thật làm fixture. Thông báo script build bằng tiếng Anh cho người phát triển.
+
+## Giới hạn và hướng phát triển
+
+Tập trung Windows, EN/VI, canvas 16:9 có viền trên tỷ lệ khác. Âm lịch theo UTC+7 và có thể tắt. Thời tiết phụ thuộc dịch vụ ngoài. Cần thêm kiểm thử khả năng tiếp cận, ngôn ngữ và bản ký số. Kích hoạt khi idle phụ thuộc Windows, cần kiểm tra tại máy.
+
+## Giấy phép
+
+MIT; xem [LICENSE](LICENSE).
+
+## Panel quota tác nhân AI tùy chọn
+
+Mặc định TẮT, luân phiên trong ô thời tiết theo giờ.
+
+| Cấu hình | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| aiAgents | {"enabled":false,"endpointUrl":"","rotateSeconds":20,"agents":[]} | Nguồn riêng; hiển thị 5–300 giây rồi thời tiết 10 giây; agents ghi đè nhãn bằng {id,label} |
+
+Nhập http://127.0.0.1:PORT/agents trong Admin, kiểm tra nguồn rồi bật. [Server mẫu](examples/README.vi.md) chỉ trả dữ liệu SAMPLE.
+
+~~~json
+{"agents":[{"id":"codex","label":"Codex","busy":false,"quota":{"h5":{"remaining":72,"reset":"ISO hoặc văn bản"},"week":{"remaining":54,"reset":"..."}},"note":"tùy chọn"}]}
+~~~
+
+remaining là phần trăm 0–100; bỏ dòng sai, giới hạn giá trị. Proxy chỉ giữ id/label/busy/quota/note, thêm timestamp và stale, cache 30 giây, timeout 5 giây. Thiếu dữ liệu giữ thời tiết theo giờ. Không gửi khóa hoặc nội dung công việc trong nhãn/ghi chú/reset.
+
+Dùng dịch vụ cục bộ đáng tin do bạn kiểm soát. Dashboard gọi nguồn từ server. Giữ Admin loopback; từ chối URL chứa thông tin đăng nhập và chuyển hướng.
+
+Tray và wrapper theo language trong dashboard/config.json gần đó; thiếu dùng tiếng Anh. Mở lại tray sau đổi ngôn ngữ.

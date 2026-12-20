@@ -35,11 +35,11 @@ Windows x64, Node.js >=22 recommended (dashboard alone supports >=20), npm, Edge
 
 ### Portable Windows package
 
-The `eink-dashboard-1.2.0-win-x64.zip` package includes the tray app and Node, so no separate Node install is needed. Extract it to a writable folder and open `EinkTray.exe`. See the [portable and build guide](installer/PORTABLE.md). The package is unsigned, so Windows may show a warning.
+The `eink-dashboard-1.2.1-win-x64.zip` package includes the tray app and Node, so no separate Node install is needed. Extract it to a writable folder and open `EinkTray.exe`. See the [portable and build guide](installer/PORTABLE.md). The package is unsigned, so Windows may show a warning.
 
 **Admin is loopback-only with no authentication; never expose port 3001 to your LAN or the Internet.** The tray menu can start/stop the dashboard, open Admin, open Windows screensaver settings, and exit. Exiting stops the tray's dashboard. To uninstall, exit and delete the folder (back up your config first if needed). It does not install the .scr, write to the registry, or change power settings.
 
-**Download:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
+**Download:** [eink-dashboard-1.2.1-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip)
 
 ### Run from source
 
@@ -121,7 +121,7 @@ The app is Windows-focused and supports English and Vietnamese UI (English by de
 
 ## License
 
-MIT. Copyright wording in LICENSE is a draft awaiting owner approval before publication. Repository metadata will be added after the repository name is approved; no repository URL exists yet.
+MIT. See [LICENSE](LICENSE).
 
 
 ## Optional AI agents quota panel
@@ -140,3 +140,9 @@ Endpoint response:
 Remaining is a percentage (0–100); invalid rows are ignored and values clamped. The proxy permits only id/label/busy/quota/note, adds a timestamp and stale flag, caches for 30 seconds and times out after 5 seconds. Without data the screen stays on hourly weather. Never send credentials or work details in labels/notes/reset text.
 
 Security: use your own trusted local service. The dashboard proxies requests server-side. Keep Admin on loopback and never expose it publicly. URL credentials and redirects are rejected.
+
+Version 1.2.1 is prepared locally; download links become available after owner publication.
+
+[Download .scr 1.2.1](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip).
+
+Tray and wrapper follow nearby dashboard/config.json language, defaulting to English. Reopen the tray after changing language. Build diagnostics are English.

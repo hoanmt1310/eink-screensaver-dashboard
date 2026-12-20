@@ -141,7 +141,7 @@ internal static class Tests {
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc callback, IntPtr data);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder text, int count);
-    static IntPtr ProcessWindow(int pid) { IntPtr result = IntPtr.Zero; EnumWindows(delegate(IntPtr h, IntPtr data) { uint owner; GetWindowThreadProcessId(h, out owner); if (owner == pid) { StringBuilder title = new StringBuilder(200); GetWindowText(h,title,200); if (title.ToString() == "Dashboard Screensaver" || title.ToString() == "Cấu hình Dashboard Screensaver") { result = h; return false; } } return true; }, IntPtr.Zero); return result; }
+    static IntPtr ProcessWindow(int pid) { IntPtr result = IntPtr.Zero; EnumWindows(delegate(IntPtr h, IntPtr data) { uint owner; GetWindowThreadProcessId(h, out owner); if (owner == pid) { StringBuilder title = new StringBuilder(200); GetWindowText(h,title,200); if (title.ToString() == "Dashboard Screensaver settings" || title.ToString() == "Dashboard Screensaver" || title.ToString() == "Cấu hình Dashboard Screensaver") { result = h; return false; } } return true; }, IntPtr.Zero); return result; }
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string title);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Native.Rect rect);
     [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr h);

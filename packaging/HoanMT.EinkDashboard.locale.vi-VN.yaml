@@ -1,9 +1,9 @@
 PackageIdentifier: HoanMT.EinkDashboard
-PackageVersion: 1.2.0
+PackageVersion: 1.2.1
 PackageLocale: vi-VN
 Publisher: HoanMT
 PackageName: E-ink Dashboard
 License: MIT
 ShortDescription: Dashboard e-ink và ứng dụng khay hệ thống cho Windows.
-ManifestType: defaultLocale
+ManifestType: locale
 ManifestVersion: 1.6.0

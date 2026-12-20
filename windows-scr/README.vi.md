@@ -1,0 +1,3 @@
+# Wrapper screensaver Windows
+
+Cần Windows x64, .NET Framework >=4.6.2, WebView2 Runtime. Chạy ./build.ps1 để tạo dist/DashboardScreensaver.scr chưa ký số từ WebView2 ghim phiên bản/SHA-256. Bật dashboard http://localhost:3001/ trước ./build.ps1 -Test, kiểm preview /p, cấu hình /c và toàn màn hình /s. Profile bận ERROR_BUSY dùng profile tạm riêng, dọn khi thoát. Xem nguồn/hash và chính sách trước cài thủ công. Build/test không đổi nguồn hoặc đăng ký Windows. Ngôn ngữ theo dashboard/config.json gần wrapper, thiếu dùng tiếng Anh. Thông báo build tiếng Anh. Xem README gốc cho thiết lập/bảo mật.

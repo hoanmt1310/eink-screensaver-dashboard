@@ -1,15 +1,15 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "persist": [
     "dashboard\\config.json"
   ],
-  "description": "Dashboard e-ink và tray Windows",
+  "description": "Windows e-ink dashboard and system tray app",
   "homepage": "https://github.com/hoanmt1310/eink-screensaver-dashboard",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip",
-      "hash": "a3c530a9c6f1218035e0cc12875ee964cf2015ccba43b0c9df598a5e6822f85a"
+      "url": "https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip",
+      "hash": "919cc93cb532a8cd192feee05dc15bbe4e3ed3f8770a7fcf2ff5d912b3272699"
     }
   },
   "shortcuts": [

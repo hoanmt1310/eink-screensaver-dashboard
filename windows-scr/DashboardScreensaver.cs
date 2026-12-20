@@ -12,7 +12,21 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
+[assembly: System.Reflection.AssemblyVersion("1.2.1.0")]
 namespace DashboardScreensaver {
+
+internal static class UiLanguage {
+    internal static string T(string en, string vi) {
+        try {
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            foreach (string path in new string[] { Path.Combine(baseDir,"dashboard","config.json"), Path.GetFullPath(Path.Combine(baseDir,"..","dashboard","config.json")), Path.GetFullPath(Path.Combine(baseDir,"..","..","dashboard","config.json")) }) {
+                if (File.Exists(path)) return System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(path), @"""language""\s*:\s*""vi""") ? vi : en;
+            }
+        } catch {}
+        return en;
+    }
+}
+
 internal static class Bootstrap {
     internal static string StatusPath { get { return Path.Combine(LocalRoot, "last-run.log"); } }
     internal static void Trace(string stage, Exception error = null) {
@@ -67,7 +81,7 @@ internal static class Bootstrap {
     [STAThread] public static int Main(string[] args) {
         AppDomain.CurrentDomain.AssemblyResolve += Resolve;
         try { int result = Run(args); Trace("exit code=" + result); return result; }
-        catch (Exception error) { try { Directory.CreateDirectory(LocalRoot); File.WriteAllText(Path.Combine(LocalRoot,"last-error.log"), error.GetType().FullName + "\r\n" + error.StackTrace); } catch {} if (args.Length == 0 || args[0].StartsWith("/c", StringComparison.OrdinalIgnoreCase)) MessageBox.Show("Không mở được Screensaver. Hãy build lại hoặc kiểm tra WebView2 Runtime. Không thay đổi dịch vụ dashboard.", "Dashboard Screensaver", MessageBoxButtons.OK, MessageBoxIcon.Error); return 1; }
+        catch (Exception error) { try { Directory.CreateDirectory(LocalRoot); File.WriteAllText(Path.Combine(LocalRoot,"last-error.log"), error.GetType().FullName + "\r\n" + error.StackTrace); } catch {} if (args.Length == 0 || args[0].StartsWith("/c", StringComparison.OrdinalIgnoreCase)) MessageBox.Show(UiLanguage.T("Unable to open Screensaver. Rebuild or check WebView2 Runtime. Dashboard service settings are unchanged.","Không mở được Screensaver. Hãy build lại hoặc kiểm tra WebView2 Runtime. Không thay đổi dịch vụ dashboard."), "Dashboard Screensaver", MessageBoxButtons.OK, MessageBoxIcon.Error); return 1; }
     }
     internal static Assembly Resolve(object sender, ResolveEventArgs e) {
         string name = new AssemblyName(e.Name).Name;
@@ -137,8 +151,8 @@ internal sealed class Settings {
     public static Settings Load() { return LoadFrom(ConfigPath); }
     internal static Settings LoadFrom(string path) { try { Settings s = new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path)); s.Validate(); return s; } catch { return new Settings(); } }
     public void Validate() {
-        Uri uri; if (String.IsNullOrWhiteSpace(Url) || Url.Length > 2048 || !Uri.TryCreate(Url, UriKind.Absolute, out uri) || (uri.Scheme != "http" && uri.Scheme != "https") || !String.IsNullOrEmpty(uri.UserInfo)) throw new ArgumentException("URL phải là HTTP/HTTPS và không chứa tài khoản hoặc mật khẩu.");
-        if (Array.IndexOf(Themes, Theme) < 0) throw new ArgumentException("Theme không hợp lệ.");
+        Uri uri; if (String.IsNullOrWhiteSpace(Url) || Url.Length > 2048 || !Uri.TryCreate(Url, UriKind.Absolute, out uri) || (uri.Scheme != "http" && uri.Scheme != "https") || !String.IsNullOrEmpty(uri.UserInfo)) throw new ArgumentException(UiLanguage.T("URL must use HTTP/HTTPS without a username or password.","URL phải là HTTP/HTTPS và không chứa tài khoản hoặc mật khẩu."));
+        if (Array.IndexOf(Themes, Theme) < 0) throw new ArgumentException(UiLanguage.T("Invalid theme.","Theme không hợp lệ."));
     }
     public void Save() { SaveTo(ConfigPath); }
     internal void SaveTo(string path) {
@@ -159,17 +173,17 @@ internal sealed class Settings {
 internal sealed class ConfigForm : Form {
     readonly TextBox url = new TextBox(); readonly ComboBox theme = new ComboBox(); readonly CheckBox night = new CheckBox();
     public ConfigForm() {
-        Text = "Cấu hình Dashboard Screensaver"; ClientSize = new Size(540, 245); FormBorderStyle = FormBorderStyle.FixedDialog;
+        Text = UiLanguage.T("Dashboard Screensaver settings","Cấu hình Dashboard Screensaver"); ClientSize = new Size(540, 245); FormBorderStyle = FormBorderStyle.FixedDialog;
         StartPosition = FormStartPosition.CenterScreen; MaximizeBox = false; MinimizeBox = false; AutoScaleMode = AutoScaleMode.Dpi;
         Settings s = Settings.Load();
-        Label label = new Label { Text = "URL dashboard (tự fallback khi /screensaver trả 404)", AutoSize = true, Location = new Point(18, 18) }; Controls.Add(label);
+        Label label = new Label { Text = UiLanguage.T("Dashboard URL (fallback on /screensaver HTTP 404)","URL dashboard (tự fallback khi /screensaver trả 404)"), AutoSize = true, Location = new Point(18, 18) }; Controls.Add(label);
         url.SetBounds(18, 43, 500, 25); url.Text = s.Url; Controls.Add(url);
-        Controls.Add(new Label { Text = "Giao diện", AutoSize = true, Location = new Point(18, 82) });
+        Controls.Add(new Label { Text = UiLanguage.T("Theme","Giao diện"), AutoSize = true, Location = new Point(18, 82) });
         theme.SetBounds(135, 78, 260, 28); theme.DropDownStyle = ComboBoxStyle.DropDownList; theme.Items.AddRange(Settings.Themes); theme.SelectedItem = s.Theme; Controls.Add(theme);
-        night.SetBounds(18, 118, 500, 25); night.Text = "Dịu sáng ban đêm (nightDim)"; night.Checked = s.NightDim; Controls.Add(night);
-        Controls.Add(new Label { Text = "Chỉ lưu trên PC; không thay đổi cấu hình dashboard hoặc iPhone.", AutoSize = true, Location = new Point(18, 156) });
-        Button save = new Button { Text = "Lưu", Location = new Point(345, 197), Size = new Size(80, 30) }; save.Click += delegate { try { new Settings { Url = url.Text.Trim(), Theme = (string)theme.SelectedItem, NightDim = night.Checked }.Save(); DialogResult = DialogResult.OK; Close(); } catch (Exception) { MessageBox.Show(this, "Không lưu được. Kiểm tra URL HTTP/HTTPS, theme và quyền ghi thư mục LocalAppData.", Text); } }; Controls.Add(save); AcceptButton = save;
-        Button cancel = new Button { Text = "Hủy", Location = new Point(435, 197), Size = new Size(80, 30), DialogResult = DialogResult.Cancel }; Controls.Add(cancel); CancelButton = cancel;
+        night.SetBounds(18, 118, 500, 25); night.Text = UiLanguage.T("Night dimming (nightDim)","Dịu sáng ban đêm (nightDim)"); night.Checked = s.NightDim; Controls.Add(night);
+        Controls.Add(new Label { Text = UiLanguage.T("Saved on this PC; dashboard settings are unchanged.","Chỉ lưu trên PC; không thay đổi cấu hình dashboard hoặc iPhone."), AutoSize = true, Location = new Point(18, 156) });
+        Button save = new Button { Text = UiLanguage.T("Save","Lưu"), Location = new Point(345, 197), Size = new Size(80, 30) }; save.Click += delegate { try { new Settings { Url = url.Text.Trim(), Theme = (string)theme.SelectedItem, NightDim = night.Checked }.Save(); DialogResult = DialogResult.OK; Close(); } catch (Exception) { MessageBox.Show(this, UiLanguage.T("Unable to save. Check HTTP/HTTPS URL, theme and LocalAppData write permissions.","Không lưu được. Kiểm tra URL HTTP/HTTPS, theme và quyền ghi thư mục LocalAppData."), Text); } }; Controls.Add(save); AcceptButton = save;
+        Button cancel = new Button { Text = UiLanguage.T("Cancel","Hủy"), Location = new Point(435, 197), Size = new Size(80, 30), DialogResult = DialogResult.Cancel }; Controls.Add(cancel); CancelButton = cancel;
     }
 }
 internal class SaverForm : Form {
@@ -182,7 +196,7 @@ internal class SaverForm : Form {
         StartPosition = FormStartPosition.Manual; AutoScaleMode = AutoScaleMode.None;
         if (parent != IntPtr.Zero) { Native.Rect rect; Native.GetClientRect(parent, out rect); Bounds = new Rectangle(0, 0, Math.Max(1, rect.Right), Math.Max(1, rect.Bottom)); }
         else { TopMost = true; Bounds = Screen.PrimaryScreen.Bounds; }
-        message = new Label { Dock = DockStyle.Fill, ForeColor = Color.Silver, BackColor = Color.Black, TextAlign = ContentAlignment.MiddleCenter, Text = "Đang mở dashboard…" }; Controls.Add(message);
+        message = new Label { Dock = DockStyle.Fill, ForeColor = Color.Silver, BackColor = Color.Black, TextAlign = ContentAlignment.MiddleCenter, Text = UiLanguage.T("Opening dashboard…","Đang mở dashboard…") }; Controls.Add(message);
         timer.Interval = 250; timer.Tick += delegate { MonitorParentAndRetry(); }; timer.Start();
         Shown += delegate {
             if (previewParent != IntPtr.Zero) {
@@ -209,7 +223,7 @@ internal class SaverForm : Form {
         if (failed && DateTime.UtcNow >= retryAfter) {
             failed = false;
             if (recreateBrowser || Browser == null || Browser.CoreWebView2 == null) { recreateBrowser = false; var unused = InitializeBrowser(); }
-            else { try { NavigatePrimary(); } catch { recreateBrowser = true; ShowFailure("WebView2 chưa sẵn sàng · sẽ thử lại…"); } }
+            else { try { NavigatePrimary(); } catch { recreateBrowser = true; ShowFailure(UiLanguage.T("WebView2 is not ready · retrying…","WebView2 chưa sẵn sàng · sẽ thử lại…")); } }
         }
     }
     internal async System.Threading.Tasks.Task InitializeBrowser() {
@@ -257,10 +271,10 @@ internal class SaverForm : Form {
                 Uri u; if (!Uri.TryCreate(e.Uri, UriKind.Absolute, out u) || (u.Scheme != "http" && u.Scheme != "https") || u.GetLeftPart(UriPartial.Authority) != primary.GetLeftPart(UriPartial.Authority)) e.Cancel = true;
             };
             Browser.CoreWebView2.NavigationCompleted += NavigationCompleted;
-            Browser.CoreWebView2.ProcessFailed += delegate { recreateBrowser = true; ShowFailure("WebView2 bị gián đoạn · sẽ thử lại…"); };
+            Browser.CoreWebView2.ProcessFailed += delegate { recreateBrowser = true; ShowFailure(UiLanguage.T("WebView2 was interrupted · retrying…","WebView2 bị gián đoạn · sẽ thử lại…")); };
             await Browser.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("(()=>{const s=document.createElement('style');s.textContent='html,body,*{cursor:none!important}';document.addEventListener('DOMContentLoaded',()=>document.documentElement.appendChild(s),{once:true});})();");
             if (!IsDisposed) NavigatePrimary();
-        } catch (Exception error) { Bootstrap.Trace("webview-init-failed", error); if (!IsDisposed) ShowFailure("Chưa mở được WebView2. Cần Microsoft Edge WebView2 Runtime · sẽ thử lại…"); }
+        } catch (Exception error) { Bootstrap.Trace("webview-init-failed", error); if (!IsDisposed) ShowFailure(UiLanguage.T("Unable to open WebView2. Microsoft Edge WebView2 Runtime is required · retrying…","Chưa mở được WebView2. Cần Microsoft Edge WebView2 Runtime · sẽ thử lại…")); }
         finally { initializing = false; }
     }
     void NavigatePrimary() { Ready = false; UsedFallback = false; primary = settings.BuildUrl(); Browser.Visible = true; Browser.CoreWebView2.Navigate(primary.AbsoluteUri); }
@@ -271,7 +285,7 @@ internal class SaverForm : Form {
             Uri fallback = Settings.Fallback(primary);
             if (fallback != null) { UsedFallback = true; Browser.CoreWebView2.Navigate(fallback.AbsoluteUri); return; }
         }
-        if (!e.IsSuccess || e.HttpStatusCode >= 400) { ShowFailure("Chưa kết nối được dashboard · sẽ thử lại sau 15 giây."); return; }
+        if (!e.IsSuccess || e.HttpStatusCode >= 400) { ShowFailure(UiLanguage.T("Unable to connect to dashboard · retrying in 15 seconds.","Chưa kết nối được dashboard · sẽ thử lại sau 15 giây.")); return; }
         Ready = true; failed = false; message.Visible = false; Browser.Visible = true;
         Bootstrap.Trace("ready");
     }
@@ -300,7 +314,7 @@ internal sealed class InputGuard : IDisposable {
         mouseProc = Mouse; keyProc = Key;
         mouseHook = Native.SetWindowsHookEx(14, mouseProc, Native.GetModuleHandle(null), 0);
         keyHook = Native.SetWindowsHookEx(13, keyProc, Native.GetModuleHandle(null), 0);
-        if (mouseHook == IntPtr.Zero || keyHook == IntPtr.Zero) { Dispose(); throw new InvalidOperationException("Không bắt được input"); }
+        if (mouseHook == IntPtr.Zero || keyHook == IntPtr.Zero) { Dispose(); throw new InvalidOperationException(UiLanguage.T("Unable to capture input","Không bắt được input")); }
     }
     internal static bool Moved(int x, int y, int ox, int oy) { long dx = (long)x - ox, dy = (long)y - oy; return dx * dx + dy * dy > 100; }
     internal static bool ExitMouse(int message, int x, int y, int ox, int oy) {
