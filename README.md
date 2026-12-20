@@ -12,6 +12,7 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 ![Dark theme with sample data](docs/images/eink-mono-dark.png)
 ![Light theme with sample data](docs/images/eink-mono-light.png)
 ![Color theme with sample data](docs/images/eink-color.png)
+![AI agents quota panel with sample data](docs/images/ai-agents-sample.png)
 
 ## Features
 
@@ -20,7 +21,7 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 - Optional AI agents quota panel for Codex, Claude and Antigravity (off by default; bring your own local quota endpoint, sample server included).
 - Optional Uptime Kuma metrics (off by default); when disabled, no Kuma polling runs and weather expands to fill the right column. Credentials stay on the server.
 - Three e-ink themes, 16:9 scaling, pixel shift and optional night dimming.
-- Full English and Vietnamese UI (`language`: `en` by default in public staging, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
+- Full English and Vietnamese UI (`language`: `en` by default, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
 - Local Admin with revision checking, live SSE updates and independent widget switches.
 - Windows Edge/Chrome kiosk launcher and a WebView2 .scr wrapper.
 
@@ -52,7 +53,7 @@ Input exits the kiosk. Keep the server running. The optional dashboard/start-scr
 
 | Setting | Default / purpose |
 | --- | --- |
-| language | `en` (English default in public staging; `"vi"` supported; switch live via "Ngôn ngữ / Language" in Admin; existing configs without this field load as `"vi"`) |
+| language | `en` (English default; `"vi"` supported; switch live via "Ngôn ngữ / Language" in Admin; existing configs without this field load as `"vi"`) |
 | weather.city, latitude, longitude | Hanoi capital coordinates, 21.0285 / 105.8542; change in Admin for your location |
 | timezone | Asia/Ho_Chi_Minh; any supported IANA timezone for clock/weather; lunar calendar uses Vietnam UTC+7 |
 | theme | eink-mono-dark; also eink-mono-light and eink-color |
