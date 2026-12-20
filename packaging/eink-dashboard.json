@@ -1,0 +1,22 @@
+{
+  "version": "1.2.0",
+  "persist": [
+    "dashboard\\config.json"
+  ],
+  "description": "Dashboard e-ink và tray Windows",
+  "homepage": "https://github.com/hoanmt1310/eink-screensaver-dashboard",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip",
+      "hash": "a3c530a9c6f1218035e0cc12875ee964cf2015ccba43b0c9df598a5e6822f85a"
+    }
+  },
+  "shortcuts": [
+    [
+      "EinkTray.exe",
+      "E-ink Dashboard"
+    ]
+  ],
+  "pre_install": "if (!(Test-Path \"$persist_dir\\dashboard\\config.json\")) { Copy-Item \"$dir\\dashboard\\config.default.json\" \"$dir\\dashboard\\config.json\" }"
+}

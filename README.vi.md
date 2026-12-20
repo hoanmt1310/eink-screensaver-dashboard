@@ -35,3 +35,16 @@ Schema nguồn:
 remaining là phần trăm 0–100; bỏ mục sai và giới hạn giá trị. Proxy chỉ giữ id/label/busy/quota/note, thêm thời điểm và nhãn stale, cache 30 giây, timeout 5 giây. Chưa có dữ liệu thì giữ dự báo. Không đưa khóa hoặc nội dung công việc vào label/note/reset.
 
 Bảo mật: dùng dịch vụ cục bộ do bạn kiểm soát; dashboard gọi nguồn ở server. Giữ Admin trên loopback, không công khai. Từ chối URL có thông tin đăng nhập và chuyển hướng.
+
+## Gói portable 1.2.0
+
+### Gói portable Windows
+
+Gói `eink-dashboard-1.2.0-win-x64.zip` gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi rồi mở `EinkTray.exe`. Xem [hướng dẫn portable và build](installer/PORTABLE.md). Gói chưa ký số nên Windows có thể cảnh báo.
+
+**Admin chỉ dùng loopback, không có xác thực; không mở cổng 3001 ra LAN/Internet.** Menu tray có khởi động/dừng dashboard, mở Admin, cài đặt screensaver và thoát. Thoát dừng dashboard của tray. Để gỡ, thoát rồi xóa thư mục (sao lưu cấu hình nếu cần). Không tự cài .scr, đăng ký Windows hay thay đổi nguồn.
+
+**Tải gói:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
+
+### Chạy từ mã nguồn
+

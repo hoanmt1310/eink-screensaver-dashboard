@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 test('config persistence, note CRUD, SSE, validation, revision and route isolation',async()=>{
- const dir=await fs.mkdtemp(path.join(__dirname,'test-run-'));let server,reader;
+ const dir=await fs.mkdtemp(path.join(__dirname,'.test-run-'));let server,reader;
  try{for(const n of ['ai-agents.js','server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});const legacy=JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8'));delete legacy.hourlyWeather;delete legacy.notice.lunarCalendar;legacy.serviceStatus={enabled:true};await fs.writeFile(path.join(dir,'config.json'),JSON.stringify(legacy));process.env.PORT='0';process.env.DISABLE_NTP='1';server=await require(path.join(dir,'server.js')).start();const base='http://127.0.0.1:'+server.address().port;
  for(const route of ['/','/admin','/screensaver','/screensaver.css','/screensaver.js','/calendar.js','/notice.js','/style.css'])assert.equal((await fetch(base+route)).status,200);
  assert.equal((await fetch(base+'/api/ai-agents')).status,200);assert.equal((await fetch(base+'/api/ai-agents/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpointUrl:'file:///invalid'})})).status,400);

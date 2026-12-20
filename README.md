@@ -16,16 +16,14 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 ![Dark theme with sample data](docs/images/eink-mono-dark.png)
 ![Light theme with sample data](docs/images/eink-mono-light.png)
 ![Color theme with sample data](docs/images/eink-color.png)
-![AI agents quota panel with sample data](docs/images/ai-agents-sample.png)
 
 ## Features
 
 - Clock, solar calendar with optional Vietnamese lunar dates (on by default), recurring notices and tasks.
 - Current and hourly weather, AQI and UV from Open-Meteo.
-- Optional AI agents quota panel for Codex, Claude and Antigravity (off by default; bring your own local quota endpoint, sample server included).
 - Optional Uptime Kuma metrics (off by default); when disabled, no Kuma polling runs and weather expands to fill the right column. Credentials stay on the server.
 - Three e-ink themes, 16:9 scaling, pixel shift and optional night dimming.
-- Full English and Vietnamese UI (`language`: `en` by default, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
+- Full English and Vietnamese UI (`language`: `en` by default in public staging, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
 - Local Admin with revision checking, live SSE updates and independent widget switches.
 - Windows Edge/Chrome kiosk launcher and a WebView2 .scr wrapper.
 
@@ -34,6 +32,18 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 Windows x64, Node.js >=22 recommended (dashboard alone supports >=20), npm, Edge or Chrome. The .scr wrapper needs .NET Framework >=4.6.2 and WebView2 Runtime. Uptime Kuma with a Prometheus API key is optional. Network access is needed for weather, SNTP time, fonts and dependency installation.
 
 ## Quick start
+
+### Gói portable Windows
+
+Gói `eink-dashboard-1.2.0-win-x64.zip` gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi rồi mở `EinkTray.exe`. Xem [hướng dẫn portable và build](installer/PORTABLE.md). Gói chưa ký số nên Windows có thể cảnh báo.
+
+**Admin chỉ dùng loopback, không có xác thực; không mở cổng 3001 ra LAN/Internet.** Menu tray có khởi động/dừng dashboard, mở Admin, cài đặt screensaver và thoát. Thoát dừng dashboard của tray. Để gỡ, thoát rồi xóa thư mục (sao lưu cấu hình nếu cần). Không tự cài .scr, đăng ký Windows hay thay đổi nguồn.
+
+**Tải gói:** [eink-dashboard-1.2.0-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.0/eink-dashboard-1.2.0-win-x64.zip)
+
+### Chạy từ mã nguồn
+
+
 
 From a fresh checkout, open PowerShell:
 
@@ -57,7 +67,7 @@ Input exits the kiosk. Keep the server running. The optional dashboard/start-scr
 
 | Setting | Default / purpose |
 | --- | --- |
-| language | `en` (English default; `"vi"` supported; switch live via "Ngôn ngữ / Language" in Admin; existing configs without this field load as `"vi"`) |
+| language | `en` (English default in public staging; `"vi"` supported; switch live via "Ngôn ngữ / Language" in Admin; existing configs without this field load as `"vi"`) |
 | weather.city, latitude, longitude | Hanoi capital coordinates, 21.0285 / 105.8542; change in Admin for your location |
 | timezone | Asia/Ho_Chi_Minh; any supported IANA timezone for clock/weather; lunar calendar uses Vietnam UTC+7 |
 | theme | eink-mono-dark; also eink-mono-light and eink-color |
@@ -111,7 +121,7 @@ The app is Windows-focused and supports English and Vietnamese UI (English by de
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. Copyright wording in LICENSE is a draft awaiting owner approval before publication. Repository metadata will be added after the repository name is approved; no repository URL exists yet.
 
 
 ## Optional AI agents quota panel
