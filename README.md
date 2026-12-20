@@ -1,8 +1,13 @@
 # E-ink Screensaver Dashboard
 
-A Windows screensaver and e-ink dashboard with a Vietnamese lunar calendar, weather, optional Uptime Kuma monitoring and a kiosk launcher.
+[![Latest release](https://img.shields.io/github/v/release/hoanmt1310/eink-screensaver-dashboard)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/hoanmt1310/eink-screensaver-dashboard/total)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/hoanmt1310/eink-screensaver-dashboard?style=social)](https://github.com/hoanmt1310/eink-screensaver-dashboard/stargazers)
 
-[Tiếng Việt](README.vi.md)
+Turn an idle Windows screen, spare monitor or wall display into a quiet always-on e-ink dashboard: clock, Vietnamese lunar calendar, tasks, current and hourly weather with AQI/UV, and optional Uptime Kuma uptime monitoring. Ships with a local Admin, an Edge/Chrome kiosk launcher and a single-file WebView2 `.scr` screensaver wrapper. English and Vietnamese UI, self-hosted, no account needed.
+
+**Download:** [latest Windows x64 release (.scr)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest) · [Tiếng Việt](README.vi.md)
 
 ![Dark theme with sample data](docs/images/eink-mono-dark.png)
 ![Light theme with sample data](docs/images/eink-mono-light.png)
