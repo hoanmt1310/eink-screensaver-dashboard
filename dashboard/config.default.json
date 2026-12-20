@@ -64,5 +64,11 @@
   "hourlyWeather": {
     "enabled": true,
     "hours": 6
+  },
+  "aiAgents": {
+    "enabled": false,
+    "endpointUrl": "",
+    "rotateSeconds": 20,
+    "agents": []
   }
 }

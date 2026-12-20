@@ -36,6 +36,7 @@ function validate(c,lang) {
  c.notice.events=require('./public/calendar').normalizeEvents(c.notice.events,errLang);
  delete c.music;
  delete c.serviceStatus;
+ try{c.aiAgents=require('./ai-agents').normalize(c.aiAgents);}catch{fail();}
  c.hourlyWeather ??= {enabled:true,hours:6};
  if(typeof c.hourlyWeather.enabled!=='boolean'||![4,5,6].includes(c.hourlyWeather.hours))fail();
  if(c.screensaver===undefined)c.screensaver={nightDim:true};
@@ -70,6 +71,9 @@ app.put('/api/kuma/settings',localKumaAdmin,(req,res,next)=>{
  });saving=operation.catch(()=>{});operation.catch(()=>res.status(500).json({error:i18n.t('error.kumaSaveFailed',null,currentLang())}));
 });
 app.post('/api/reload',(req,res)=>{emit('reload',{});res.json({ok:true});});
+const aiSource=require('./ai-agents').createSource();
+app.get('/api/ai-agents',async(req,res)=>res.json(await aiSource(config.aiAgents)));
+app.post('/api/ai-agents/test',localKumaAdmin,async(req,res)=>{try{const settings=require('./ai-agents').normalize({...req.body,enabled:true});const data=await require('./ai-agents').createSource()(settings);res.status(data.stale?502:200).json({ok:!data.stale,count:data.agents.length});}catch{res.status(400).json({ok:false,count:0});}});
 let weatherCache=null;
 app.get('/api/weather',async(req,res)=>{const key=`${config.weather.latitude},${config.weather.longitude},${config.timezone}`;if(weatherCache?.key===key&&Date.now()-weatherCache.time<600000)return res.json(weatherCache.data);try{const u=new URL('https://api.open-meteo.com/v1/forecast');u.search=new URLSearchParams({latitude:config.weather.latitude,longitude:config.weather.longitude,current:'temperature_2m,relative_humidity_2m,weather_code',hourly:'temperature_2m,weather_code,precipitation_probability',timezone:config.timezone,timeformat:'unixtime',forecast_hours:8});const r=await fetch(u,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const forecast=await r.json();const data={...forecast.current,precipitation_probability:forecast.hourly?.precipitation_probability?.[0]??null,hourly:(forecast.hourly?.time||[]).map((time,i)=>({time:time*1000,temperature:forecast.hourly.temperature_2m?.[i]??null,code:forecast.hourly.weather_code?.[i]??null,rain:forecast.hourly.precipitation_probability?.[i]??null}))};try{const air=new URL('https://air-quality-api.open-meteo.com/v1/air-quality');air.search=new URLSearchParams({latitude:config.weather.latitude,longitude:config.weather.longitude,current:'us_aqi,uv_index'});const ar=await fetch(air,{signal:AbortSignal.timeout(8000)});if(ar.ok){const a=(await ar.json()).current;data.us_aqi=a?.us_aqi??null;data.uv_index=a?.uv_index??null;}}catch{} weatherCache={key,time:Date.now(),data};res.json(data);}catch{res.status(502).json({error:i18n.t('error.weatherFailed',null,currentLang())});}});
 app.get('/api/metric',async(req,res)=>{const lang=currentLang();if(config.metric.mode!=='url')return res.json({value:config.metric.value});try{const r=await fetch(config.metric.url,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(5000)});res.json({value:r.ok?i18n.t('metric.online',null,lang):`HTTP ${r.status}`});}catch{res.json({value:i18n.t('metric.unreachable',null,lang)});}});

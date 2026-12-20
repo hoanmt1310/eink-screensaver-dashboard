@@ -15,3 +15,21 @@ Trong windows-scr, chạy ./build.ps1 để biên dịch hoặc bật dashboard 
 Trong dashboard chạy npm test và node --check public/admin.js, node --check public/screensaver.js. Admin không có đăng nhập: chỉ dùng loopback, tuyệt đối không mở cổng 3001 ra LAN/Internet. Không chia sẻ config.json, lịch sử hoặc log.
 
 Xem [README tiếng Anh](README.md) cho bảng cấu hình, cấu trúc, giới hạn và hướng phát triển; [SECURITY.md](SECURITY.md) cho bảo mật. Giấy phép MIT và tên chủ sở hữu đang chờ duyệt trước công bố.
+
+
+## Panel quota tác nhân AI tùy chọn
+- Hiển thị quota Codex, Claude và Antigravity, mặc định TẮT; luân phiên trong ô dự báo theo giờ.
+
+| Cấu hình | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| aiAgents | {"enabled":false,"endpointUrl":"","rotateSeconds":20,"agents":[]} | Nguồn riêng; hiển thị 5–300 giây rồi dự báo 10 giây. Danh sách agents tùy chọn đổi nhãn qua {id,label}. |
+
+Nhập nguồn http://127.0.0.1:PORT/agents tại Admin, kiểm tra rồi bật. [Server ví dụ](examples/README.md) chỉ trả dữ liệu SAMPLE.
+
+Schema nguồn:
+~~~json
+{"agents":[{"id":"codex","label":"Codex","busy":false,"quota":{"h5":{"remaining":72,"reset":"ISO hoặc văn bản"},"week":{"remaining":54,"reset":"..."}},"note":"tùy chọn"}]}
+~~~
+remaining là phần trăm 0–100; bỏ mục sai và giới hạn giá trị. Proxy chỉ giữ id/label/busy/quota/note, thêm thời điểm và nhãn stale, cache 30 giây, timeout 5 giây. Chưa có dữ liệu thì giữ dự báo. Không đưa khóa hoặc nội dung công việc vào label/note/reset.
+
+Bảo mật: dùng dịch vụ cục bộ do bạn kiểm soát; dashboard gọi nguồn ở server. Giữ Admin trên loopback, không công khai. Từ chối URL có thông tin đăng nhập và chuyển hướng.

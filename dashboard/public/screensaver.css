@@ -42,3 +42,13 @@ body.display50.twoWidgets:not(.hasKuma) #hourlyForecast>div{gap:5px}
 body.display50.twoWidgets:not(.hasKuma) #hourlyForecast span{font-size:10px}
 body.display50.twoWidgets:not(.hasKuma) #hourlyForecast strong{font-size:24px}
 body.display50.twoWidgets:not(.hasKuma) #hourlyForecast small{font-size:10px}
+
+#hourlyWeatherWidget{position:relative}
+
+#aiQuotaView{position:absolute;inset:0 0 0 10px;overflow:hidden;transition:opacity .45s ease}
+#aiQuotaView[hidden]{display:block!important;opacity:0;pointer-events:none}
+.showAiQuota #hourlyForecast,.showAiQuota #hourlyView,.showAiQuota>.eyebrow,.showAiQuota #agentView{opacity:0;pointer-events:none}
+.aiQuotaRow{font-size:10px;margin:7px 0;color:var(--ink)}
+#aiQuotaView small{font-size:8px;color:var(--muted)}
+
+#hourlyWeatherWidget>#hourlyForecast,#hourlyWeatherWidget>.eyebrow{transition:opacity .45s ease}

@@ -1,8 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 test('config persistence, note CRUD, SSE, validation, revision and route isolation',async()=>{
  const dir=await fs.mkdtemp(path.join(__dirname,'test-run-'));let server,reader;
- try{for(const n of ['server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});const legacy=JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8'));delete legacy.hourlyWeather;delete legacy.notice.lunarCalendar;legacy.serviceStatus={enabled:true};await fs.writeFile(path.join(dir,'config.json'),JSON.stringify(legacy));process.env.PORT='0';process.env.DISABLE_NTP='1';server=await require(path.join(dir,'server.js')).start();const base='http://127.0.0.1:'+server.address().port;
+ try{for(const n of ['ai-agents.js','server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});const legacy=JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8'));delete legacy.hourlyWeather;delete legacy.notice.lunarCalendar;legacy.serviceStatus={enabled:true};await fs.writeFile(path.join(dir,'config.json'),JSON.stringify(legacy));process.env.PORT='0';process.env.DISABLE_NTP='1';server=await require(path.join(dir,'server.js')).start();const base='http://127.0.0.1:'+server.address().port;
  for(const route of ['/','/admin','/screensaver','/screensaver.css','/screensaver.js','/calendar.js','/notice.js','/style.css'])assert.equal((await fetch(base+route)).status,200);
+ assert.equal((await fetch(base+'/api/ai-agents')).status,200);assert.equal((await fetch(base+'/api/ai-agents/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpointUrl:'file:///invalid'})})).status,400);
  let state=await (await fetch(base+'/api/config')).json();assert.equal(state.config.music,undefined);assert.equal(state.config.hourlyWeather.enabled,true);assert.equal(state.config.notice.lunarCalendar,true);assert.equal((await fetch(base+'/api/services')).status,404);assert.equal(state.config.clock.enabled,true);assert.equal(state.config.weather.enabled,true);assert.equal(state.config.uptimeKuma.enabled,false);assert.equal(state.config.uptimeKuma.apiKey,undefined);
  assert.deepEqual(JSON.parse(await fs.readFile(path.join(dir,'config.json'),'utf8')),JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8')));
  assert.equal(state.config.serviceStatus,undefined);
@@ -30,7 +31,7 @@ test('config persistence, note CRUD, SSE, validation, revision and route isolati
 test('existing config without notice.lunarCalendar loads as true without overwriting user values',async()=>{
  const dir=await fs.mkdtemp(path.join(__dirname,'test-lunar-mig-'));let server;
  try{
-  for(const n of ['server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
+  for(const n of ['ai-agents.js','server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
   await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});
   const existing=JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8'));
   delete existing.notice.lunarCalendar;existing.notice.title='Custom Title';existing.weather.city='Da Nang';
@@ -49,7 +50,7 @@ test('Kuma disabled state stays idle without external fetch and exposes optional
  const dir=await fs.mkdtemp(path.join(__dirname,'test-kuma-off-'));let server;
  const realFetch=global.fetch;let externalCalls=0;
  try{
-  for(const n of ['server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
+  for(const n of ['ai-agents.js','server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
   await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});
   const cfg=JSON.parse(await fs.readFile(path.join(dir,'config.default.json'),'utf8'));
   cfg.uptimeKuma.enabled=false;cfg.uptimeKuma.apiKey='test-key';
@@ -76,7 +77,7 @@ test('public fresh start defaults to en while legacy config without language loa
  let serverFresh,serverMig;
  try{
   for(const dir of [dirFresh,dirMig]){
-   for(const n of ['server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
+   for(const n of ['ai-agents.js','server.js','time-sync.js','config.default.json','uptime-kuma.js','config-store.js','kuma-history.js'])await fs.copyFile(path.join(__dirname,n),path.join(dir,n));
    await fs.cp(path.join(__dirname,'public'),path.join(dir,'public'),{recursive:true});
   }
   process.env.PORT='0';process.env.DISABLE_NTP='1';

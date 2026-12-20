@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hoanmt1310/eink-screensaver-dashboard?style=social)](https://github.com/hoanmt1310/eink-screensaver-dashboard/stargazers)
 
-Turn an idle Windows screen, spare monitor or wall display into a quiet always-on e-ink dashboard: clock, Vietnamese lunar calendar, tasks, current and hourly weather with AQI/UV, and optional Uptime Kuma uptime monitoring. Ships with a local Admin, an Edge/Chrome kiosk launcher and a single-file WebView2 `.scr` screensaver wrapper. English and Vietnamese UI, self-hosted, no account needed.
+Turn an idle Windows screen, spare monitor or wall display into a quiet always-on e-ink dashboard: clock, Vietnamese lunar calendar, tasks, current and hourly weather with AQI/UV, optional Uptime Kuma uptime monitoring, and an optional AI coding agents quota panel for Codex, Claude and Antigravity. Ships with a local Admin, an Edge/Chrome kiosk launcher and a single-file WebView2 `.scr` screensaver wrapper. English and Vietnamese UI, self-hosted, no account needed.
 
 **Download:** [latest Windows x64 release (.scr)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest) · [Tiếng Việt](README.vi.md)
 
@@ -17,6 +17,7 @@ Turn an idle Windows screen, spare monitor or wall display into a quiet always-o
 
 - Clock, solar calendar with optional Vietnamese lunar dates (on by default), recurring notices and tasks.
 - Current and hourly weather, AQI and UV from Open-Meteo.
+- Optional AI agents quota panel for Codex, Claude and Antigravity (off by default; bring your own local quota endpoint, sample server included).
 - Optional Uptime Kuma metrics (off by default); when disabled, no Kuma polling runs and weather expands to fill the right column. Credentials stay on the server.
 - Three e-ink themes, 16:9 scaling, pixel shift and optional night dimming.
 - Full English and Vietnamese UI (`language`: `en` by default in public staging, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
@@ -106,3 +107,21 @@ The app is Windows-focused and supports English and Vietnamese UI (English by de
 ## License
 
 MIT. Copyright wording in LICENSE is a draft awaiting owner approval before publication. Repository metadata will be added after the repository name is approved; no repository URL exists yet.
+
+
+## Optional AI agents quota panel
+- Optional Codex, Claude and Antigravity quota panel; OFF by default. It shares the hourly weather cell.
+
+| Config | Default | Meaning |
+| --- | --- | --- |
+| aiAgents | {"enabled":false,"endpointUrl":"","rotateSeconds":20,"agents":[]} | Own quota service; duration 5–300 seconds, then weather for 10 seconds. Optional agents list overrides labels with {id,label}. |
+
+Set an endpoint such as http://127.0.0.1:PORT/agents in Admin and use Test endpoint before enabling. See [sample server](examples/README.md); it returns SAMPLE data only.
+
+Endpoint response:
+~~~json
+{"agents":[{"id":"codex","label":"Codex","busy":false,"quota":{"h5":{"remaining":72,"reset":"ISO or text"},"week":{"remaining":54,"reset":"ISO or text"}},"note":"optional"}]}
+~~~
+Remaining is a percentage (0–100); invalid rows are ignored and values clamped. The proxy permits only id/label/busy/quota/note, adds a timestamp and stale flag, caches for 30 seconds and times out after 5 seconds. Without data the screen stays on hourly weather. Never send credentials or work details in labels/notes/reset text.
+
+Security: use your own trusted local service. The dashboard proxies requests server-side. Keep Admin on loopback and never expose it publicly. URL credentials and redirects are rejected.

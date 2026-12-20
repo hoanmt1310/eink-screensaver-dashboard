@@ -1,6 +1,15 @@
 (function(root){'use strict';
 var DICT={
  vi:{
+"ai.title":"Tác nhân AI",
+"ai.endpoint":"URL nguồn quota",
+"ai.seconds":"Thời gian hiển thị (giây)",
+"ai.test":"Kiểm tra nguồn",
+"ai.ok":"Kết nối thành công · {count} tác nhân",
+"ai.error":"Không đọc được nguồn quota",
+"ai.stale":"Dữ liệu cũ",
+"ai.row":"{label} · 5h {h5} · Tuần {week}",
+
   'page.screensaverTitle':'Still · PC Screensaver',
   'page.adminTitle':'Screensaver · Quản trị',
   'common.healthAria':'Trạng thái kết nối',
@@ -275,6 +284,15 @@ var DICT={
   'kuma.error.limit4mb':'Metrics vượt quá giới hạn 4 MB.'
  },
  en:{
+"ai.title":"AI agents",
+"ai.endpoint":"Quota endpoint URL",
+"ai.seconds":"Display duration (seconds)",
+"ai.test":"Test endpoint",
+"ai.ok":"Connected · {count} agents",
+"ai.error":"Quota endpoint unavailable",
+"ai.stale":"Stale data",
+"ai.row":"{label} · 5h {h5} · Week {week}",
+
   'page.screensaverTitle':'Still · PC Screensaver',
   'page.adminTitle':'Screensaver · Admin',
   'common.healthAria':'Connection status',
