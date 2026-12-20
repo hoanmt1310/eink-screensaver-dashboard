@@ -1,0 +1,103 @@
+# E-ink Screensaver Dashboard
+
+A Windows screensaver and e-ink dashboard with a Vietnamese lunar calendar, weather, optional Uptime Kuma monitoring and a kiosk launcher.
+
+[Tiếng Việt](README.vi.md)
+
+![Dark theme with sample data](docs/images/eink-mono-dark.png)
+![Light theme with sample data](docs/images/eink-mono-light.png)
+![Color theme with sample data](docs/images/eink-color.png)
+
+## Features
+
+- Clock, solar calendar with optional Vietnamese lunar dates (on by default), recurring notices and tasks.
+- Current and hourly weather, AQI and UV from Open-Meteo.
+- Optional Uptime Kuma metrics (off by default); when disabled, no Kuma polling runs and weather expands to fill the right column. Credentials stay on the server.
+- Three e-ink themes, 16:9 scaling, pixel shift and optional night dimming.
+- Full English and Vietnamese UI (`language`: `en` by default in public staging, switchable live to `vi` via **Ngôn ngữ / Language** in Admin).
+- Local Admin with revision checking, live SSE updates and independent widget switches.
+- Windows Edge/Chrome kiosk launcher and a WebView2 .scr wrapper.
+
+## Requirements
+
+Windows x64, Node.js >=22 recommended (dashboard alone supports >=20), npm, Edge or Chrome. The .scr wrapper needs .NET Framework >=4.6.2 and WebView2 Runtime. Uptime Kuma with a Prometheus API key is optional. Network access is needed for weather, SNTP time, fonts and dependency installation.
+
+## Quick start
+
+From a fresh checkout, open PowerShell:
+
+```powershell
+cd dashboard
+npm ci
+Copy-Item config.default.json config.json
+npm start
+```
+
+Open http://localhost:3001/admin to configure the dashboard, then http://localhost:3001/ to view it. If config.json is absent, startup creates it from the defaults. In another PowerShell window from the repository root:
+
+```powershell
+cd pc-screensaver
+./start.ps1 /s
+```
+
+Input exits the kiosk. Keep the server running. The optional dashboard/start-screensaver.ps1 and stop-screensaver.ps1 manage a local background instance with process identity checks. No scheduled task or Windows power settings are installed automatically.
+
+## Configuration
+
+| Setting | Default / purpose |
+| --- | --- |
+| language | `en` (English default in public staging; `"vi"` supported; switch live via "Ngôn ngữ / Language" in Admin; existing configs without this field load as `"vi"`) |
+| weather.city, latitude, longitude | Hanoi capital coordinates, 21.0285 / 105.8542; change in Admin for your location |
+| timezone | Asia/Ho_Chi_Minh; any supported IANA timezone for clock/weather; lunar calendar uses Vietnam UTC+7 |
+| theme | eink-mono-dark; also eink-mono-light and eink-color |
+| notice, tasks, weather, hourlyWeather | Independent widget switches in Admin |
+| notice.lunarCalendar | Enabled (`true`); toggle Vietnamese lunar dates and label on/off in Admin ("Lunar calendar") |
+| pixelShift | Enabled; small periodic movement |
+| screensaver.nightDim | Enabled; dims at 22:00–06:00 |
+| uptimeKuma | Optional and disabled by default; when off, no Kuma polling runs and weather expands into the right column; enable in Admin ("Uptime Kuma (optional)") to reveal URL, API key and monitor settings |
+
+Kuma uses the first three monitors in selected order, or automatic selection if none are selected. URL query parameters theme and nightDim override display settings without writing config.json. See screensaver.js for accepted values. PORT overrides the foreground server port; background helpers and default wrapper URL use 3001.
+
+## Windows .scr
+
+Start the dashboard on `http://localhost:3001/` first if you run with `-Test` (or run `./build.ps1` without `-Test` to build only):
+
+```powershell
+cd windows-scr
+./build.ps1 -Test
+```
+
+The build downloads a pinned, checksum-verified WebView2 package and creates dist/DashboardScreensaver.scr. Start the dashboard first. For manual installation, review the binary and use Windows screensaver settings (or the .scr Install context menu). The wrapper accepts /s, /c and /p. Settings are stored under %LOCALAPPDATA%/DashboardScreensaver.
+
+**Unsigned binary:** locally built .scr files are unsigned. Windows may show a security warning. Review the source and build locally; do not bypass organizational security policies. No compiled binaries are included here.
+
+## Security
+
+Admin has no authentication. Never expose 3001 to a LAN or the internet. Keep loopback binding and do not proxy it publicly. Keep config.json, metrics history and logs private. See [SECURITY.md](SECURITY.md).
+
+## Structure
+
+- dashboard/: Express server, public UI, defaults and Node tests.
+- pc-screensaver/: Edge/Chrome kiosk launcher.
+- windows-scr/: C# WebView2 wrapper, manifest, tests and build script.
+- docs/images/: sample-data previews.
+
+## Development
+
+```powershell
+cd dashboard
+npm ci
+npm test
+node --check public/admin.js
+node --check public/screensaver.js
+```
+
+Tests use isolated configuration and mock network responses. The server supports PORT=0 for isolated tests. Never use real credentials as fixtures.
+
+## Limitations and roadmap
+
+The app is Windows-focused and supports English and Vietnamese UI (English by default; switchable live in Admin). The canvas is 16:9 and letterboxes other aspect ratios. When enabled, the optional lunar calendar is fixed to Vietnam UTC+7 (it can be turned off in Admin for a solar-only grid). Weather availability depends on external services. Consider broader accessibility testing, additional locales and signed release builds in later versions. Automatic idle activation depends on Windows configuration and must be checked locally.
+
+## License
+
+MIT. Copyright wording in LICENSE is a draft awaiting owner approval before publication. Repository metadata will be added after the repository name is approved; no repository URL exists yet.

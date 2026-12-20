@@ -1,0 +1,17 @@
+(function(){'use strict';
+var i18n=window.DashboardI18n;
+function t(k,p){return i18n?i18n.t(k,p):k;}
+var key='screensaver.admin.colors.v1',fields=[['background','admin.palette.field.background'],['panel','admin.palette.field.panel'],['border','admin.palette.field.border'],['text','admin.palette.field.text'],['muted','admin.palette.field.muted'],['accent','admin.palette.field.accent']];
+var presets=[['admin.palette.preset.0','#0c1423','#142137','#536783','#eaf1ff','#b7c7de','#70dedb'],['admin.palette.preset.1','#121b35','#1e2943','#738099','#fff7df','#bec7e2','#ffcd66'],['admin.palette.preset.2','#edf2f8','#ffffff','#687a94','#14233c','#47566f','#164ec4'],['admin.palette.preset.3','#000000','#111111','#cccccc','#ffffff','#dddddd','#ffff00']];
+var lastStatusKey='';
+function fromPreset(p){var o={};fields.forEach(function(f,i){o[f[0]]=p[i+1];});return o;}
+function valid(o){return o&&fields.every(function(f){return typeof o[f[0]]==='string'&&/^#[0-9a-f]{6}$/i.test(o[f[0]]);});}
+var colors=fromPreset(presets[0]);try{var stored=JSON.parse(localStorage.getItem(key));if(valid(stored))colors=stored;}catch(e){}
+function apply(persist){fields.forEach(function(f){document.documentElement.style.setProperty('--admin-'+f[0],colors[f[0]]);});var h=colors.background.slice(1),l=parseInt(h.slice(0,2),16)*.2126+parseInt(h.slice(2,4),16)*.7152+parseInt(h.slice(4,6),16)*.0722;document.documentElement.style.colorScheme=l>150?'light':'dark';if(persist){try{localStorage.setItem(key,JSON.stringify(colors));lastStatusKey='admin.palette.saved';}catch(e){lastStatusKey='admin.palette.tempOnly';}document.getElementById('adminColorStatus').textContent=t(lastStatusKey);}}
+function renderPresets(){var host=document.getElementById('adminPresets');host.textContent='';presets.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='preset';b.textContent=t(p[0]);b.onclick=function(){colors=fromPreset(p);apply(true);render();};host.appendChild(b);});}
+function render(){var host=document.getElementById('adminColors');host.textContent='';fields.forEach(function(f){var labelText=t(f[1]),label=document.createElement('label');label.textContent=labelText;var row=document.createElement('div');row.className='colorRow';var picker=document.createElement('input'),hex=document.createElement('input');picker.type='color';hex.type='text';picker.value=hex.value=colors[f[0]];picker.setAttribute('aria-label',labelText);hex.setAttribute('aria-label',t('admin.palette.hexAria',{label:labelText}));hex.maxLength=7;hex.pattern='#[0-9a-fA-F]{6}';function update(v){colors[f[0]]=v;apply(true);}picker.oninput=function(){hex.value=picker.value;hex.setCustomValidity('');update(picker.value);};hex.oninput=function(){var ok=/^#[0-9a-f]{6}$/i.test(hex.value);hex.setCustomValidity(ok?'':t('admin.palette.hexInvalid'));if(ok){picker.value=hex.value;update(hex.value);}};row.append(picker,hex);label.appendChild(row);host.appendChild(label);});if(lastStatusKey)document.getElementById('adminColorStatus').textContent=t(lastStatusKey);}
+document.getElementById('resetAdminColors').onclick=function(){colors=fromPreset(presets[0]);apply(true);render();};
+window.addEventListener('storage',function(e){if(e.key!==key)return;try{var o=e.newValue===null?fromPreset(presets[0]):JSON.parse(e.newValue);if(valid(o)){colors=o;apply(false);render();}}catch(err){}});
+if(i18n)i18n.onChange(function(){renderPresets();render();});
+apply(false);renderPresets();render();
+})();

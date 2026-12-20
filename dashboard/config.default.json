@@ -1,0 +1,68 @@
+{
+  "language": "en",
+  "theme": "eink-mono-dark",
+  "rotation": 0,
+  "orientation": "landscape",
+  "fontScale": 1,
+  "dimmer": 0,
+  "pixelShift": true,
+  "accent": "#8fffc1",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "clock": {
+    "enabled": true,
+    "hour12": false,
+    "seconds": false
+  },
+  "weather": {
+    "enabled": true,
+    "city": "Hanoi",
+    "latitude": 21.0285,
+    "longitude": 105.8542
+  },
+  "notice": {
+    "enabled": true,
+    "lunarCalendar": true,
+    "title": "Focus on what matters.",
+    "body": "One thing at a time. Small progress every day.",
+    "ticker": false,
+    "events": []
+  },
+  "tasks": {
+    "enabled": false,
+    "items": [
+      {
+        "text": "Pick today's top priority",
+        "done": false
+      },
+      {
+        "text": "Take a short break",
+        "done": true
+      }
+    ]
+  },
+  "metric": {
+    "enabled": true,
+    "label": "FOCUS",
+    "value": "Deep work",
+    "mode": "manual",
+    "target": "",
+    "url": ""
+  },
+  "uptimeKuma": {
+    "enabled": false,
+    "baseUrl": "https://kuma.example.com",
+    "apiKey": "",
+    "pollIntervalSec": 30,
+    "maxMonitors": 8,
+    "importantNames": [],
+    "selectedMonitorIds": [],
+    "focusMode": false
+  },
+  "screensaver": {
+    "nightDim": true
+  },
+  "hourlyWeather": {
+    "enabled": true,
+    "hours": 6
+  }
+}

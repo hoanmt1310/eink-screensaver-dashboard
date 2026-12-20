@@ -1,0 +1,13 @@
+**/node_modules/
+**/config.json
+**/kuma-history*.json
+**/logs/
+**/dist/
+**/packages/
+*.nupkg
+**/test-results/
+.env*
+**/.env*
+**/backups/
+*.bak
+**/test-run-*/

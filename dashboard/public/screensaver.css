@@ -1,0 +1,44 @@
+/* PC-only overrides. Logical 667 × 375 grid scales as a centered 16:9 canvas. */
+html,body.display{width:100vw;height:100vh;overflow:hidden;cursor:none;user-select:none;background:var(--paper,#000)}
+body.display #stage{position:fixed;inset:0;width:100vw;height:100vh;transform:none;display:flex;align-items:center;justify-content:center}
+body.display.twoWidgets #canvas{position:relative;flex:none;width:667px;height:375px;transform:var(--pixel-shift,translate(0,0)) scale(var(--hud-fit,1));transform-origin:center}
+body.display50 .kumaFooter{display:flex;font-size:8px}
+body.display50 .kumaFooter #kumaUptime{display:none}
+body.display #weatherAge{display:block;font-size:8px;max-width:100%;overflow:hidden}
+body.display #health{display:none}
+body.display.twoWidgets #canvas{left:auto;top:auto}
+body.display50 #kumaState{color:var(--muted)}
+body.display50 #kumaState:before{background:var(--good)}
+
+body.display50.twoWidgets #weatherWidget{grid-area:3/6/4/9;width:auto}
+
+body.display #dateRow{display:none!important}
+body.display50.twoWidgets #hourlyWeatherWidget{grid-area:3/9/4/13;min-width:0;min-height:0;border-left:1px solid var(--muted);padding-left:10px;color:var(--ink);overflow:hidden}
+body.display #canvas #hourlyWeatherWidget[hidden]{display:none!important}
+#hourlyWeatherWidget .eyebrow{color:var(--muted);font-size:10px;margin-bottom:10px}
+#hourlyForecast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;font-size:10px;color:var(--muted)}
+#hourlyForecast>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+#hourlyForecast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+#hourlyForecast strong{font-size:19px;font-weight:500;color:var(--ink)}
+#hourlyForecast small{font-size:8px;color:var(--blue)}
+body.display50.twoWidgets #canvas section{background:transparent;border-radius:0;min-width:0;min-height:0}
+
+#hourlyView{height:100%;overflow:hidden}
+
+body.display50.twoWidgets:not(.hasKuma) #weatherWidget{grid-area:2/6/4/9;width:auto}
+body.display50.twoWidgets:not(.hasKuma) #weatherWidget .eyebrow{font-size:15px}
+body.display50.twoWidgets:not(.hasKuma) .weatherReading{margin-top:28px;gap:8px}
+body.display50.twoWidgets:not(.hasKuma) #weatherIcon{width:42px;height:42px}
+body.display50.twoWidgets:not(.hasKuma) #temperature{font-size:46px;line-height:1}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails{font-size:13.5px;margin-top:26px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails .air{margin-top:22px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails .material-symbols-outlined{font-size:17px}
+body.display50.twoWidgets:not(.hasKuma) .weatherDetails footer{font-size:12.5px}
+body.display50.twoWidgets:not(.hasKuma) #rain:before,body.display50.twoWidgets:not(.hasKuma) #uv:before{font-size:16px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyWeatherWidget{grid-area:2/9/4/13}
+body.display50.twoWidgets:not(.hasKuma) #hourlyWeatherWidget .eyebrow{font-size:10.5px;margin-bottom:20px;white-space:nowrap}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast{gap:24px 8px;font-size:12px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast>div{gap:5px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast span{font-size:10px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast strong{font-size:24px}
+body.display50.twoWidgets:not(.hasKuma) #hourlyForecast small{font-size:10px}

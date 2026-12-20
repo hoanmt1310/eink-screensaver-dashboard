@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+/* Midnight HUD: a 667 × 375 design canvas, fitted by display.js after rotation. */
+body.display{background:#0b0e14;color:#edf4ff;font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.display #stage{overflow:hidden}
+body.display.twoWidgets #canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--hud-fit,1)) var(--pixel-shift,translate(0,0));transform-origin:center;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr) 63px;padding:12px;gap:10px;align-content:stretch;overflow:hidden;font-size:calc(12px * var(--scale,1))}
+body.display.twoWidgets #kumaWidget{grid-area:1/1;display:flex;flex-direction:column;justify-content:stretch;padding:10px 14px}
+body.display.twoWidgets:not(.hasSecondary) #kumaWidget{grid-column:1/-1}
+.kumaHeader{display:flex;align-items:center}
+body.display #kumaWidget>.kumaHeader{flex:none;gap:8px;min-height:27px;padding-bottom:6px;border-bottom:1px solid #2a354b99}
+body.display #kumaWidget .eyebrow{font-size:calc(11px * var(--scale,1));letter-spacing:.035em;color:#edf4ff;white-space:nowrap;margin:0;font-weight:700}
+body.display #kumaSummary{font:600 8px "JetBrains Mono",monospace;color:#34d399;background:#34d39916;border:1px solid #34d39950;border-radius:20px;padding:3px 7px;margin:0;white-space:nowrap}
+body.display #kumaSummary::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:5px}
+body.display #kumaSummary.hasDown{color:#fb7185;background:#fb718512;border-color:#fb718550}
+body.display #kumaUpdated{margin-left:auto;font-size:8px;color:#8c9eb9;white-space:nowrap}
+body.display #kumaList{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);flex:1;min-height:0;gap:0;margin:2px 0}
+body.display.twoWidgets #kumaList .kumaMonitor{display:grid;grid-template-columns:36px minmax(0,1fr) 106px;gap:7px;min-height:0}
+body.display.twoWidgets .kumaName{font-size:calc(10px * var(--scale,1));font-weight:600;color:#edf4ff;line-height:1.25;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+body.display.twoWidgets .kumaPill{font:600 9px/17px "JetBrains Mono",monospace;background:#34d39916;color:#34d399;border:1px solid #34d39950;border-radius:6px}
+body.display .kumaPill.down{color:#fb7185;background:#fb71851a;border-color:#fb718550}
+body.display .kumaPill.pending,body.display .kumaPill.unknown,body.display .kumaPill.maintenance{color:#fbbf24;background:#fbbf2416;border-color:#fbbf2450}
+body.display.twoWidgets .kumaBars{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;width:106px}
+body.display.twoWidgets .kumaTick{height:10px;border-radius:1px;background:#344155}
+body.display .kumaTick.up{background:#34d399}body.display .kumaTick.down{background:#fb7185}
+.kumaFooter{display:flex;align-items:center;gap:5px;border-top:1px solid #2a354b99;padding-top:7px;min-height:22px}
+body.display.twoWidgets #kumaState{font-size:8px;color:#8c9eb9;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+body.display #kumaState::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#34d399}
+body.display .kumaStale #kumaState{color:#fbbf24}body.display .kumaStale #kumaState::before{background:#fbbf24}
+#kumaUptime{font:600 8px "JetBrains Mono",monospace;color:#34d399;white-space:nowrap}
+body.display.twoWidgets #noticeWidget{grid-area:1/2;padding:10px 14px;display:flex;justify-content:stretch;font-size:10px}
+body.display #noticeCalendar{display:flex;flex-direction:column;gap:5px;height:100%}
+body.display .monthPane{flex:1;min-height:0;display:flex;flex-direction:column}
+.calendarHeading{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+body.display #calendarMonth{font-size:14px;font-weight:700;color:#fb7185;margin:0;white-space:nowrap}
+.lunarLabel{font-size:8px;border:1px solid #2a354b;background:#202a3a;border-radius:12px;padding:3px 7px;white-space:nowrap}
+body.display #calendarWeek{font-size:8px;margin:0 0 6px;gap:4px;color:#8c9eb9}
+body.display #calendarDays{gap:4px;flex:1;min-height:0}
+body.display .calendarDay{border-radius:8px;line-height:1.1;align-self:center;justify-self:center;min-width:27px;min-height:24px;padding:2px}
+body.display .calendarDay strong{font:600 10px "JetBrains Mono",monospace}
+body.display .calendarDay small{font:500 7px "JetBrains Mono",monospace;color:#8c9eb9;margin:0}
+body.display .weekend,body.display .calendarDay.weekend small{color:#fb7185}
+body.display .calendarDay.today{background:#f43f65;color:white}body.display .calendarDay.today small{color:white}
+body.display .agendaPane{flex:0 0 auto;max-height:48px;min-height:0;padding:0;border:0;overflow:hidden}
+body.display #calendarAgenda{padding:0;display:flex;flex-direction:column;gap:3px}
+body.display .calendarEvent{display:flex;align-items:center;gap:5px;min-height:24px;padding:3px 7px;border:1px solid #fb718540!important;border-radius:14px;background:#fb71850b;margin:0}
+body.display .calendarEvent::before{content:"";width:4px;height:14px;flex:none;border-radius:3px;background:#fb7185}
+body.display .calendarEvent strong{font-size:8px;white-space:normal;line-height:1.2;overflow-wrap:anywhere;flex:1}
+body.display .calendarEvent small{font:500 7px "JetBrains Mono",monospace;color:#fb7185;max-width:82px;white-space:normal}
+body.display .noEvents,body.display .moreEvents{font-size:8px;color:#8c9eb9;margin:0}
+body.display.twoWidgets #overviewWidget{grid-area:2/1/3/3;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:10px;align-items:stretch;order:0}
+body.display.twoWidgets #clockWidget{grid-area:1/1;position:relative;padding:12px 14px;display:flex;align-items:center}
+body.display.twoWidgets #time{display:flex;align-items:baseline;font:700 calc(29px * var(--scale,1))/1 "JetBrains Mono",monospace;letter-spacing:-1.3px;white-space:nowrap}
+body.display #timeSeconds{font-size:.45em;letter-spacing:0;margin-left:2px;color:#8c9eb9}
+body.display.twoWidgets #dayPeriodIcon{position:absolute;right:51px;top:12px;width:15px;height:15px;margin:0}
+body.display #dateRow{display:contents;margin:0}
+body.display.twoWidgets #dateRow .batteryStatus{position:absolute;right:13px;top:14px;display:flex;gap:3px;font:600 9px "JetBrains Mono",monospace;color:#fbbf24;margin:0}
+body.display #dateRow .batteryIcon{width:9px;height:12px}
+body.display.twoWidgets #date{position:absolute;right:14px;bottom:13px;font-size:9px;color:#c0cee3;margin:0;line-height:1;white-space:nowrap}
+body.display.twoWidgets #overviewWidget #tasksWidget{grid-area:1/2;border:1px solid rgba(42,53,75,.8);padding:8px 10px;display:flex;justify-content:flex-start;max-height:none}
+body.display.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:8px;letter-spacing:.04em;color:#38bdf8;margin:0 0 5px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+body.display #taskCount{font:600 9px "JetBrains Mono",monospace;border:1px solid #2a354b;background:#202a3a;color:#c0cee3;border-radius:12px;padding:2px 5px;margin:0}
+body.display.twoWidgets #overviewWidget #taskList{display:flex;flex-direction:column;gap:3px;overflow:hidden;min-height:0}
+body.display .taskToggle{pointer-events:auto!important;touch-action:manipulation;border:1px solid #2a354b;background:#1a2333;border-radius:15px;padding:4px 7px;color:#edf4ff;font-size:10px;line-height:1.2;font-weight:600;text-align:left;display:flex;align-items:center;gap:7px;flex-shrink:0;overflow-wrap:anywhere}
+.taskToggle::before{content:"";width:12px;height:12px;border:1px solid #8c9eb9;border-radius:50%;flex:none}
+.taskToggle.done{color:#8c9eb9;text-decoration:line-through}.taskToggle.done::before{content:"✓";background:#34d399;color:#0b0e14;border-color:#34d399;text-align:center;font-size:10px}
+.taskToggle:focus-visible{outline:2px solid #38bdf8;outline-offset:-2px}
+body.display.twoWidgets #weatherWidget{grid-area:1/3;display:block;position:relative;padding:9px 11px;text-align:left}
+body.display.twoWidgets #weatherWidget .eyebrow{font-size:8px;letter-spacing:.03em;color:#38bdf8;margin:0;max-width:110px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.display.twoWidgets #weatherWidget .eyebrow::after{content:"●";position:absolute;right:12px;top:9px;color:#38bdf8}
+body.display.twoWidgets .weatherReading{display:contents}
+body.display.twoWidgets #weatherIcon{position:absolute;width:24px;height:24px;left:9px;bottom:10px}
+body.display.twoWidgets #temperature{position:absolute;right:10px;bottom:8px;font:600 24px/1 "JetBrains Mono",monospace;margin:0}
+body.display.twoWidgets #conditions{position:absolute;bottom:9px;left:38px;width:52px;font-size:8px;line-height:1.4;color:#8c9eb9}
+body.display #health{right:3px;bottom:3px}
+@media(prefers-reduced-motion:reduce){body.display *{animation:none!important}}
+
+body.display #kumaUpdated{margin-left:auto;font-size:8px;white-space:nowrap;color:#8c9eb9}
+body.display.twoWidgets #overviewWidget #tasksWidget{grid-area:1/2;padding:9px 10px;justify-content:center;max-height:none;border:1px solid rgba(42,53,75,.8)}
+body.display.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:9px;color:#38bdf8;letter-spacing:.025em;margin:0 0 4px;white-space:nowrap;display:flex;justify-content:space-between;align-items:center}
+body.display #taskCount{font:600 9px "JetBrains Mono",monospace;background:#202a3a;border:1px solid #2a354b;border-radius:12px;margin:0;padding:2px 6px;color:#cbd5e1}
+body.display.twoWidgets #overviewWidget #taskList{display:flex;flex-direction:column;gap:3px;overflow:hidden;max-height:28px}
+body.display .taskToggle{pointer-events:auto!important;touch-action:manipulation;display:flex;align-items:center;gap:7px;flex:none;max-width:100%;min-height:25px;padding:3px 7px;text-align:left;background:#1b2331;border:1px solid #2a354b;border-radius:14px;color:#edf4ff;font:600 10px "Be Vietnam Pro",sans-serif;white-space:normal;line-height:1.3}
+body.display .taskToggle::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;border:1px solid #8c9eb9}
+body.display .taskToggle.done{color:#8c9eb9;text-decoration:line-through}body.display .taskToggle.done::before{content:"✓";font-size:10px;text-align:center;color:#34d399;border-color:#34d399}
+body.display.twoWidgets #dateRow{position:absolute;right:13px;bottom:12px;display:block;margin:0}
+body.display.twoWidgets #date{font-size:9px;margin:0;color:#cbd5e1;text-transform:capitalize}
+body.display.twoWidgets #dateRow .batteryStatus{position:absolute;right:0;bottom:19px;display:flex;gap:3px;margin:0;font:600 9px "JetBrains Mono",monospace;color:#fbbf24}
+body.display #dateRow .batteryIcon{width:12px;height:9px}
+
+body.display.twoWidgets #dateRow{top:auto;left:auto;width:auto;height:auto;min-height:0;transform:none}
+body.display.twoWidgets #date{position:static;top:auto;bottom:auto;right:auto;left:auto;height:auto;line-height:1.3}
+body.display.twoWidgets #dateRow .batteryStatus{top:auto;left:auto;height:auto;min-height:10px;transform:none}
+body.display #kumaUpdated{font-size:8px;color:#8c9eb9;white-space:nowrap;margin-left:auto}
+body.display #kumaWidget>.kumaHeader{display:flex}
+
+body.display #kumaSummary.hasDown{color:#fb7185;border-color:#fb718550;background:#fb718516}
+body.display .kumaStale #kumaUptime{color:#fbbf24}
+body.display.twoWidgets #dateRow .batteryStatus.batteryLow{color:#fb7185}
+
+/* Keep AM/PM and battery in flow so 100% + charging cannot overlap. */
+body.display.twoWidgets .clockIndicators{position:absolute;right:0;bottom:19px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+body.display.twoWidgets #dateRow #dayPeriodIcon{position:static;width:15px;height:15px;margin:0;flex:none}
+body.display.twoWidgets #dateRow .batteryStatus{position:static;display:flex;align-items:center;flex:none;margin:0}
+body.display.eink.einkDark{--paper:#111;--ink:#fff;--muted:#ccc;--line:#999}
+body.display.eink #canvas,body.display.eink #canvas *{color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;text-shadow:none!important}
+body.display.eink #kumaUpdated,body.display.eink #kumaState,body.display.eink #timeSeconds,
+body.display.eink .calendarDay small,body.display.eink #conditions,body.display.eink .noEvents,
+body.display.eink .moreEvents,body.display.eink .taskToggle.done{color:var(--muted)!important}
+body.display.eink #canvas .calendarDay.today,body.display.eink #canvas .calendarDay.today *,
+body.display.eink #canvas .kumaPill.down,body.display.eink #kumaSummary.hasDown{background:var(--ink)!important;color:var(--paper)!important}
+body.display.eink .weekend strong{text-decoration:underline}
+body.display.eink .kumaTick{background:transparent!important;border:1px dotted var(--line)}
+body.display.eink .kumaTick.up{background:var(--ink)!important;border:1px solid var(--ink)}
+body.display.eink .kumaTick.down{background:repeating-linear-gradient(135deg,var(--ink),var(--ink) 1px,var(--paper) 1px,var(--paper) 3px)!important;border:1px solid var(--ink)}
+body.display.eink #kumaSummary::before,body.display.eink #kumaState::before,
+body.display.eink .calendarEvent::before{background:currentColor!important}
+body.display.eink .taskToggle.done::before{background:var(--ink)!important;color:var(--paper)!important}
+body.display.eink .taskToggle:focus-visible{outline-color:var(--ink)}
+body.display.eink .kumaStale #kumaState,body.display.eink .batteryLow,body.display.eink .lowPower{font-weight:700;text-decoration:underline}
+body.display.eink #weatherIcon,body.display.eink #dayPeriodIcon{filter:grayscale(1) brightness(.25)}
+body.display.eink.einkDark #weatherIcon,body.display.eink.einkDark #dayPeriodIcon{filter:grayscale(1) brightness(2)}
+
+body.display.eink #canvas *::before,body.display.eink #canvas *::after{color:var(--ink)!important;border-color:var(--line)!important}
+body.display.eink #canvas .taskToggle.done::before{color:var(--paper)!important}
+body.display.twoWidgets #date{font-size:12px;font-weight:600;text-transform:none}
+body.display.twoWidgets .clockIndicators{bottom:21px}
+body.display .calendarEvent{padding:3px 4px;gap:5px;min-width:0}
+body.display .calendarEvent strong{font-size:11px;line-height:1.25;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body.display .calendarEvent small{font-size:9px;line-height:1.3;flex:0 1 72px;min-width:0;overflow-wrap:anywhere}
+body.display .noEvents,body.display .moreEvents{font-size:10px}
+
+/* Status dot occupies the name column, leaving uptime and history aligned. */
+body.display.twoWidgets .kumaName{position:relative;padding-left:11px}
+body.display .kumaName::before{content:"";position:absolute;left:0;top:50%;margin-top:-3px;width:6px;height:6px;border-radius:50%;background:#8c9eb9;animation:kuma-status-blink 1.4s steps(1,end) infinite}
+body.display .kumaName[data-status="up"]::before{background:#34d399}
+body.display .kumaName[data-status="down"]::before{background:#fb7185}
+body.display .kumaName[data-status="pending"]::before,
+body.display .kumaName[data-status="maintenance"]::before{background:#fbbf24}
+body.display.eink #canvas .kumaName::before{background:var(--ink);border:1px solid var(--ink)!important;animation:kuma-eink-blink 1.4s steps(1,end) infinite}
+@keyframes kuma-eink-blink{0%,49%{background:var(--ink);opacity:1}50%,100%{background:var(--paper);opacity:1}}
+@keyframes kuma-status-blink{0%,49%{opacity:1}50%,100%{opacity:.1}}
+@media(prefers-reduced-motion:reduce){body.display .kumaName::before{animation:none}}
+/* Display-only: all changes are made in Admin. */
+.new50{display:none}body.display #canvas,body.display #canvas *{pointer-events:none!important;user-select:none;-webkit-user-select:none}body.display .taskToggle::before{display:none}
+@media(prefers-reduced-motion:reduce){body.display .kumaName::before{animation:kuma-status-blink 1.4s steps(1,end) infinite!important}body.display.eink .kumaName::before{animation:kuma-eink-blink 1.4s steps(1,end) infinite!important}}
+body.display50{--paper:#000;--ink:#fff;--muted:#d4d4ce;--good:#fff;--blue:#fff;--yellow:#fff;--pink:#fff;background:var(--paper);color:var(--ink)}
+body.display50[data-theme=eink-mono-light]{--paper:#f5f5f0;--ink:#111110;--muted:#3d3d38}
+body.display50[data-theme=eink-color]{--good:#4ade80;--blue:#38bdf8;--yellow:#fbbf24;--pink:#fb7185}
+body.display50 .new50{display:block}body.display50 #canvas *{box-shadow:none!important;border:0!important;color:inherit}
+body.display50.twoWidgets #canvas{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:42px 94px minmax(0,1fr);gap:10px 20px;padding:10px 14px;background:var(--paper)}
+body.display50.twoWidgets #overviewWidget{display:contents}
+body.display50.twoWidgets #clockWidget{grid-area:1/1/2/6;display:block;position:relative}
+body.display50.twoWidgets #time{font:700 52px/.95 'JetBrains Mono',monospace;letter-spacing:-3px;display:block}
+body.display50 #timeMain{display:inline-block}body.display50 #dayPeriod{position:absolute;left:166px;top:0;font:700 12px 'JetBrains Mono';letter-spacing:0;color:var(--blue)}
+body.display50 #timeSeconds{position:absolute;left:166px;top:23px;font:600 16px 'JetBrains Mono';color:var(--muted);margin:0;letter-spacing:0}
+body.display50.twoWidgets #dateRow{position:absolute;right:0;top:3px;bottom:auto}body.display50 #date,body.display50 #dayPeriodIcon{display:none!important}
+body.display50.twoWidgets .clockIndicators{position:static}body.display50.twoWidgets #dateRow .batteryStatus{font-size:14px;color:var(--good)}body.display50 #dateRow .batteryIcon{width:18px;height:12px}
+body.display50.twoWidgets #noticeWidget{grid-area:2/1/4/6;display:block!important;padding:0}
+body.display50 #noticeCalendar{gap:6px}body.display50 .calendarHeading{margin:0 0 6px}body.display50 #calendarMonth{font-size:14px;color:var(--ink);letter-spacing:-.4px;white-space:nowrap}
+body.display50 .lunarLabel{display:none}body.display50 #calendarWeek{font-size:11px;color:var(--muted);margin-bottom:4px}body.display50 .weekend{font-weight:700;color:var(--ink)}
+body.display50 #calendarDays{gap:4px}body.display50 .calendarDay{width:29px;min-height:28px;border-radius:7px;padding:2px}body.display50 .calendarDay strong{font:600 12px 'JetBrains Mono'}body.display50 .calendarDay small{font:500 8px 'JetBrains Mono';color:var(--muted)}
+body.display #noticeWidget.noLunar .lunarLabel{display:none}body.display #noticeWidget.noLunar .calendarDay strong{font-size:12px;line-height:1}body.display50 #noticeWidget.noLunar .calendarDay strong{font-size:14px;line-height:1}
+body.display50 .calendarDay.today{background:var(--blue);color:var(--paper)}body.display50 .calendarDay.today small{color:var(--paper)}
+body.display50 .agendaPane{height:22px;max-height:22px;flex:none}body.display50 #calendarAgenda{display:block;padding:0}body.display50 #calendarAgenda:before{content:'▣ NOTE';float:left;font:700 10px/22px 'JetBrains Mono';color:var(--yellow);margin-right:5px}body.display50 .calendarEvent{padding:0;min-height:22px;background:transparent;gap:4px}body.display50 .calendarEvent:before{display:none}body.display50 .calendarEvent strong{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.display50 .calendarEvent small{font-size:10px;max-width:52px;white-space:nowrap}body.display50 .noEvents{font-size:10px;line-height:22px}
+body.display50.twoWidgets #overviewWidget #tasksWidget{grid-area:1/6/2/13;display:flex;flex-direction:row;align-items:flex-start;gap:8px;padding:0;position:relative;max-height:none}
+body.display50 #tasksWidget>.eyebrow{font-size:0!important;margin:0!important;position:absolute;right:0;top:0}body.display50 #taskCount{font-size:12px;background:transparent;padding:0;color:var(--yellow)}
+body.display50 #tasksWidget:before{content:'notifications_active';font:20px 'Material Symbols Outlined';color:var(--yellow)}body.display50.twoWidgets #overviewWidget #taskList{max-height:38px;overflow:hidden;padding-right:35px;flex:1}body.display50 .taskToggle{padding:0;background:transparent;font-size:14px;min-height:0;line-height:1.3;border-radius:0}
+body.display50.twoWidgets #kumaWidget{grid-area:2/6/3/13;display:flex;padding:0}body.display50 #kumaWidget>.kumaHeader{min-height:21px;padding:0;gap:8px}body.display50 #kumaWidget .eyebrow{font-size:13px;color:var(--ink)}body.display50 #kumaSummary{background:transparent;font-size:10px;padding:0;color:var(--good)}body.display50 #kumaSummary:before{display:none}body.display50 #kumaUpdated{font-size:9px;max-width:85px;overflow:hidden;color:var(--muted)}
+body.display50 #kumaList{margin:0;gap:0}body.display50.twoWidgets #kumaList .kumaMonitor{grid-template-columns:8px 38px minmax(0,1fr) 58px;gap:6px;min-height:23px}body.display50 .serviceDot{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:kuma-status-blink 1.4s steps(1,end) infinite!important}body.display50 .serviceDot[data-status=up]{background:var(--good)}body.display50 .serviceDot[data-status=down]{background:var(--pink)}body.display50 .kumaName:before{display:none}body.display50.twoWidgets .kumaName{font-size:13px;font-weight:700;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.display50.twoWidgets .kumaPill{font-size:10px;background:transparent;color:var(--good)}body.display50.twoWidgets .kumaBars{width:58px;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}body.display50 .kumaTick{background:var(--muted);opacity:.3}body.display50 .kumaTick.up{background:var(--good);opacity:1}body.display50 .kumaTick.down{background:var(--pink);opacity:1}body.display50 .kumaFooter{display:none}body.display50 .kumaStale .kumaHeader{opacity:.55}
+body.display50.twoWidgets #weatherWidget{grid-area:3/6/4/10;position:relative;display:block;text-align:left;padding-right:16px}body.display50.twoWidgets #weatherWidget .eyebrow{font-size:12px;max-width:none;color:var(--blue)}body.display50 #weatherWidget .eyebrow:after{display:none!important}body.display50.twoWidgets .weatherReading{display:flex;align-items:center;gap:10px;margin-top:20px}body.display50.twoWidgets #weatherIcon{position:static;width:34px;height:34px}body.display50.twoWidgets #temperature{position:static;font:700 40px 'JetBrains Mono';margin:0}body.display50 #conditions{display:none}body.display50 .weatherDetails{font-size:13.5px;font-weight:700;margin-top:0}body.display50 .weatherDetails>div{display:flex;align-items:center;gap:6px;white-space:nowrap}body.display50 .material-symbols-outlined{font-size:17px;color:var(--blue)}body.display50 .weatherDetails .air{margin-top:18px;color:var(--good)}body.display50 .weatherDetails footer{display:flex;justify-content:space-between;position:absolute;bottom:0;left:0;right:16px;font-size:12px;font-weight:500;white-space:nowrap}body.display50 #uv{color:var(--yellow)}body.display50 .airPoor{color:var(--yellow)}body.display50:not([data-theme=eink-color]) #weatherIcon{filter:grayscale(1)}
+body.display50 #tasksWidget:before{content:'♧';font:700 18px sans-serif;flex:none}
+body.display50 #time{overflow:visible}body.display50.twoWidgets #clockWidget{overflow:visible}
+body.display50.twoWidgets #canvas{grid-template-rows:46px 94px minmax(0,1fr)}
+body.display50[data-theme=eink-mono-light]{--good:#111110;--blue:#111110;--yellow:#111110;--pink:#111110}
+body.display50 .calendarEvent{margin:0}body.display50 .calendarEvent strong{-webkit-line-clamp:1}
+body.display50 #kumaUpdated{font-size:8px}
+body.display50.twoWidgets #weatherWidget{width:174px;padding-right:0}
+body.display50 .weatherDetails footer{right:0}body.display50 #canvas .calendarDay.today,body.display50 #canvas .calendarDay.today *{color:var(--paper)!important}
+body.display50 #canvas .material-symbols-outlined{color:var(--blue)}body.display50 .weatherDetails .air .material-symbols-outlined{color:var(--good)}
+body.display50 #kumaSummary.hasDown,body.display50 .serviceDot[data-status=down],body.display50 .kumaPill.down{color:var(--pink)}
+body.display50 .kumaName:after{content:' ◇';color:var(--muted);font-size:10px}
+body.display50.twoWidgets .weatherReading{justify-content:flex-start}
+body.display50 #canvas .calendarHeading:before{content:'▦';color:var(--blue);font-size:16px}
+body.display50 .calendarHeading{justify-content:flex-start;gap:6px}
+body.display50 #canvas .batteryStatus.lowPower{color:var(--yellow)}body.display50 #canvas .batteryStatus.batteryLow{color:var(--pink)}
+body.display50 #tasksWidget:before{content:'notifications_active';font:17px 'Material Symbols Outlined'}
+body.display50 .kumaName:after{display:none}body.display50 #canvas .kumaName:before{content:attr(data-service);position:static;display:inline-block;width:13px;height:14px;margin:0 5px 0 0;vertical-align:middle;border-radius:0;background:none;font:13px 'Material Symbols Outlined';animation:none!important}
+body.display50 #kumaWidget .eyebrow:before{content:'monitoring';font:15px 'Material Symbols Outlined';margin-right:5px;color:var(--good)}
+body.display50 #kumaUpdated:before{content:'wifi';font:13px 'Material Symbols Outlined';margin-right:4px;color:var(--blue)}
+body.display50 .calendarHeading:before{content:'calendar_month'!important;font:15px 'Material Symbols Outlined'}
+body.display50 #rain:before{content:'water_drop';font:14px 'Material Symbols Outlined';vertical-align:middle;color:var(--blue)}
+body.display50 #uv:before{content:'light_mode';font:14px 'Material Symbols Outlined';vertical-align:middle;margin-right:3px}
+/* Visibility follows Admin flags; layout selectors must never defeat hidden. */
+body.display #canvas [hidden]{display:none!important}
+body.display:not(.display50).bothSecondary #noticeWidget{height:calc(50% - 5px);align-self:start}
+
+/* iPhone 6s portrait canvas: 375 × 667; orientation is resolved by display.js. */
+body.display.twoWidgets.portrait #canvas{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:62px 48px 232px 135px minmax(0,1fr);padding:10px;gap:10px;align-content:stretch}
+body.display.twoWidgets.portrait #overviewWidget{display:contents}
+body.display.twoWidgets.portrait #overviewWidget #clockWidget{grid-area:1/1/2/3;padding:10px 14px}
+body.display.twoWidgets.portrait #overviewWidget #tasksWidget{grid-area:2/1/3/3;max-height:none;padding:4px 10px}
+body.display.twoWidgets.portrait #overviewWidget #tasksWidget .eyebrow{margin:0 0 2px}
+body.display.twoWidgets.portrait #noticeWidget{grid-area:3/1/4/3;height:auto;align-self:stretch;padding:8px 12px}
+body.display.twoWidgets.portrait #kumaWidget{grid-area:4/1/5/3;padding:6px 10px}
+body.display.twoWidgets.portrait #overviewWidget #weatherWidget{grid-area:5/1/6/2;width:auto;padding:8px;display:block}
+body.display.twoWidgets.portrait #kumaList .kumaMonitor{grid-template-columns:36px minmax(0,1fr) 106px}
+body.display.twoWidgets.portrait #noticeCalendar{width:100%}
+body.display.twoWidgets.portrait #noticeWidget .agendaPane{max-height:36px}
+body.display50.twoWidgets.portrait #overviewWidget #clockWidget{padding:0}
+body.display50.twoWidgets.portrait #time{font-size:52px}
+body.display50.twoWidgets.portrait #dateRow{right:0;bottom:0}
+body.display50.twoWidgets.portrait #overviewWidget #tasksWidget{padding:0;display:flex;flex-direction:row;align-items:center}
+body.display50.twoWidgets.portrait #noticeWidget{padding:0}
+body.display50.twoWidgets.portrait #noticeCalendar{display:flex;flex-direction:column;height:100%}
+body.display50.twoWidgets.portrait .monthPane{flex:1;min-height:0;width:100%}
+body.display50.twoWidgets.portrait .agendaPane{flex:none;width:100%;padding:0}
+body.display50.twoWidgets.portrait #kumaWidget{padding:0}
+body.display50.twoWidgets.portrait #kumaList .kumaMonitor{grid-template-columns:8px 38px minmax(0,1fr) 58px}
+body.display50.twoWidgets.portrait .weatherReading{margin-top:8px}
+body.display50.twoWidgets.portrait .weatherDetails{font-size:11px}
+body.display50.twoWidgets.portrait .weatherDetails .air{margin-top:4px}
+body.display50.twoWidgets.portrait .weatherDetails footer{font-size:10px}
+body.display50.twoWidgets.portrait #temperature{font-size:28px}
+body.display50.twoWidgets.portrait #weatherIcon{width:26px;height:26px}

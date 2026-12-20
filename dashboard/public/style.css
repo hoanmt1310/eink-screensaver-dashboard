@@ -1,0 +1,130 @@
+:root{color-scheme:dark;--accent:#8fffc1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f2f4f3;background:#000}*{box-sizing:border-box}body{margin:0} .display,.display *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none;touch-action:none} .display{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden}#canvas{height:100%;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-content:center;font-size:calc(16px * var(--scale,1))}section{min-width:0}.eyebrow{font-size:.65em;letter-spacing:.19em;color:var(--accent);font-weight:650;margin-bottom:12px}#time{font-size:4.8em;line-height:1;letter-spacing:-.065em;font-weight:250;font-variant-numeric:tabular-nums;white-space:nowrap}#date{font-size:.85em;color:#a5aaa8;margin-top:12px}#temperature{font-size:2.6em;font-weight:300}#conditions,#weatherAge{color:#a5aaa8;font-size:.8em}#weatherAge{font-size:.65em}#noticeWidget{grid-column:1/-1;border-top:1px solid #252a27;padding-top:20px}h1{font-size:1.6em;letter-spacing:-.035em;font-weight:450;margin:0 0 8px}p{font-size:.95em;color:#b5bcb8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.5}#tasksWidget,#metricWidget{border-top:1px solid #252a27;padding-top:18px}#taskList div{font-size:.85em;padding:5px 0;overflow-wrap:anywhere}.done{color:#707a73;text-decoration:line-through}#taskCount{color:#7d8781;letter-spacing:0;margin-left:8px}#metricValue{font-size:1.4em;overflow-wrap:anywhere}#health{position:fixed;right:8px;bottom:8px;width:2px;height:2px;border-radius:50%;background:#ffb366}#health.online{background:var(--accent)}#dimmer{position:fixed;inset:0;background:#000;pointer-events:none}.tickerWindow{overflow:hidden}.ticker{white-space:nowrap;display:inline-block;animation:ticker 25s linear infinite}@keyframes ticker{from{transform:translateX(25vw)}to{transform:translateX(-100%)}}.portrait #canvas{grid-template-columns:1fr;gap:22px}.portrait #noticeWidget{grid-column:auto}.portrait #time{font-size:4.5em}.portrait #weatherWidget{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.portrait #weatherWidget .eyebrow{width:100%;margin-bottom:0}
+.admin{background:#101411;color:#eaf0ec;min-height:100vh}.shell{max-width:1160px;margin:auto;padding:40px 30px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}header h1{font-size:32px}header p{font-size:16px}.tag{color:var(--accent);font-size:13px;letter-spacing:.12em;margin-bottom:12px}.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}fieldset,.panel{border:1px solid #303a32;background:#171d19;border-radius:14px;padding:24px;margin:0}legend{padding:0 8px;color:var(--accent);font-size:18px}label{display:block;font-size:14px;color:#bbc7bf;margin:14px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;background:#0c110e;color:#eef4ef;border:1px solid #39483d;border-radius:7px;padding:10px;margin-top:7px;font:inherit}input[type=checkbox]{accent-color:var(--accent);margin-right:8px}textarea{min-height:95px;resize:vertical}button{font:inherit;color:#101811;background:var(--accent);border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button.secondary{background:#2a372e;color:#e2ece5}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.taskRow{display:flex;gap:6px;align-items:center;margin:10px 0}.taskRow input[type=text]{flex:1;min-width:0;margin:0}.taskRow button{padding:8px}.wide{grid-column:1/-1}#message{position:sticky;bottom:16px;background:#25382b;border-radius:8px;padding:14px;margin-top:20px;min-height:48px}a{color:var(--accent)}small{color:#9faea3} @media(max-width:720px){.adminGrid{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}.shell{padding:24px 16px}}
+[hidden]{display:none!important}
+
+/* Compact landscape layout: all widgets stay visible. */
+body:not(.portrait) #canvas{padding:16px 24px;gap:12px 24px;align-content:center}body:not(.portrait) #time{font-size:3.9em}body:not(.portrait) .eyebrow{margin-bottom:6px}body:not(.portrait) #noticeWidget{padding-top:10px}body:not(.portrait) #tasksWidget,body:not(.portrait) #metricWidget{padding-top:10px}body:not(.portrait) h1{font-size:1.35em}body:not(.portrait) #date{margin-top:7px}
+#timeSource{display:block;color:#68786e;font-size:.55em;margin-top:5px}
+.batteryStatus{display:flex;align-items:center;gap:7px;color:#edf4ef;font-size:.8em;margin-bottom:12px;font-variant-numeric:tabular-nums}.batteryIcon{width:28px;height:15px;display:block}.batteryStatus.lowPower{color:#ffd45b}.batteryStatus.batteryLow{color:#ff7373}.batteryStale{opacity:.55}#batteryCharging{font-size:1.2em;line-height:1}
+#kumaWidget{grid-column:1/-1;border-top:1px solid #283129;padding-top:10px}#kumaHost{color:#8d9b91;letter-spacing:0;font-weight:400;margin-left:6px}#kumaSummary{font-size:1em;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:8px}#kumaSummary.hasDown{color:#ff8e8e}#kumaList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 18px}.kumaMonitor{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.kumaName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76em}.kumaName small{display:block;font-size:.76em;color:#89998e;overflow:hidden;text-overflow:ellipsis}.kumaResult{text-align:right;white-space:nowrap;font-size:.68em}.kumaResult small{display:block;font-size:.9em;color:#a9b7ae}.kumaBadge.up{color:#8fffc1}.kumaBadge.down{color:#ff7373}.kumaBadge.pending,.kumaBadge.unknown{color:#ffd45b}.kumaBadge.maintenance{color:#91b9ff}#kumaState{display:block;color:#84988b;font-size:.6em;margin-top:8px;line-height:1.35;overflow-wrap:anywhere}.kumaStale #kumaList{opacity:.6}.kumaStale #kumaState{color:#ffd45b}body.hasKuma #canvas{gap:10px 20px}body.hasKuma #time{font-size:3.7em}body.hasKuma #noticeWidget{padding-top:8px}#tasksWidget{grid-column:1/-1}#taskList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 16px}.portrait #taskList{grid-template-columns:1fr}body:not(.portrait) .batteryStatus{margin-bottom:7px}
+#kumaSettings{margin-bottom:24px}.kumaAdminGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}#kumaSettingsStatus,#kumaMetricsStatus{font-size:14px;margin-top:14px;line-height:1.5}#kumaMetricsStatus{color:var(--accent)}@media(max-width:720px){.kumaAdminGrid{grid-template-columns:1fr;gap:10px}}
+
+/* Monitoring first: one quiet, legible row per service. */
+#kumaWidget{background:#0b0f12;border:0;border-radius:12px;padding:12px 14px;overflow:hidden}
+#kumaWidget>.eyebrow{display:inline-block;margin:0 12px 0 0;letter-spacing:.12em;color:#a8b3ba}
+#kumaSummary{display:inline-block;font-size:.65em;margin:0;color:#54dc90}
+#kumaList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+.kumaMonitor{display:grid;grid-template-columns:62px minmax(70px,.9fr) minmax(112px,1.25fr);gap:12px;min-height:34px;align-items:center}
+.kumaPill{display:block;text-align:center;background:#54dc90;color:#07130d;border-radius:99px;font-size:11px;font-weight:750;line-height:20px;font-variant-numeric:tabular-nums}
+.kumaPill.down{background:#f36e78;color:#24090c}.kumaPill.pending,.kumaPill.unknown,.kumaPill.maintenance{background:#e4bf68;color:#211800}
+.kumaName{color:#aeb7bf;font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kumaBars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:center;height:18px;overflow:hidden}
+.kumaTick{height:15px;border-radius:2px;background:#273239;min-width:0}.kumaTick.up{background:#54dc90}.kumaTick.down{background:#f36e78}.kumaTick.empty{opacity:.5}
+.kumaTick.arriving{animation:heartbeatIn .45s ease-out}@keyframes heartbeatIn{from{transform:translateX(7px);opacity:.25}to{transform:translateX(0);opacity:1}}
+#kumaState{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+body.kumaFocus #canvas{padding:10px 14px;gap:7px 20px;grid-template-columns:1fr 1fr;align-content:start}
+body.kumaFocus #time{font-size:2em;letter-spacing:-.04em}body.kumaFocus #date{font-size:10px;margin-top:4px}
+body.kumaFocus .batteryStatus{position:absolute;right:0;top:2px;font-size:11px;margin:0}body.kumaFocus #clockWidget{position:relative;padding-right:50px}
+body.kumaFocus #weatherWidget{text-align:right;display:block}body.kumaFocus #weatherWidget .eyebrow{font-size:9px;margin:0 0 2px}body.kumaFocus #temperature{font-size:1.35em;display:inline-block;margin-right:7px}body.kumaFocus #conditions{display:inline;font-size:10px}body.kumaFocus #weatherAge{display:none}
+body.kumaFocus #noticeWidget,body.kumaFocus #tasksWidget{display:none}body.kumaFocus #kumaWidget{grid-column:1/-1}
+body.kumaFocus.portrait .kumaMonitor{min-height:49px;grid-template-columns:52px minmax(65px,.85fr) minmax(112px,1fr);gap:9px}body.kumaFocus.portrait .kumaName{font-size:11px}body.kumaFocus.portrait .kumaPill{font-size:10px}body.kumaFocus.portrait .kumaBars{gap:2px}
+.monitorChoice{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #303a32}.monitorChoice span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.monitorChoice button{padding:4px 9px}.monitorChoice small{min-width:24px}
+@media(prefers-reduced-motion:reduce){.kumaTick.arriving{animation:none}}
+
+.weatherSymbols{position:absolute;width:0;height:0;overflow:hidden}.weatherReading{display:flex;align-items:center;gap:10px}#weatherIcon{width:36px;height:36px;flex:none}#weatherAge{display:none!important}body.kumaFocus .weatherReading{justify-content:flex-end;gap:8px}body.kumaFocus #weatherIcon{width:27px;height:27px}body.kumaFocus #temperature{margin:0}
+
+.kumaBars{grid-template-columns:repeat(24,minmax(2px,3px));justify-content:space-between}.kumaTick{border-radius:2px}
+
+/* Two areas: overview and monitoring, sharing the OLED black canvas. */
+#overviewWidget{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px;min-width:0}
+#kumaWidget{background:transparent;border:0;border-radius:0;padding:10px 0 0}
+#kumaWidget>.eyebrow{color:#bec7cc}.kumaName{color:#c4cbd0}#kumaState{color:#8c9991}
+body.kumaFocus #canvas{padding:12px 24px;gap:12px 20px}
+body.kumaFocus #kumaWidget{padding-top:8px}
+.portrait #overviewWidget{grid-template-columns:1fr 1fr;gap:12px}
+
+body.twoWidgets #canvas{grid-template-columns:1fr;align-content:center;gap:14px;padding:14px 24px}
+body.twoWidgets #overviewWidget{grid-template-columns:1fr}body.twoWidgets #time{font-size:2.8em}body.twoWidgets #date{font-size:11px;margin-top:5px}body.twoWidgets .batteryStatus{position:absolute;right:0;top:0;font-size:12px}body.twoWidgets #clockWidget{position:relative}
+body.twoWidgets #weatherWidget{display:flex;align-items:center;gap:14px}body.twoWidgets #weatherWidget .eyebrow{margin:0}body.twoWidgets #temperature{font-size:2em}
+body.twoWidgets #kumaWidget{grid-column:1/-1;order:0}body.twoWidgets #overviewWidget,body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{order:1}
+body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{padding-top:12px}body.twoWidgets #noticeWidget h1{font-size:1.1em}body.twoWidgets #noticeBody{font-size:.8em;max-height:4.5em;overflow:hidden}
+body.twoWidgets #kumaList .kumaMonitor{min-height:30px}body.twoWidgets #taskList{max-height:74px;overflow:hidden}
+
+/* Permanent header is outside the two content-widget limit. */
+body.twoWidgets #overviewWidget{order:-1;grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+body.twoWidgets #canvas{align-content:start;padding:10px 20px;gap:9px}
+body.twoWidgets #time{font-size:2em}body.twoWidgets #date{font-size:10px;margin-top:4px}
+body.twoWidgets #clockWidget{padding-right:45px}body.twoWidgets .batteryStatus{font-size:10px}
+body.twoWidgets #weatherWidget{display:block;text-align:right}body.twoWidgets #weatherWidget .eyebrow{font-size:9px;margin:0 0 2px}body.twoWidgets .weatherReading{justify-content:flex-end;gap:7px}body.twoWidgets #weatherIcon{width:26px;height:26px}body.twoWidgets #temperature{font-size:1.4em}body.twoWidgets #conditions{font-size:10px}
+body.twoWidgets #kumaWidget{padding-top:0}body.twoWidgets #kumaList{margin-top:5px}body.twoWidgets #kumaList .kumaMonitor{min-height:26px}
+body.twoWidgets #noticeWidget,body.twoWidgets #tasksWidget{padding-top:7px}body.twoWidgets #noticeWidget .eyebrow{margin-bottom:4px}body.twoWidgets #noticeWidget h1{font-size:.9em;margin-bottom:3px}body.twoWidgets #noticeBody{font-size:.68em;max-height:3em}
+
+/* Equal content halves below the permanent full-width header. */
+body.twoWidgets #canvas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:22px;row-gap:14px;overflow:hidden}
+body.twoWidgets #overviewWidget{grid-column:1/-1;grid-row:1;order:0}
+body.twoWidgets #kumaWidget{grid-column:1/-1;grid-row:2;order:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+body.twoWidgets.hasSecondary #kumaWidget{grid-column:1}
+body.twoWidgets #noticeWidget h1{font-size:1.25em;line-height:1.25;margin:8px 0}body.twoWidgets #noticeBody{font-size:.85em;max-height:none;line-height:1.55}body.twoWidgets #noticeWidget .eyebrow{font-size:10px}
+body.twoWidgets #taskList{display:block;max-height:none;overflow:hidden}body.twoWidgets #taskList div{font-size:.8em;padding:5px 0}
+body.twoWidgets.hasSecondary .kumaMonitor{grid-template-columns:43px minmax(0,1fr) minmax(75px,1fr);gap:7px;min-height:27px}
+body.twoWidgets.hasSecondary .kumaName{font-size:10px}body.twoWidgets.hasSecondary .kumaPill{font-size:9px;line-height:17px}
+body.twoWidgets.hasSecondary .kumaBars{grid-template-columns:repeat(24,minmax(1px,2px));gap:1px;justify-content:space-between}
+body.twoWidgets.hasSecondary .kumaTick{height:13px}body.twoWidgets.hasSecondary #kumaWidget>.eyebrow{font-size:10px;margin-bottom:4px}body.twoWidgets.hasSecondary #kumaSummary{font-size:10px}body.twoWidgets #kumaState{font-size:8px;margin-top:7px}
+
+/* Large hours/minutes, quiet seconds and a graphic half-day indicator. */
+body.twoWidgets #clockWidget{padding-right:0}
+body.twoWidgets #time{display:flex;align-items:baseline;gap:0;font-size:3.15em;line-height:1;letter-spacing:-.055em;font-weight:250}
+#timeMain{font-variant-numeric:tabular-nums}#timeSeconds{font-size:.43em;letter-spacing:-.025em;color:#aeb9b2;margin-left:3px;font-weight:350}
+#dayPeriodIcon{width:24px;height:24px;margin-left:12px;align-self:center;flex:none}
+#dateRow{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:nowrap}
+body.twoWidgets #date{font-size:13px;line-height:1.2;margin:0;color:#b9c2bc}
+body.twoWidgets #dateRow .batteryStatus{position:static;margin:0;font-size:11px;gap:5px;flex:none}#dateRow .batteryIcon{width:24px;height:13px}
+/* Calendar sizes follow its rotated stage and actual widget dimensions (iOS 15). */
+body.twoWidgets #noticeWidget{background:#0b0e11;border-radius:14px;padding:10px;justify-content:stretch;font-size:var(--cal-unit,12px)}
+#noticeCalendar{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;gap:.7em;color:#f5f5f5;overflow:hidden}
+.monthPane{flex:1.15;min-height:0;display:flex;flex-direction:column}.agendaPane{flex:1;min-height:0;border-top:1px solid #393b3e;padding-top:.6em;overflow:hidden}
+#calendarMonth{font-size:1.3em;color:#ef5545;margin:0 0 .45em;font-weight:700}#calendarWeek,#calendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:.12em}#calendarWeek{color:#a8aaad;font-weight:650;font-size:.85em;margin-bottom:.25em}#calendarDays{flex:1;min-height:0;grid-template-rows:repeat(var(--weeks,6),minmax(0,1fr))}.calendarDay{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.55em;min-height:0;line-height:1.05}.calendarDay strong{font-size:1.15em;font-weight:600}.calendarDay small{font-size:.72em;color:#a8aaad;margin-top:.12em}.weekend,.calendarDay.weekend small{color:#ef5545}.calendarDay.today{background:#df4439;color:white}.calendarDay.today small{color:white}.eventDots{display:flex;align-items:center;justify-content:center;gap:2px;height:.4em;margin-top:.12em}.eventDots i{width:.28em;height:.28em;border-radius:50%;display:block}.calendarDay.today .eventDots i{box-shadow:0 0 0 1px #fff}.eventDots small{font-size:.45em;margin:0}
+#calendarToday{display:grid;grid-template-columns:1fr 1fr;gap:.65em;padding-bottom:.5em;border-bottom:1px solid #393b3e}#calendarToday>div+div{border-left:1px solid #393b3e;padding-left:.65em}#calendarToday b{display:block;font-size:.9em;color:#ef5545}#calendarToday strong{display:block;font-size:1.8em;line-height:1.2;font-weight:400;white-space:nowrap}#calendarToday small{font-size:.65em;color:#a8aaad}#calendarAgenda{padding-top:.5em;overflow:hidden}.calendarEvent{border-left:.25em solid;margin-bottom:.5em;padding-left:.55em}.calendarEvent strong{display:block;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.calendarEvent small{display:block;font-size:.8em;color:#a8aaad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noEvents,.moreEvents{font-size:.8em;color:#a8aaad}
+.calendarWide #noticeCalendar{flex-direction:row;gap:1em}.calendarWide .monthPane{flex:1}.calendarWide .agendaPane{flex:1;border-top:0;border-left:1px solid #393b3e;padding:0 0 0 1em}.noteEditor{border:1px solid #343b38;border-radius:10px;padding:12px;margin:12px 0}
+
+/* Readable calendar text on the iPhone CSS viewport (375 x 667). */
+.calendarDay strong{font-size:1.5em;font-weight:650}
+.calendarDay small{font-size:.88em;color:#c3c5c8}
+#calendarWeek{font-size:.95em}
+#calendarToday b{font-size:1em}
+#calendarToday small{font-size:.8em;color:#c3c5c8}
+.calendarEvent strong{font-size:1.15em}
+.calendarEvent small{font-size:.95em;color:#c3c5c8}
+#noticeCalendar{gap:.45em}
+.calendarWide #noticeCalendar{gap:.55em}
+.calendarWide .agendaPane{padding-left:.55em}
+.calendarEvent{margin-bottom:.4em}
+
+/* Reserve visible space between neighboring dates, even in a narrow half-card. */
+.calendarWide .monthPane{flex:1.35;min-width:0}
+.calendarWide .agendaPane{flex:1;min-width:0}
+#calendarWeek,#calendarDays{column-gap:4px}
+.calendarDay{min-width:0;font-variant-numeric:tabular-nums}
+.calendarDay strong{font-size:var(--cal-day-size,1.3em);letter-spacing:normal;line-height:1.15}
+.calendarDay small{font-size:var(--cal-lunar-size,.75em);white-space:nowrap;line-height:1.15}
+
+/* Month above notes; no duplicated date summary or event dots. */
+#noticeCalendar{flex-direction:column;gap:.5em}
+#noticeCalendar .monthPane{flex:1;min-width:0}
+#noticeCalendar .agendaPane{flex:0 0 auto;border-left:0;border-top:1px solid #393b3e;padding:.35em 0 0;max-height:50%}
+#calendarAgenda{padding-top:0}
+
+/* Optional tasks live between clock and weather, outside the content limit. */
+body.twoWidgets.hasTopTasks #overviewWidget{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+body.twoWidgets #overviewWidget #tasksWidget{grid-column:2;grid-row:1;order:0;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;min-height:0;border:0;border-left:1px solid #222927;padding:0 0 0 14px;overflow:hidden;max-height:90px}
+body.twoWidgets #overviewWidget #tasksWidget .eyebrow{font-size:9px;margin:0 0 4px;letter-spacing:.08em}
+body.twoWidgets #overviewWidget #taskList{display:block;overflow:auto;min-height:0}
+body.twoWidgets #overviewWidget #taskList div{font-size:12px;line-height:1.3;padding:2px 0}
+body.twoWidgets.hasTopTasks #time{font-size:2.6em}
+body.twoWidgets.hasTopTasks #dateRow{gap:6px}
+body.twoWidgets.hasTopTasks #date{font-size:10px}
+body.twoWidgets.hasTopTasks #dayPeriodIcon{width:20px;height:20px;margin-left:6px}
+body.twoWidgets.hasTopTasks.portrait #overviewWidget{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+body.twoWidgets.hasTopTasks.portrait #clockWidget{grid-column:1;grid-row:1}
+body.twoWidgets.hasTopTasks.portrait #overviewWidget #tasksWidget{grid-column:1;grid-row:2;border-left:0;padding-left:0;max-height:80px}
+body.twoWidgets.hasTopTasks.portrait #weatherWidget{grid-column:2;grid-row:1/3}
