@@ -1,0 +1,36 @@
+name: Release checksums
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+concurrency:
+  group: release-checksums-${{ github.event.release.id }}
+  cancel-in-progress: false
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Download assets and upload SHA-256 list
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir assets
+          gh release download "$RELEASE_TAG" --dir assets --skip-existing
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          files = sorted(p for p in Path('assets').iterdir() if p.is_file() and p.name != 'SHA256SUMS.txt')
+          if not files:
+              raise SystemExit('No release assets to hash')
+          with open('SHA256SUMS.txt', 'w', encoding='utf-8', newline='\n') as out:
+              for p in files:
+                  if any(c in p.name for c in '\r\n\\'):
+                      raise SystemExit('Unsupported asset filename')
+                  out.write(hashlib.file_digest(p.open('rb'), 'sha256').hexdigest() + '  ' + p.name + '\n')
+          PY
+          gh release upload "$RELEASE_TAG" SHA256SUMS.txt --clobber
