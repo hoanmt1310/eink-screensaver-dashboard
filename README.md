@@ -5,13 +5,19 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/hoanmt1310/eink-screensaver-dashboard?style=social)](https://github.com/hoanmt1310/eink-screensaver-dashboard/stargazers)
 
-Turn an idle Windows screen, spare monitor or wall display into a quiet always-on e-ink dashboard: clock, Vietnamese lunar calendar, tasks, current and hourly weather with AQI/UV, optional Uptime Kuma uptime monitoring, and an optional AI coding agents quota panel for Codex, Claude and Antigravity. Ships with a local Admin, an Edge/Chrome kiosk launcher and a single-file WebView2 `.scr` screensaver wrapper. English and Vietnamese UI, self-hosted, no account needed.
+A quiet e-ink second screen for AI-using developers. Use it as a Windows screensaver or an e-ink dashboard on a second monitor: clock, tasks, weather and optional AI quota. Self-hosted, English and Vietnamese UI, no account needed.
 
-**Download:** [latest Windows x64 release (.scr)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest) · [Tiếng Việt](README.vi.md)
+**Download v1.2.1:** [Portable with Node](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip) · [.scr wrapper](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip) · [Tiếng Việt](README.vi.md)
 
-**[Live demo](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** · Interactive sample data, no backend required.
+1. Download the portable ZIP and extract it into a writable folder.
+2. Open `EinkTray.exe` (unsigned: review the source and SHA-256 before running).
+3. Open http://localhost:3001/admin to configure; view http://localhost:3001/ on your second monitor. The optional `.scr` package needs a running dashboard and WebView2.
+
+**[Live demo](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** · Interactive sample data.
 
 ![Animated sample dashboard demo](docs/images/demo.gif)
+
+[Troubleshooting](TROUBLESHOOTING.md) · Admin is loopback-only with no authentication; never expose port 3001 to a network.
 
 ![Dark theme with sample data](docs/images/eink-mono-dark.png)
 ![Light theme with sample data](docs/images/eink-mono-light.png)
@@ -141,7 +147,7 @@ Remaining is a percentage (0–100); invalid rows are ignored and values clamped
 
 Security: use your own trusted local service. The dashboard proxies requests server-side. Keep Admin on loopback and never expose it publicly. URL credentials and redirects are rejected.
 
-Version 1.2.1 is prepared locally; download links become available after owner publication.
+Release v1.2.1 packages are linked above.
 
 [Download .scr 1.2.1](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip).
 

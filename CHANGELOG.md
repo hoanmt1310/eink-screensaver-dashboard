@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Prepared second-screen positioning for AI-using developers, bilingual troubleshooting, Windows CI and release checksum workflows, and portable 1.2.1 manifests. Staging only; GitHub Actions and publication have not run.
+
+
+- Added a standalone sample-data live demo for GitHub Pages with three themes, lunar toggle and rotating hourly weather / AI quota panel.
+- Added an animated demo GIF and demo links to the English and Vietnamese READMEs.
+- Verified locally with static fixtures only; publishing and Pages activation remain separate owner steps.
+
+
 ## 1.2.1 — 2026-12-20
 
 - Complete EN/VI tray and screensaver settings/errors following nearby dashboard language, with English fallback.
@@ -13,12 +23,6 @@
 - Winget/Scoop manifests are drafts, not validated by a real install; nothing is registered with Windows automatically.
 
 
-
-## Unreleased
-
-- Added a standalone sample-data live demo for GitHub Pages with three themes, lunar toggle and rotating hourly weather / AI quota panel.
-- Added an animated demo GIF and demo links to the English and Vietnamese READMEs.
-- Verified locally with static fixtures only; publishing and Pages activation remain separate owner steps.
 
 ## 1.1.0 — 2026-12-20
 

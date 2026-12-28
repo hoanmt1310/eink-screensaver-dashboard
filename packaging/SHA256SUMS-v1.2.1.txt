@@ -1,0 +1,2 @@
+919cc93cb532a8cd192feee05dc15bbe4e3ed3f8770a7fcf2ff5d912b3272699  eink-dashboard-1.2.1-win-x64.zip
+4a91428b4db1a2f8b9ebef5e6cf0e01481c48dbe26309a62b50182fac69acb96  eink-screensaver-dashboard-v1.2.1-windows-x64.zip

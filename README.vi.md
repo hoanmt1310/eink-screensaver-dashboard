@@ -1,10 +1,26 @@
 # Dashboard screensaver e-ink cho Windows
 
+[![Latest release](https://img.shields.io/github/v/release/hoanmt1310/eink-screensaver-dashboard)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/hoanmt1310/eink-screensaver-dashboard/total)](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/hoanmt1310/eink-screensaver-dashboard?style=social)](https://github.com/hoanmt1310/eink-screensaver-dashboard/stargazers)
+
 [English](README.md) · [Demo dữ liệu mẫu](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)
 
-Biến màn hình Windows nhàn rỗi thành bảng thông tin e-ink: đồng hồ, lịch âm Việt Nam, công việc, thời tiết hiện tại/theo giờ, AQI/UV, Uptime Kuma và quota Codex, Claude, Antigravity tùy chọn. Tự lưu trữ, không cần tài khoản. Có Admin cục bộ, launcher kiosk Edge/Chrome và wrapper WebView2 `.scr` một tệp. Giao diện tiếng Anh và tiếng Việt.
+Màn hình phụ e-ink yên tĩnh dành cho lập trình viên dùng AI. Dùng làm screensaver Windows hoặc bảng thông tin trên màn hình thứ hai: giờ, công việc, thời tiết và quota AI tùy chọn. Tự lưu trữ, giao diện Anh/Việt, không cần tài khoản.
+
+**Tải v1.2.1:** [Portable kèm Node](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip) · [Wrapper .scr](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip) · [English](README.md)
+
+1. Tải gói portable và giải nén vào thư mục có quyền ghi.
+2. Mở `EinkTray.exe` (chưa ký số: xem nguồn và SHA-256 trước khi chạy).
+3. Mở http://localhost:3001/admin để cấu hình; xem http://localhost:3001/ trên màn hình phụ. Gói `.scr` là tùy chọn, cần dashboard chạy và WebView2.
+
+**[Demo trực tiếp](https://hoanmt1310.github.io/eink-screensaver-dashboard/demo/)** · Dữ liệu mẫu tương tác.
 
 ![Demo hoạt ảnh dữ liệu mẫu](docs/images/demo.gif)
+
+[Xử lý sự cố](TROUBLESHOOTING.vi.md) · Admin chỉ dùng loopback, không xác thực; không mở cổng 3001 ra mạng.
+
 ![Giao diện tối](docs/images/eink-mono-dark.png)
 ![Giao diện sáng](docs/images/eink-mono-light.png)
 ![Giao diện màu](docs/images/eink-color.png)
@@ -13,7 +29,7 @@ Biến màn hình Windows nhàn rỗi thành bảng thông tin e-ink: đồng h�
 
 - Đồng hồ, lịch dương/âm (âm lịch mặc định bật), ghi chú lặp và công việc.
 - Thời tiết hiện tại/theo giờ, AQI/UV từ Open-Meteo.
-- Kuma mặc định tắt: không polling, thời tiết mở rộng cột phải; khóa giữ ở server.
+- Kuma mặc định tắt: không polling, thời tiết mở rộng cột phải; khóa giữ ở server. Dùng ba monitor đầu theo thứ tự đã chọn.
 - Ba theme, canvas 16:9 co giãn, dịch điểm ảnh, dịu sáng ban đêm.
 - Công khai mặc định `language: "en"`; đổi trực tiếp sang `vi` trong mục Ngôn ngữ / Language của Admin.
 - Admin có revision, SSE, công tắc widget độc lập; launcher Windows và wrapper `.scr`.
@@ -26,7 +42,7 @@ Windows x64, Node.js >=22 khuyến nghị (dashboard hỗ trợ >=20), npm, Edge
 
 ### Gói portable Windows
 
-[Tải eink-dashboard-1.2.1-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip). Phiên bản 1.2.1 đang chuẩn bị cục bộ; liên kết chỉ hoạt động sau khi chủ sở hữu phát hành.
+[Tải eink-dashboard-1.2.1-win-x64.zip](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-dashboard-1.2.1-win-x64.zip).
 
 Gồm tray và Node, không cần cài Node riêng. Giải nén vào thư mục có quyền ghi, mở `EinkTray.exe`. Xem [hướng dẫn portable](installer/PORTABLE.vi.md). **Chưa ký số:** Windows có thể cảnh báo; xem nguồn, hash và tuân thủ chính sách của tổ chức.
 
@@ -79,7 +95,7 @@ Bỏ `-Test` nếu chỉ build. Build tải WebView2 đã ghim phiên bản và 
 
 **Binary chưa ký số:** Windows có thể cảnh báo. Xem nguồn, tự build và tuân thủ chính sách tổ chức. Kho mã không chứa binary đã biên dịch.
 
-[Tải gói .scr 1.2.1](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip) sau khi được phát hành.
+[Tải gói .scr 1.2.1](https://github.com/hoanmt1310/eink-screensaver-dashboard/releases/download/v1.2.1/eink-screensaver-dashboard-v1.2.1-windows-x64.zip).
 
 ## Bảo mật
 

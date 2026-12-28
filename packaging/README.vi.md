@@ -1,3 +1,3 @@
-# Manifest dự thảo
+# Manifest 1.2.1
 
-Chưa gửi winget-pkgs/Scoop Extras. URL dự kiến 1.2.1, SHA-256 đối chiếu gói cục bộ. Cần winget validate / Scoop và thử nâng cấp/gỡ trước phát hành. Không tự cập nhật. Gói có node_modules runtime kèm giấy phép từng module, không đưa vào Git. Cần xác minh winget ZIP giữ cây runtime/dashboard; chưa chứng nhận cài qua package manager.
+URL phát hành và SHA-256 portable lấy từ brief chủ sở hữu. Chưa gửi winget-pkgs/Scoop. Winget cần giữ nguyên cây dashboard/runtime bằng ArchiveBinariesDependOnPath; Scoop giữ cấu hình qua persist. Không tự cập nhật. Cần thử cài/nâng cấp/gỡ trên máy thử trước khi gửi. Xem báo cáo kiểm chứng cục bộ; manifest không chứng minh cài thành công.
